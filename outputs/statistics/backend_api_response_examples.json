@@ -1,0 +1,635 @@
+{
+  "generated_from_live_http": true,
+  "base_url": "http://127.0.0.1:3218",
+  "example_policy": "Response bodies are copied from live HTTP results; each array is limited to its first three rows for a compact frontend handoff.",
+  "examples": {
+    "filters": {
+      "data": {
+        "globalCoverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "filteredCoverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "filters": {
+          "stores": [
+            {
+              "value": "3",
+              "label": "Astoria"
+            },
+            {
+              "value": "8",
+              "label": "Hell's Kitchen"
+            },
+            {
+              "value": "5",
+              "label": "Lower Manhattan"
+            }
+          ],
+          "categories": [
+            {
+              "value": "Bakery",
+              "label": "Bakery"
+            },
+            {
+              "value": "Branded",
+              "label": "Branded"
+            },
+            {
+              "value": "Coffee",
+              "label": "Coffee"
+            }
+          ],
+          "productTypes": [
+            {
+              "value": "Barista Espresso",
+              "label": "Barista Espresso"
+            },
+            {
+              "value": "Biscotti",
+              "label": "Biscotti"
+            },
+            {
+              "value": "Black tea",
+              "label": "Black tea"
+            }
+          ],
+          "products": [
+            {
+              "value": "73",
+              "label": "Almond Croissant"
+            },
+            {
+              "value": "1",
+              "label": "Brazilian - Organic"
+            },
+            {
+              "value": "27",
+              "label": "Brazilian Lg"
+            }
+          ],
+          "years": [
+            {
+              "value": 2023,
+              "label": "2023"
+            }
+          ],
+          "yearMonths": [
+            {
+              "value": "2023-01",
+              "label": "2023-01"
+            },
+            {
+              "value": "2023-02",
+              "label": "2023-02"
+            },
+            {
+              "value": "2023-03",
+              "label": "2023-03"
+            }
+          ],
+          "weekdays": [
+            {
+              "value": 1,
+              "label": "Monday"
+            },
+            {
+              "value": 2,
+              "label": "Tuesday"
+            },
+            {
+              "value": 3,
+              "label": "Wednesday"
+            }
+          ],
+          "hours": [
+            {
+              "value": 6,
+              "label": "06:00"
+            },
+            {
+              "value": 7,
+              "label": "07:00"
+            },
+            {
+              "value": 8,
+              "label": "08:00"
+            }
+          ],
+          "timePeriods": [
+            {
+              "value": "Afternoon",
+              "label": "Afternoon"
+            },
+            {
+              "value": "Evening",
+              "label": "Evening"
+            },
+            {
+              "value": "Morning",
+              "label": "Morning"
+            }
+          ]
+        }
+      },
+      "meta": {
+        "filtersApplied": {
+          "storeIds": [],
+          "productCategories": [],
+          "productTypes": [],
+          "productIds": [],
+          "dayOfWeeks": [],
+          "hours": [],
+          "timePeriods": [],
+          "granularity": "day",
+          "rankingLimit": 10
+        }
+      }
+    },
+    "overview": {
+      "data": {
+        "coverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "filteredCoverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "range": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30"
+        },
+        "metrics": {
+          "revenue": "698812.33",
+          "transactions": "149116",
+          "quantity": "214470",
+          "averageTransactionValue": "4.686367",
+          "averageUnitsPerTransaction": "1.438276",
+          "averageDailyRevenue": "3860.841602",
+          "averageDailyTransactions": "823.845304",
+          "activeProducts": "80",
+          "calendarDays": "181"
+        },
+        "growth": {
+          "currentPeriod": {
+            "startDate": "2023-06-01",
+            "endDate": "2023-06-30"
+          },
+          "comparisonPeriod": {
+            "startDate": "2023-05-01",
+            "endDate": "2023-05-31"
+          },
+          "currentRevenue": "166485.88",
+          "comparisonRevenue": "156727.76",
+          "revenueChange": "9758.12",
+          "growthPercent": "6.226159",
+          "status": "available"
+        },
+        "monthlyRevenue": [
+          {
+            "periodStart": "2023-01-01",
+            "periodLabel": "2023-01",
+            "revenue": "81677.74",
+            "transactions": "17314",
+            "quantity": "24870",
+            "cumulativeRevenue": "81677.74"
+          },
+          {
+            "periodStart": "2023-02-01",
+            "periodLabel": "2023-02",
+            "revenue": "76145.19",
+            "transactions": "16359",
+            "quantity": "23550",
+            "cumulativeRevenue": "157822.93"
+          },
+          {
+            "periodStart": "2023-03-01",
+            "periodLabel": "2023-03",
+            "revenue": "98834.68",
+            "transactions": "21229",
+            "quantity": "30406",
+            "cumulativeRevenue": "256657.61"
+          }
+        ],
+        "categories": [
+          {
+            "productCategory": "Coffee",
+            "transactions": "58416",
+            "quantity": "89250",
+            "revenue": "269952.45",
+            "contributionPercent": "38.630178"
+          },
+          {
+            "productCategory": "Tea",
+            "transactions": "45449",
+            "quantity": "69737",
+            "revenue": "196405.95",
+            "contributionPercent": "28.105679"
+          },
+          {
+            "productCategory": "Bakery",
+            "transactions": "22796",
+            "quantity": "23214",
+            "revenue": "82315.64",
+            "contributionPercent": "11.779363"
+          }
+        ],
+        "stores": [
+          {
+            "storeId": "8",
+            "storeLocation": "Hell's Kitchen",
+            "transactions": "50735",
+            "quantity": "71737",
+            "revenue": "236511.17",
+            "contributionPercent": "33.844733",
+            "averageTransactionValue": "4.661696",
+            "averageUnitsPerTransaction": "1.413955",
+            "averageDailyRevenue": "1306.691547",
+            "averageDailyTransactions": "280.303867",
+            "revenueRank": 1
+          },
+          {
+            "storeId": "3",
+            "storeLocation": "Astoria",
+            "transactions": "50599",
+            "quantity": "70991",
+            "revenue": "232243.91",
+            "contributionPercent": "33.234089",
+            "averageTransactionValue": "4.589891",
+            "averageUnitsPerTransaction": "1.403012",
+            "averageDailyRevenue": "1283.115525",
+            "averageDailyTransactions": "279.552486",
+            "revenueRank": 2
+          },
+          {
+            "storeId": "5",
+            "storeLocation": "Lower Manhattan",
+            "transactions": "47782",
+            "quantity": "71742",
+            "revenue": "230057.25",
+            "contributionPercent": "32.921178",
+            "averageTransactionValue": "4.814726",
+            "averageUnitsPerTransaction": "1.501444",
+            "averageDailyRevenue": "1271.034530",
+            "averageDailyTransactions": "263.988950",
+            "revenueRank": 3
+          }
+        ],
+        "topProductByRevenue": {
+          "productId": "61",
+          "productDetail": "Sustainably Grown Organic Lg",
+          "productCategory": "Drinking Chocolate",
+          "productType": "Hot chocolate",
+          "transactions": "2961",
+          "quantity": "4453",
+          "revenue": "21151.75",
+          "revenueContributionPercent": "3.026814",
+          "revenueRank": 1,
+          "quantityRank": 11
+        },
+        "topProductByQuantity": {
+          "productId": "50",
+          "productDetail": "Earl Grey Rg",
+          "productCategory": "Tea",
+          "productType": "Brewed Black tea",
+          "transactions": "3053",
+          "quantity": "4708",
+          "revenue": "11770.00",
+          "revenueContributionPercent": "1.684286",
+          "revenueRank": 26,
+          "quantityRank": 1
+        },
+        "recentTransactions": [
+          {
+            "transactionId": "149456",
+            "date": "2023-06-30",
+            "time": "20:57:19",
+            "productDetail": "Hazelnut syrup",
+            "storeLocation": "Hell's Kitchen",
+            "quantity": 2,
+            "revenue": "1.60"
+          },
+          {
+            "transactionId": "149455",
+            "date": "2023-06-30",
+            "time": "20:57:19",
+            "productDetail": "Cappuccino",
+            "storeLocation": "Hell's Kitchen",
+            "quantity": 1,
+            "revenue": "3.75"
+          },
+          {
+            "transactionId": "149454",
+            "date": "2023-06-30",
+            "time": "20:31:34",
+            "productDetail": "Peppermint Lg",
+            "storeLocation": "Hell's Kitchen",
+            "quantity": 1,
+            "revenue": "3.00"
+          }
+        ],
+        "insights": [
+          "Kategori dengan revenue tertinggi pada filter ini adalah Coffee (269952.45).",
+          "Cabang dengan revenue tertinggi pada filter ini adalah Hell's Kitchen (236511.17).",
+          "Revenue bulan penuh terbaru berubah 6.226159% dibanding bulan kalender sebelumnya."
+        ]
+      },
+      "meta": {
+        "filtersApplied": {
+          "storeIds": [],
+          "productCategories": [],
+          "productTypes": [],
+          "productIds": [],
+          "dayOfWeeks": [],
+          "hours": [],
+          "timePeriods": [],
+          "granularity": "day",
+          "rankingLimit": 10
+        }
+      }
+    },
+    "sales": {
+      "data": {
+        "range": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30"
+        },
+        "metrics": {
+          "revenue": "698812.33",
+          "transactions": "149116",
+          "quantity": "214470",
+          "averageTransactionValue": "4.686367",
+          "averageUnitsPerTransaction": "1.438276",
+          "averageDailyRevenue": "3860.841602",
+          "averageDailyTransactions": "823.845304",
+          "activeProducts": "80",
+          "calendarDays": "181"
+        },
+        "daily": [
+          {
+            "periodStart": "2023-01-01",
+            "periodLabel": "2023-01-01",
+            "revenue": "2508.20",
+            "transactions": "550",
+            "quantity": "802",
+            "revenueGrowthPercent": null
+          },
+          {
+            "periodStart": "2023-01-02",
+            "periodLabel": "2023-01-02",
+            "revenue": "2403.35",
+            "transactions": "566",
+            "quantity": "790",
+            "revenueGrowthPercent": "-4.180289"
+          },
+          {
+            "periodStart": "2023-01-03",
+            "periodLabel": "2023-01-03",
+            "revenue": "2565.00",
+            "transactions": "582",
+            "quantity": "823",
+            "revenueGrowthPercent": "6.726028"
+          }
+        ],
+        "weekly": [
+          {
+            "periodStart": "2022-12-26",
+            "periodLabel": "2022-W52",
+            "revenue": "2508.20",
+            "transactions": "550",
+            "quantity": "802",
+            "revenueGrowthPercent": null
+          },
+          {
+            "periodStart": "2023-01-02",
+            "periodLabel": "2023-W01",
+            "revenue": "17139.33",
+            "transactions": "3825",
+            "quantity": "5458",
+            "revenueGrowthPercent": "583.331871"
+          },
+          {
+            "periodStart": "2023-01-09",
+            "periodLabel": "2023-W02",
+            "revenue": "19129.53",
+            "transactions": "4113",
+            "quantity": "5786",
+            "revenueGrowthPercent": "11.611889"
+          }
+        ],
+        "monthly": [
+          {
+            "periodStart": "2023-01-01",
+            "periodLabel": "2023-01",
+            "revenue": "81677.74",
+            "transactions": "17314",
+            "quantity": "24870",
+            "revenueGrowthPercent": null
+          },
+          {
+            "periodStart": "2023-02-01",
+            "periodLabel": "2023-02",
+            "revenue": "76145.19",
+            "transactions": "16359",
+            "quantity": "23550",
+            "revenueGrowthPercent": "-6.773633"
+          },
+          {
+            "periodStart": "2023-03-01",
+            "periodLabel": "2023-03",
+            "revenue": "98834.68",
+            "transactions": "21229",
+            "quantity": "30406",
+            "revenueGrowthPercent": "29.797667"
+          }
+        ],
+        "quarterly": [
+          {
+            "periodStart": "2023-01-01",
+            "periodLabel": "2023-Q1",
+            "revenue": "256657.61",
+            "transactions": "54902",
+            "quantity": "78826",
+            "revenueGrowthPercent": null
+          },
+          {
+            "periodStart": "2023-04-01",
+            "periodLabel": "2023-Q2",
+            "revenue": "442154.72",
+            "transactions": "94214",
+            "quantity": "135644",
+            "revenueGrowthPercent": "72.274152"
+          }
+        ],
+        "monthlyGrowth": [
+          {
+            "periodStart": "2023-01-01",
+            "periodLabel": "2023-01",
+            "revenue": "81677.74",
+            "transactions": "17314",
+            "quantity": "24870",
+            "revenueGrowthPercent": null
+          },
+          {
+            "periodStart": "2023-02-01",
+            "periodLabel": "2023-02",
+            "revenue": "76145.19",
+            "transactions": "16359",
+            "quantity": "23550",
+            "revenueGrowthPercent": "-6.773633"
+          },
+          {
+            "periodStart": "2023-03-01",
+            "periodLabel": "2023-03",
+            "revenue": "98834.68",
+            "transactions": "21229",
+            "quantity": "30406",
+            "revenueGrowthPercent": "29.797667"
+          }
+        ],
+        "comparison": null,
+        "bestPeriod": {
+          "periodStart": "2023-06-01",
+          "periodLabel": "2023-06",
+          "revenue": "166485.88",
+          "transactions": "35352",
+          "quantity": "50942",
+          "revenueGrowthPercent": "6.226159"
+        },
+        "lowestPeriod": {
+          "periodStart": "2023-02-01",
+          "periodLabel": "2023-02",
+          "revenue": "76145.19",
+          "transactions": "16359",
+          "quantity": "23550",
+          "revenueGrowthPercent": "-6.773633"
+        }
+      },
+      "meta": {
+        "filtersApplied": {
+          "storeIds": [],
+          "productCategories": [],
+          "productTypes": [],
+          "productIds": [],
+          "dayOfWeeks": [],
+          "hours": [],
+          "timePeriods": [],
+          "granularity": "day",
+          "rankingLimit": 10
+        }
+      }
+    },
+    "transactions": {
+      "data": {
+        "items": [
+          {
+            "transactionId": "148362",
+            "transactionDate": "2023-06-30",
+            "transactionTime": "06:01:09",
+            "transactionQty": 2,
+            "storeId": "5",
+            "storeLocation": "Lower Manhattan",
+            "productId": "40",
+            "unitPrice": "3.75",
+            "productCategory": "Coffee",
+            "productType": "Barista Espresso",
+            "productDetail": "Cappuccino",
+            "revenue": "7.50",
+            "year": 2023,
+            "month": 6,
+            "yearMonth": "2023-06",
+            "quarter": 2,
+            "week": "2023-W26",
+            "dayName": "Friday",
+            "dayOfWeek": 5,
+            "isWeekend": false,
+            "hour": 6,
+            "timePeriod": "Morning"
+          },
+          {
+            "transactionId": "148363",
+            "transactionDate": "2023-06-30",
+            "transactionTime": "06:01:09",
+            "transactionQty": 2,
+            "storeId": "5",
+            "storeLocation": "Lower Manhattan",
+            "productId": "65",
+            "unitPrice": "0.80",
+            "productCategory": "Flavours",
+            "productType": "Sugar free syrup",
+            "productDetail": "Sugar Free Vanilla syrup",
+            "revenue": "1.60",
+            "year": 2023,
+            "month": 6,
+            "yearMonth": "2023-06",
+            "quarter": 2,
+            "week": "2023-W26",
+            "dayName": "Friday",
+            "dayOfWeek": 5,
+            "isWeekend": false,
+            "hour": 6,
+            "timePeriod": "Morning"
+          },
+          {
+            "transactionId": "148364",
+            "transactionDate": "2023-06-30",
+            "transactionTime": "06:07:05",
+            "transactionQty": 2,
+            "storeId": "5",
+            "storeLocation": "Lower Manhattan",
+            "productId": "28",
+            "unitPrice": "2.00",
+            "productCategory": "Coffee",
+            "productType": "Gourmet brewed coffee",
+            "productDetail": "Columbian Medium Roast Sm",
+            "revenue": "4.00",
+            "year": 2023,
+            "month": 6,
+            "yearMonth": "2023-06",
+            "quarter": 2,
+            "week": "2023-W26",
+            "dayName": "Friday",
+            "dayOfWeek": 5,
+            "isWeekend": false,
+            "hour": 6,
+            "timePeriod": "Morning"
+          }
+        ],
+        "page": 1,
+        "pageSize": 25,
+        "totalItems": "149116",
+        "totalPages": 5965,
+        "hasNextPage": true,
+        "hasPreviousPage": false
+      },
+      "meta": {
+        "filtersApplied": {
+          "storeIds": [],
+          "productCategories": [],
+          "productTypes": [],
+          "productIds": [],
+          "dayOfWeeks": [],
+          "hours": [],
+          "timePeriods": [],
+          "granularity": "day",
+          "rankingLimit": 10
+        },
+        "pagination": {
+          "page": 1,
+          "pageSize": 25,
+          "totalItems": "149116",
+          "totalPages": 5965,
+          "hasNextPage": true,
+          "hasPreviousPage": false
+        }
+      }
+    }
+  }
+}

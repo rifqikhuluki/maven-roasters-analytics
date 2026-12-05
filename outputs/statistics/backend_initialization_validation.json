@@ -1,0 +1,51 @@
+{
+  "task": "BE-01",
+  "validated_at": "2026-12-04",
+  "scope_decision": {
+    "source": "ROADMAP.md",
+    "decision": "BE-01 covers Next.js application initialization. PostgreSQL connection implementation is deferred to BE-02 by project-owner choice.",
+    "application_database_environment_created": false
+  },
+  "runtime": {
+    "node": "22.15.0",
+    "npm": "10.9.2",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react_dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3"
+  },
+  "checks": [
+    { "check_id": "BE01-ENV-001", "name": "Node.js LTS runtime available", "status": "PASS", "actual": "Node.js 22.15.0" },
+    { "check_id": "BE01-ENV-002", "name": "npm runtime available", "status": "PASS", "actual": "npm 10.9.2" },
+    { "check_id": "BE01-APP-001", "name": "Next.js App Router, TypeScript strict mode, alias, React, and Tailwind foundation", "status": "PASS", "actual": "Initialized under web/" },
+    { "check_id": "BE01-APP-002", "name": "package-lock and pinned dependencies", "status": "PASS", "actual": "package-lock.json present; npm install completed" },
+    { "check_id": "BE01-QUALITY-001", "name": "ESLint", "status": "PASS", "actual": "npm run lint exit 0" },
+    { "check_id": "BE01-QUALITY-002", "name": "TypeScript", "status": "PASS", "actual": "npm run typecheck exit 0" },
+    { "check_id": "BE01-QUALITY-003", "name": "Production build", "status": "PASS", "actual": "npm run build exit 0; / and /api/health routes generated" },
+    { "check_id": "BE01-HTTP-001", "name": "Temporary root page renders", "status": "PASS", "actual": "GET / returned HTTP 200 and expected project/init content" },
+    { "check_id": "BE01-HTTP-002", "name": "Process health endpoint", "status": "PASS", "actual": "GET /api/health returned HTTP 200 with sanitized service status" },
+    { "check_id": "BE01-HTTP-003", "name": "Unsupported health mutation rejected", "status": "PASS", "actual": "POST /api/health returned HTTP 405" },
+    { "check_id": "BE01-SEC-001", "name": "Environment and credential protection", "status": "PASS", "actual": "No web/.env.local retained; database/.env.local remains ignored and untracked; no credential copied into app source or client bundle" },
+    { "check_id": "BE01-DATA-001", "name": "Data source hashes unchanged", "status": "PASS", "actual": { "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1", "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4", "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938", "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938" } },
+    { "check_id": "BE01-REG-001", "name": "Python dependency regression", "status": "PASS", "actual": "pip check: No broken requirements found" },
+    { "check_id": "BE01-REG-002", "name": "Python source compilation regression", "status": "PASS", "actual": "compileall -q analytics database exit 0" },
+    { "check_id": "BE01-SEC-002", "name": "npm audit", "status": "PASS", "actual": { "critical": 0, "high": 0, "moderate": 0, "low": 0, "total": 0 } },
+    { "check_id": "BE01-DB-PROBE", "name": "Temporary read-only PostgreSQL scope probe", "status": "PASS", "actual": { "checks_passed": 15, "checks_failed": 0, "database": "postgres", "role": "maven_dashboard_login", "postgresql": "17.12", "sslmode": "verify-full", "backend_tls": "TLSv1.3", "products": 80, "stores": 3, "dates": 181, "times": 25762, "facts": 149116, "view_rows": 149116, "quantity": 214470, "revenue": "698812.33", "database_state_changed": false }, "detail": "Probe code, database health route, temporary web credentials, dependencies, and its standalone report were removed after the owner chose to defer connection implementation to BE-02." },
+    { "check_id": "BE01-DIFF-001", "name": "git diff --check coverage", "status": "WARNING", "actual": "Command completed; repository has no baseline commit and project files are untracked, limiting tracked diff coverage." },
+    { "check_id": "BE01-DEP-001", "name": "Dependency compatibility diagnostics", "status": "WARNING", "actual": "npm ci reports peer range warnings from three eslint-config-next transitive plugins with ESLint 10.16.0; npm ls exits 0 with all direct dependencies present and lists three optional/transitive hoisted packages as extraneous; lint passes and npm audit reports no known vulnerabilities." },
+    { "check_id": "BE01-DB-IMPL", "name": "Persistent PostgreSQL client, database health route, and DB connection validator", "status": "NOT_RUN", "actual": "Deferred to BE-02 per ROADMAP and project-owner decision." }
+  ],
+  "summary": { "PASS": 16, "FAIL": 0, "WARNING": 2, "NOT_RUN": 1, "total": 19 },
+  "security": {
+    "admin_or_ingestion_credentials_loaded_by_web": false,
+    "database_url_in_client_bundle": false,
+    "web_env_local_retained": false,
+    "database_env_changed": false,
+    "supabase_data_api_changed": false,
+    "database_state_changed": false
+  },
+  "database_connection_implementation": "DEFERRED_TO_BE-02",
+  "next_task": "BE-02"
+}

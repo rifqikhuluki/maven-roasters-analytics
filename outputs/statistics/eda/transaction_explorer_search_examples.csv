@@ -1,0 +1,5 @@
+﻿example,query_or_filter,matching_records,revenue_usd,quantity
+recent transactions ordered date/time/id descending,latest records in dataset coverage,149116,698812.33,214470
+search by transaction_id,149456,1,1.60,2
+search by product_detail text,Hazelnut syrup,10,12.00,15
+filter by date/store/category/product,2023-01-01..2023-06-30; store=8; category=Coffee; product=87,1363,5056.20,1854

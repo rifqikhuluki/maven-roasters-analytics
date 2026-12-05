@@ -1,0 +1,81 @@
+﻿product_id,transaction_count,quantity,product_detail,product_category,product_type,revenue_contribution_pct,revenue_rank,quantity_rank,revenue,average_transaction_value
+1,209,214,Brazilian - Organic,Coffee beans,Organic Beans,0.5512209551311151,58,63,3852.00,18.43
+2,183,183,Our Old Time Diner Blend,Coffee beans,House blend Beans,0.471371190602776,59,65,3294.00,18.00
+3,169,169,Espresso Roast,Coffee beans,Espresso Beans,0.3567123665376654,63,66,2492.75,14.75
+4,150,150,Primo Espresso Roast,Coffee beans,Espresso Beans,0.438959055001219,60,73,3067.50,20.45
+5,148,148,Columbian Medium Roast,Coffee beans,Gourmet Beans,0.31768185887618783,65,74,2220.00,15.00
+6,218,218,Ethiopia,Coffee beans,Gourmet Beans,0.6551115089798144,56,62,4578.00,21.00
+7,146,146,Jamacian Coffee River,Coffee beans,Premium Beans,0.4126286666979674,62,76,2883.50,19.75
+8,190,260,Civet Cat,Coffee beans,Premium Beans,1.6742692562393684,27,58,11700.00,61.58
+9,206,206,Organic Decaf Blend,Coffee beans,Organic Beans,0.6664879539260562,55,64,4657.50,22.61
+10,134,134,Guatemalan Sustainably Grown,Coffee beans,Green beans,0.19175391481715842,77,78,1340.00,10.00
+11,152,152,Lemon Grass,Loose Tea,Herbal tea,0.194673153520345,76,72,1360.40,8.95
+12,153,153,Peppermint,Loose Tea,Herbal tea,0.19595389795139992,74,70,1369.35,8.95
+13,161,161,English Breakfast,Loose Tea,Black tea,0.20619985339983912,73,68,1440.95,8.95
+14,142,142,Earl Grey,Loose Tea,Black tea,0.181865709209796,79,77,1270.90,8.95
+15,159,159,Serenity Green Tea,Loose Tea,Green tea,0.21046423150547444,72,69,1470.75,9.25
+16,153,153,Traditional Blend Chai,Loose Tea,Chai tea,0.19595389795139992,75,71,1369.35,8.95
+17,168,168,Morning Sunrise Chai,Loose Tea,Chai tea,0.22838749854342152,71,67,1596.00,9.50
+18,122,122,Spicy Eye Opener Chai,Loose Tea,Chai tea,0.1911672050777925,78,79,1335.90,10.95
+19,118,118,Dark chocolate,Packaged Chocolate,Drinking Chocolate,0.10806907199247615,80,80,755.20,6.40
+20,221,221,Sustainably Grown Organic,Packaged Chocolate,Organic Chocolate,0.24035065322902932,70,60,1679.60,7.60
+21,148,148,Chili Mayan,Packaged Chocolate,Drinking Chocolate,0.2823132785879722,68,75,1972.84,13.33
+22,2919,4484,Our Old Time Diner Blend Sm,Coffee,Drip coffee,1.2833202299106543,41,9,8968.00,3.07
+23,2894,4410,Our Old Time Diner Blend Rg,Coffee,Drip coffee,1.5776767991486356,34,13,11025.00,3.81
+24,2664,3997,Our Old Time Diner Blend Lg,Coffee,Drip coffee,1.7159113377407065,25,40,11991.00,4.50
+25,2814,4310,Brazilian Sm,Coffee,Organic brewed coffee,1.356873597236042,40,23,9482.00,3.37
+26,2904,4385,Brazilian Rg,Coffee,Organic brewed coffee,1.882479663746059,15,17,13155.00,4.53
+27,2771,4317,Brazilian Lg,Coffee,Organic brewed coffee,2.162168489499892,10,22,15109.50,5.45
+28,2728,4178,Columbian Medium Roast Sm,Coffee,Gourmet brewed coffee,1.1957430688150565,44,31,8356.00,3.06
+29,3013,4547,Columbian Medium Roast Rg,Coffee,Gourmet brewed coffee,1.6266885273761555,31,6,11367.50,3.77
+30,2731,4195,Columbian Medium Roast Lg,Coffee,Gourmet brewed coffee,1.8009126999805514,20,30,12585.00,4.61
+31,2833,4433,Ethiopia Sm,Coffee,Gourmet brewed coffee,1.3955964400341934,39,12,9752.60,3.44
+32,2866,4393,Ethiopia Rg,Coffee,Gourmet brewed coffee,1.885914062220396,14,16,13179.00,4.60
+33,2741,4227,Ethiopia Lg,Coffee,Gourmet brewed coffee,2.1170920095242165,11,27,14794.50,5.40
+34,2630,4018,Jamaican Coffee River Sm,Coffee,Premium brewed coffee,1.4086900842176038,38,37,9844.10,3.74
+35,2594,4018,Jamaican Coffee River Rg,Coffee,Premium brewed coffee,1.7824241881937029,23,38,12455.80,4.80
+36,2911,4395,Jamaican Coffee River Lg,Coffee,Premium brewed coffee,2.3584658272987253,7,15,16481.25,5.66
+37,2730,4165,Espresso shot,Coffee,Barista Espresso,1.788033705701787,22,34,12495.00,4.58
+38,2990,4602,Latte,Coffee,Barista Espresso,2.4695471529530684,6,4,17257.50,5.77
+39,2896,4497,Latte Rg,Coffee,Barista Espresso,2.7349617600479372,3,8,19112.25,6.60
+40,2793,4266,Cappuccino,Coffee,Barista Espresso,2.289241233050367,9,25,15997.50,5.73
+41,2772,4151,Cappuccino Lg,Coffee,Barista Espresso,2.5245333035265705,4,35,17641.75,6.36
+42,2792,4325,Lemon Grass Rg,Tea,Brewed herbal tea,1.5472680626571085,35,21,10812.50,3.87
+43,2647,4089,Lemon Grass Lg,Tea,Brewed herbal tea,1.7554069201955838,24,36,12267.00,4.63
+44,2949,4564,Peppermint Rg,Tea,Brewed herbal tea,1.6327702746744608,30,5,11410.00,3.87
+45,2857,4350,Peppermint Lg,Tea,Brewed herbal tea,1.8674541704208338,16,18,13050.00,4.57
+46,2921,4477,Serenity Green Tea Rg,Tea,Brewed Green tea,1.6016460385007802,33,10,11192.50,3.83
+47,2750,4220,Serenity Green Tea Lg,Tea,Brewed Green tea,1.811645195212855,19,28,12660.00,4.60
+48,2743,4200,English Breakfast Rg,Tea,Brewed Black tea,1.50254933252251,37,29,10500.00,3.83
+49,2852,4309,English Breakfast Lg,Tea,Brewed Black tea,1.849852878239856,17,24,12927.00,4.53
+50,3053,4708,Earl Grey Rg,Tea,Brewed Black tea,1.6842862517895183,26,1,11770.00,3.86
+51,2702,4245,Earl Grey Lg,Tea,Brewed Black tea,1.8223776904451585,18,26,12735.00,4.71
+52,2955,4512,Traditional Blend Chai Rg,Tea,Brewed Chai tea,1.614167282938468,32,7,11280.00,3.82
+53,2716,4174,Traditional Blend Chai Lg,Tea,Brewed Chai tea,1.7918974039854163,21,32,12522.00,4.61
+54,3026,4643,Morning Sunrise Chai Rg,Tea,Brewed Chai tea,1.661032512119527,29,3,11607.50,3.84
+55,2830,4346,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,2.4876492949115536,5,19,17384.00,6.14
+56,2705,4171,Spicy Eye Opener Chai Rg,Tea,Brewed Chai tea,1.5220180788739088,36,33,10636.05,3.93
+57,2951,4404,Spicy Eye Opener Chai Lg,Tea,Brewed Chai tea,1.9536575721266967,13,14,13652.40,4.63
+58,2636,4007,Dark chocolate Rg,Drinking Chocolate,Hot chocolate,2.006905058472566,12,39,14024.50,5.32
+59,3029,4668,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,3.0059572646636044,2,2,21006.00,6.93
+60,2842,4329,Sustainably Grown Organic Rg,Drinking Chocolate,Hot chocolate,2.3230485930321234,8,20,16233.75,5.71
+61,2961,4453,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,3.026814080398381,1,11,21151.75,7.14
+63,1725,2576,Carmel syrup,Flavours,Regular syrup,0.294900348996418,67,45,2060.80,1.19
+64,1521,2372,Hazelnut syrup,Flavours,Regular syrup,0.27154643937092526,69,47,1897.60,1.25
+65,1811,2905,Sugar Free Vanilla syrup,Flavours,Sugar free syrup,0.3325642522649822,64,43,2324.00,1.28
+69,2009,2028,Hazelnut Biscotti,Bakery,Biscotti,0.9456058109335306,51,49,6608.01,3.29
+70,2077,2092,Cranberry Scone,Bakery,Scone,0.975718330556646,49,48,6818.44,3.28
+71,3076,3096,Chocolate Croissant,Bakery,Pastry,1.6636769989447668,28,42,11625.98,3.78
+72,2324,2540,Ginger Scone,Bakery,Scone,1.1464608817076825,45,46,8011.61,3.45
+73,1903,1911,Almond Croissant,Bakery,Pastry,1.025758947327103,47,54,7168.13,3.77
+74,1811,1836,Ginger Biscotti,Bakery,Biscotti,0.9210713268324845,52,55,6436.56,3.55
+75,1933,1954,Croissant,Bakery,Pastry,0.9819345917951963,48,52,6861.88,3.55
+76,1891,1924,Chocolate Chip Biscotti,Bakery,Biscotti,0.9657757469734399,50,53,6748.96,3.57
+77,1812,1820,Oatmeal Scone,Bakery,Scone,0.7813256529117052,54,56,5460.00,3.01
+78,1952,1985,Scottish Cream Scone,Bakery,Scone,1.2806657260898644,42,51,8949.45,4.58
+79,2008,2028,Jumbo Savory Scone,Bakery,Scone,1.0913688371812214,46,50,7626.62,3.80
+81,221,221,I Need My Bean! T-shirt,Branded,Clothing,0.881924908222498,53,61,6163.00,27.89
+82,222,240,I Need My Bean! Diner mug,Branded,Housewares,0.4199983134241492,61,59,2935.00,13.22
+83,304,315,I Need My Bean! Latte cup,Branded,Housewares,0.645237613366095,57,57,4509.00,14.83
+84,1733,2658,Chocolate syrup,Flavours,Regular syrup,0.3042877048262729,66,44,2126.40,1.23
+87,2222,3262,Ouro Brasileiro shot,Coffee,Barista Espresso,1.2739042540935133,43,41,8902.20,4.01

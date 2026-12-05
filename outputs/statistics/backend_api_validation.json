@@ -1,0 +1,1936 @@
+{
+  "task": "BE-04",
+  "status": "PASSED",
+  "api_checks_status": "PASSED",
+  "acceptance_decision": "PASS",
+  "checked_at": "2026-12-04T19:37:34.577Z",
+  "runtime": {
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "next": "16.5.0",
+    "postgres": "4.2.0",
+    "zod": "4.6.7"
+  },
+  "runtime_paths": {
+    "node": "C:/tools/node-v22.23.5-win-x64/node.exe",
+    "npm_command": "C:/tools/node-v22.23.5-win-x64/npm.cmd",
+    "npm_script": "C:/tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js (explicit runtime invocation)"
+  },
+  "production_build": {
+    "sandbox_attempt": {
+      "exit_code": 1,
+      "result": "Earlier sandbox attempt failed with Windows spawn EPERM while starting the Next.js TypeScript worker; the failure is an execution sandbox restriction."
+    },
+    "authorized_outside_sandbox": {
+      "exit_code": 0,
+      "result": "Passed complete Next.js 16.5.0 production build using Node.js v22.23.5/npm 10.9.9 and explicit node.exe."
+    }
+  },
+  "regression_validation": {
+    "npm_ci": {
+      "status": "PASS",
+      "exit_code": 0,
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "engine_warnings": 0,
+      "peer_warnings": "Existing ESLint 10 peer-range warnings"
+    },
+    "npm_audit": {
+      "status": "PASS",
+      "vulnerabilities": 0
+    },
+    "api_unit_tests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "be03_unit_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "be03_analytical_integration": {
+      "passed": 27,
+      "failed": 0,
+      "warning": 0,
+      "not_run": 0
+    },
+    "database_connection_regression": {
+      "passed": 26,
+      "failed": 0,
+      "warning": 0,
+      "not_run": 0
+    },
+    "typecheck": "PASS",
+    "eslint": "PASS",
+    "http_integration": {
+      "passed": 157,
+      "failed": 0,
+      "warning": 0,
+      "not_run": 0
+    },
+    "production_smoke": {
+      "root_http": 200,
+      "process_health_http": 200,
+      "database_health_http": 200,
+      "post_health_http": 405,
+      "server_stopped": true
+    }
+  },
+  "supported_lts_validation": {
+    "status": "PASSED",
+    "limitation": "Node.js v22.23.5 and npm 10.9.9 were used for the final regression, build, and HTTP validation. Local runtime path is C:/tools/node-v22.23.5-win-x64."
+  },
+  "base_url": "http://127.0.0.1:3218",
+  "checks": [
+    {
+      "check_id": "DATABASE-IDENTITY",
+      "category": "security",
+      "expected": "postgres / maven_dashboard_login / PostgreSQL >= 15",
+      "actual": {
+        "database": "postgres",
+        "current_user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login",
+        "server_version_num": 170012
+      },
+      "status": "PASS",
+      "endpoint": null
+    },
+    {
+      "check_id": "DATABASE-TLS",
+      "category": "security",
+      "expected": "encrypted PostgreSQL session; client certificate/hostname verification enforced by shared runtime client",
+      "actual": {
+        "ssl": true,
+        "tls_version": "TLSv1.3"
+      },
+      "status": "PASS",
+      "endpoint": null
+    },
+    {
+      "check_id": "DATABASE-READ-ONLY",
+      "category": "security",
+      "expected": "USAGE and SELECT, no schema CREATE or fact mutation grants",
+      "actual": {
+        "schema_usage": true,
+        "schema_create": false,
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      "status": "PASS",
+      "endpoint": null
+    },
+    {
+      "check_id": "HTTP-FILTERS",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "CONTRACT-FILTERS",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-FILTERS",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "FILTERS-globalCoverage",
+      "category": "contract",
+      "expected": "data.globalCoverage exists",
+      "actual": [
+        "globalCoverage",
+        "filteredCoverage",
+        "filters"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "FILTERS-filteredCoverage",
+      "category": "contract",
+      "expected": "data.filteredCoverage exists",
+      "actual": [
+        "globalCoverage",
+        "filteredCoverage",
+        "filters"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "FILTERS-filters",
+      "category": "contract",
+      "expected": "data.filters exists",
+      "actual": [
+        "globalCoverage",
+        "filteredCoverage",
+        "filters"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "NO-STORE-FILTERS",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "HTTP-OVERVIEW",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "CONTRACT-OVERVIEW",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-OVERVIEW",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "OVERVIEW-metrics",
+      "category": "contract",
+      "expected": "data.metrics exists",
+      "actual": [
+        "coverage",
+        "filteredCoverage",
+        "range",
+        "metrics",
+        "growth",
+        "monthlyRevenue",
+        "categories",
+        "stores",
+        "topProductByRevenue",
+        "topProductByQuantity",
+        "recentTransactions",
+        "insights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "OVERVIEW-growth",
+      "category": "contract",
+      "expected": "data.growth exists",
+      "actual": [
+        "coverage",
+        "filteredCoverage",
+        "range",
+        "metrics",
+        "growth",
+        "monthlyRevenue",
+        "categories",
+        "stores",
+        "topProductByRevenue",
+        "topProductByQuantity",
+        "recentTransactions",
+        "insights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "OVERVIEW-monthlyRevenue",
+      "category": "contract",
+      "expected": "data.monthlyRevenue exists",
+      "actual": [
+        "coverage",
+        "filteredCoverage",
+        "range",
+        "metrics",
+        "growth",
+        "monthlyRevenue",
+        "categories",
+        "stores",
+        "topProductByRevenue",
+        "topProductByQuantity",
+        "recentTransactions",
+        "insights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "OVERVIEW-categories",
+      "category": "contract",
+      "expected": "data.categories exists",
+      "actual": [
+        "coverage",
+        "filteredCoverage",
+        "range",
+        "metrics",
+        "growth",
+        "monthlyRevenue",
+        "categories",
+        "stores",
+        "topProductByRevenue",
+        "topProductByQuantity",
+        "recentTransactions",
+        "insights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "OVERVIEW-stores",
+      "category": "contract",
+      "expected": "data.stores exists",
+      "actual": [
+        "coverage",
+        "filteredCoverage",
+        "range",
+        "metrics",
+        "growth",
+        "monthlyRevenue",
+        "categories",
+        "stores",
+        "topProductByRevenue",
+        "topProductByQuantity",
+        "recentTransactions",
+        "insights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "NO-STORE-OVERVIEW",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "HTTP-SALES",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "CONTRACT-SALES",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-SALES",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-metrics",
+      "category": "contract",
+      "expected": "data.metrics exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-daily",
+      "category": "contract",
+      "expected": "data.daily exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-weekly",
+      "category": "contract",
+      "expected": "data.weekly exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-monthly",
+      "category": "contract",
+      "expected": "data.monthly exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-quarterly",
+      "category": "contract",
+      "expected": "data.quarterly exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-comparison",
+      "category": "contract",
+      "expected": "data.comparison exists",
+      "actual": [
+        "range",
+        "metrics",
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "monthlyGrowth",
+        "comparison",
+        "bestPeriod",
+        "lowestPeriod"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "NO-STORE-SALES",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "HTTP-PRODUCTS",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "CONTRACT-PRODUCTS",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-PRODUCTS",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "PRODUCTS-performance",
+      "category": "contract",
+      "expected": "data.performance exists",
+      "actual": [
+        "activeProducts",
+        "bestSellingProduct",
+        "highestRevenueProduct",
+        "categories",
+        "productTypes",
+        "revenueRankings",
+        "quantityRankings",
+        "bottomProducts",
+        "performance",
+        "pareto",
+        "mixByStore",
+        "productTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "PRODUCTS-revenueRankings",
+      "category": "contract",
+      "expected": "data.revenueRankings exists",
+      "actual": [
+        "activeProducts",
+        "bestSellingProduct",
+        "highestRevenueProduct",
+        "categories",
+        "productTypes",
+        "revenueRankings",
+        "quantityRankings",
+        "bottomProducts",
+        "performance",
+        "pareto",
+        "mixByStore",
+        "productTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "PRODUCTS-quantityRankings",
+      "category": "contract",
+      "expected": "data.quantityRankings exists",
+      "actual": [
+        "activeProducts",
+        "bestSellingProduct",
+        "highestRevenueProduct",
+        "categories",
+        "productTypes",
+        "revenueRankings",
+        "quantityRankings",
+        "bottomProducts",
+        "performance",
+        "pareto",
+        "mixByStore",
+        "productTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "PRODUCTS-pareto",
+      "category": "contract",
+      "expected": "data.pareto exists",
+      "actual": [
+        "activeProducts",
+        "bestSellingProduct",
+        "highestRevenueProduct",
+        "categories",
+        "productTypes",
+        "revenueRankings",
+        "quantityRankings",
+        "bottomProducts",
+        "performance",
+        "pareto",
+        "mixByStore",
+        "productTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "NO-STORE-PRODUCTS",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "HTTP-STORES",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "CONTRACT-STORES",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-STORES",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "STORES-summary",
+      "category": "contract",
+      "expected": "data.summary exists",
+      "actual": [
+        "range",
+        "summary",
+        "stores",
+        "categoryPerformance",
+        "peakHours",
+        "revenueTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "STORES-stores",
+      "category": "contract",
+      "expected": "data.stores exists",
+      "actual": [
+        "range",
+        "summary",
+        "stores",
+        "categoryPerformance",
+        "peakHours",
+        "revenueTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "STORES-revenueTrend",
+      "category": "contract",
+      "expected": "data.revenueTrend exists",
+      "actual": [
+        "range",
+        "summary",
+        "stores",
+        "categoryPerformance",
+        "peakHours",
+        "revenueTrend"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "NO-STORE-STORES",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/stores"
+    },
+    {
+      "check_id": "HTTP-OPERATIONS",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "CONTRACT-OPERATIONS",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-OPERATIONS",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "OPERATIONS-metrics",
+      "category": "contract",
+      "expected": "data.metrics exists",
+      "actual": [
+        "range",
+        "metrics",
+        "peakHour",
+        "busiestDay",
+        "hourly",
+        "weekdays",
+        "weekdayWeekend",
+        "timePeriods",
+        "dayHour",
+        "categoryByDay",
+        "productsByHour",
+        "storePeakHours",
+        "demandBasedInsights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "OPERATIONS-peakHour",
+      "category": "contract",
+      "expected": "data.peakHour exists",
+      "actual": [
+        "range",
+        "metrics",
+        "peakHour",
+        "busiestDay",
+        "hourly",
+        "weekdays",
+        "weekdayWeekend",
+        "timePeriods",
+        "dayHour",
+        "categoryByDay",
+        "productsByHour",
+        "storePeakHours",
+        "demandBasedInsights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "OPERATIONS-hourly",
+      "category": "contract",
+      "expected": "data.hourly exists",
+      "actual": [
+        "range",
+        "metrics",
+        "peakHour",
+        "busiestDay",
+        "hourly",
+        "weekdays",
+        "weekdayWeekend",
+        "timePeriods",
+        "dayHour",
+        "categoryByDay",
+        "productsByHour",
+        "storePeakHours",
+        "demandBasedInsights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "OPERATIONS-dayHour",
+      "category": "contract",
+      "expected": "data.dayHour exists",
+      "actual": [
+        "range",
+        "metrics",
+        "peakHour",
+        "busiestDay",
+        "hourly",
+        "weekdays",
+        "weekdayWeekend",
+        "timePeriods",
+        "dayHour",
+        "categoryByDay",
+        "productsByHour",
+        "storePeakHours",
+        "demandBasedInsights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "OPERATIONS-weekdayWeekend",
+      "category": "contract",
+      "expected": "data.weekdayWeekend exists",
+      "actual": [
+        "range",
+        "metrics",
+        "peakHour",
+        "busiestDay",
+        "hourly",
+        "weekdays",
+        "weekdayWeekend",
+        "timePeriods",
+        "dayHour",
+        "categoryByDay",
+        "productsByHour",
+        "storePeakHours",
+        "demandBasedInsights"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "NO-STORE-OPERATIONS",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "HTTP-TRANSACTIONS",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "CONTRACT-TRANSACTIONS",
+      "category": "contract",
+      "expected": "data and meta envelope",
+      "actual": [
+        "data",
+        "meta"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "NO-INTERNAL-DETAIL-TRANSACTIONS",
+      "category": "security",
+      "expected": "no credential setting, role identity, or SQL details",
+      "actual": "sanitized response",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTIONS-items",
+      "category": "contract",
+      "expected": "data.items exists",
+      "actual": [
+        "items",
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTIONS-page",
+      "category": "contract",
+      "expected": "data.page exists",
+      "actual": [
+        "items",
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTIONS-pageSize",
+      "category": "contract",
+      "expected": "data.pageSize exists",
+      "actual": [
+        "items",
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTIONS-totalItems",
+      "category": "contract",
+      "expected": "data.totalItems exists",
+      "actual": [
+        "items",
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTIONS-totalPages",
+      "category": "contract",
+      "expected": "data.totalPages exists",
+      "actual": [
+        "items",
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNextPage",
+        "hasPreviousPage"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "NO-STORE-TRANSACTIONS",
+      "category": "cache",
+      "expected": "Cache-Control no-store",
+      "actual": "no-store",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "BASELINE-REVENUE",
+      "category": "baseline",
+      "expected": "698812.33",
+      "actual": "698812.33",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "BASELINE-TRANSACTIONS",
+      "category": "baseline",
+      "expected": "149116",
+      "actual": "149116",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "BASELINE-QUANTITY",
+      "category": "baseline",
+      "expected": "214470",
+      "actual": "214470",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "BASELINE-PRODUCTS",
+      "category": "baseline",
+      "expected": "80",
+      "actual": "80",
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "PRODUCT-TOP-N-FILTER",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/products?rankingLimit=5"
+    },
+    {
+      "check_id": "PRODUCT-TOP-N-APPLIED",
+      "category": "filters",
+      "expected": "rankingLimit=5 limits each ranked list to five",
+      "actual": {
+        "revenue": 5,
+        "quantity": 5
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "SALES-JUNE-HTTP",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales?startDate=2023-06-01&endDate=2023-06-30"
+    },
+    {
+      "check_id": "BASELINE-JUNE-REVENUE",
+      "category": "baseline",
+      "expected": "166485.88",
+      "actual": "166485.88",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "SALES-JUNE-GROWTH-HTTP",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales?startDate=2023-06-01&endDate=2023-06-30"
+    },
+    {
+      "check_id": "BASELINE-JUNE-GROWTH",
+      "category": "baseline",
+      "expected": "6.226159",
+      "actual": "6.226159",
+      "status": "PASS",
+      "endpoint": "/api/v1/sales"
+    },
+    {
+      "check_id": "BASELINE-PEAK-HOUR",
+      "category": "baseline",
+      "expected": {
+        "hour": 10,
+        "transactions": "18545"
+      },
+      "actual": {
+        "hour": 10,
+        "transactions": "18545",
+        "quantity": "26713",
+        "revenue": "88673.39"
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/operations"
+    },
+    {
+      "check_id": "PAGINATION-DEFAULT",
+      "category": "transactions",
+      "expected": "page=1 pageSize=25 with 25 rows",
+      "actual": {
+        "page": 1,
+        "pageSize": 25,
+        "rows": 25
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTION-PAGE-TWO",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?page=2&pageSize=25"
+    },
+    {
+      "check_id": "PAGINATION-STABLE-PAGES",
+      "category": "transactions",
+      "expected": "page 1 and 2 have no repeated IDs",
+      "actual": [
+        "148387",
+        "148388",
+        "148389",
+        "148390",
+        "148391",
+        "148392",
+        "148393",
+        "148394",
+        "148395",
+        "148396",
+        "148397",
+        "148398",
+        "148399",
+        "148400",
+        "148401",
+        "148402",
+        "148403",
+        "148404",
+        "148405",
+        "148406",
+        "148407",
+        "148408",
+        "148409",
+        "148410",
+        "148411"
+      ],
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "FILTER-COMBINED",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview?startDate=2023-06-30&endDate=2023-06-30&dayType=weekday&storeId=5&category=Coffee&productType=Barista+Espresso&productId=40&hour=6&timePeriod=Morning"
+    },
+    {
+      "check_id": "FILTER-COMBINED-RESULT",
+      "category": "filters",
+      "expected": "combined filters return matching record(s)",
+      "actual": "1",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "FILTER-UNKNOWN-DIMENSION",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/products?category=__api_validation_no_such_category__"
+    },
+    {
+      "check_id": "FILTER-UNKNOWN-DIMENSION-EMPTY",
+      "category": "filters",
+      "expected": "valid unknown dimension returns empty result",
+      "actual": 0,
+      "status": "PASS",
+      "endpoint": "/api/v1/products"
+    },
+    {
+      "check_id": "FILTER-LEAP-DAY",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/filters?startDate=2024-02-29&endDate=2024-02-29"
+    },
+    {
+      "check_id": "FILTER-LEAP-DAY-ACCEPTED",
+      "category": "filters",
+      "expected": "valid leap day accepted with no historical records",
+      "actual": null,
+      "status": "PASS",
+      "endpoint": "/api/v1/filters"
+    },
+    {
+      "check_id": "SORT-transaction_id-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_id&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_id-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_id-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_id&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_id-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_date-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_date&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_date-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_date-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_date&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_date-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_time-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_time&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_time-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_time-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_time&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_time-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_qty-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_qty&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_qty-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-transaction_qty-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=transaction_qty&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-transaction_qty-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-unit_price-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=unit_price&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-unit_price-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-unit_price-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=unit_price&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-unit_price-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-revenue-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=revenue&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-revenue-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-revenue-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=revenue&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-revenue-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-store_location-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=store_location&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-store_location-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-store_location-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=store_location&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-store_location-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_category-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_category&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_category-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_category-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_category&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_category-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_type-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_type&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_type-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_type-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_type&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_type-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_detail-asc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_detail&sortDirection=asc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_detail-asc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "SORT-product_detail-desc",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=5&sortBy=product_detail&sortDirection=desc"
+    },
+    {
+      "check_id": "SORT-RESULT-product_detail-desc",
+      "category": "transactions",
+      "expected": "five rows returned in requested ordering",
+      "actual": 5,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTION-OUT-OF-RANGE-PAGE",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?page=100000&pageSize=100"
+    },
+    {
+      "check_id": "TRANSACTION-OUT-OF-RANGE-EMPTY",
+      "category": "transactions",
+      "expected": "empty page with unchanged filtered count",
+      "actual": {
+        "items": 0,
+        "totalItems": "149116"
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "TRANSACTION-DETAIL",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/148362"
+    },
+    {
+      "check_id": "TRANSACTION-DETAIL-MATCH",
+      "category": "transactions",
+      "expected": "148362",
+      "actual": "148362",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/[transactionId]"
+    },
+    {
+      "check_id": "TRANSACTION-NOT-FOUND",
+      "category": "http",
+      "expected": "HTTP 404",
+      "actual": "HTTP 404",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/9223372036854775807"
+    },
+    {
+      "check_id": "TRANSACTION-NOT-FOUND-CONTRACT",
+      "category": "error",
+      "expected": "NOT_FOUND",
+      "actual": "NOT_FOUND",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/[transactionId]"
+    },
+    {
+      "check_id": "TRANSACTION-MALFORMED",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/1x"
+    },
+    {
+      "check_id": "TRANSACTION-MALFORMED-CONTRACT",
+      "category": "error",
+      "expected": "INVALID_TRANSACTION_ID",
+      "actual": "INVALID_TRANSACTION_ID",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/[transactionId]"
+    },
+    {
+      "check_id": "FILTER-INVALID-DATE",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview?startDate=2023-02-29"
+    },
+    {
+      "check_id": "FILTER-INVALID-DATE-CONTRACT",
+      "category": "error",
+      "expected": "VALIDATION_ERROR",
+      "actual": "VALIDATION_ERROR",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "FILTER-INJECTION-LIKE",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?sortBy=transaction_id%3BDROP%20TABLE%20analytics.fact_transactions"
+    },
+    {
+      "check_id": "FILTER-INJECTION-SANITIZED",
+      "category": "security",
+      "expected": "no SQL internals",
+      "actual": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid transaction query parameters.",
+          "details": []
+        }
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "FILTER-REPEATED-SINGLETON",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview?startDate=2023-01-01&startDate=2023-01-02"
+    },
+    {
+      "check_id": "FILTER-REPEATED-SINGLETON-ERROR",
+      "category": "filters",
+      "expected": "VALIDATION_ERROR",
+      "actual": "VALIDATION_ERROR",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "FILTER-INVALID-SORT",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?sortBy=unknown"
+    },
+    {
+      "check_id": "FILTER-INVALID-SORT-ERROR",
+      "category": "transactions",
+      "expected": "VALIDATION_ERROR",
+      "actual": "VALIDATION_ERROR",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "FILTER-INVALID-PAGE-SIZE",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?pageSize=101"
+    },
+    {
+      "check_id": "FILTER-INVALID-PAGE-SIZE-ERROR",
+      "category": "transactions",
+      "expected": "VALIDATION_ERROR",
+      "actual": "VALIDATION_ERROR",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions"
+    },
+    {
+      "check_id": "FILTER-VALID-EMPTY",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview?startDate=2024-02-29&endDate=2024-02-29&storeId=9223372036854775807"
+    },
+    {
+      "check_id": "FILTER-VALID-EMPTY-RESULT",
+      "category": "filters",
+      "expected": "HTTP 200 and zero transactions",
+      "actual": "0",
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "CSV-STATUS",
+      "category": "export",
+      "expected": "HTTP 200",
+      "actual": 200,
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-HEADERS",
+      "category": "export",
+      "expected": "text/csv and all-matching-filters",
+      "actual": {
+        "contentType": "text/csv; charset=utf-8",
+        "scope": "all-matching-filters"
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-COLUMNS-AND-COUNT",
+      "category": "export",
+      "expected": "one filtered row and 22 named columns",
+      "actual": {
+        "lines": 2,
+        "count": "1",
+        "columns": 22
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-EXACT-MONEY",
+      "category": "export",
+      "expected": "exact source money strings",
+      "actual": "\"148362\",\"2023-06-30\",\"06:01:09\",\"2\",\"5\",\"Lower Manhattan\",\"40\",\"3.75\",\"Coffee\",\"Barista Espresso\",\"Cappuccino\",\"7.50\",\"2023\",\"6\",\"2023-06\",\"2\",\"2023-W26\",\"Friday\",\"5\",\"false\",\"6\",",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-EMPTY",
+      "category": "export",
+      "expected": "header-only CSV, zero matching records",
+      "actual": {
+        "status": 200,
+        "lines": 1,
+        "count": "0"
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-MULTI-BATCH-COUNT",
+      "category": "http",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions?startDate=2023-06-30&endDate=2023-06-30&pageSize=1"
+    },
+    {
+      "check_id": "CSV-MULTI-BATCH",
+      "category": "export",
+      "expected": "all daily records streamed across multiple 100-row batches",
+      "actual": {
+        "source_rows": 1095,
+        "csv_lines_including_header": 1096,
+        "export_count": "1095"
+      },
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "CSV-PAGE-REJECTED",
+      "category": "http",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export?page=2"
+    },
+    {
+      "check_id": "CSV-PAGE-REJECTED-CONTRACT",
+      "category": "export",
+      "expected": "VALIDATION_ERROR",
+      "actual": "VALIDATION_ERROR",
+      "status": "PASS",
+      "endpoint": "/api/v1/transactions/export"
+    },
+    {
+      "check_id": "METHOD-REJECTED",
+      "category": "security",
+      "expected": "HTTP 405",
+      "actual": 405,
+      "status": "PASS",
+      "endpoint": "/api/v1/overview"
+    },
+    {
+      "check_id": "ROOT-PAGE",
+      "category": "regression",
+      "expected": "HTTP 200 and initialized application title",
+      "actual": {
+        "status": 200,
+        "title_present": true
+      },
+      "status": "PASS",
+      "endpoint": "/"
+    },
+    {
+      "check_id": "HEALTH-PROCESS",
+      "category": "regression",
+      "expected": "HTTP 200",
+      "actual": 200,
+      "status": "PASS",
+      "endpoint": "/api/health"
+    },
+    {
+      "check_id": "HEALTH-DATABASE",
+      "category": "regression",
+      "expected": "HTTP 200",
+      "actual": 200,
+      "status": "PASS",
+      "endpoint": "/api/health/database"
+    },
+    {
+      "check_id": "DATABASE-SNAPSHOT-UNCHANGED",
+      "category": "integrity",
+      "expected": {
+        "dim_products": "80",
+        "dim_stores": "3",
+        "dim_date": "181",
+        "dim_time": "25762",
+        "fact_transactions": "149116",
+        "enriched_view": "149116",
+        "quantity": "214470",
+        "revenue": "698812.33",
+        "identity": {
+          "database": "postgres",
+          "current_user": "maven_dashboard_login",
+          "session_user": "maven_dashboard_login",
+          "server_version_num": 170012
+        },
+        "tls": {
+          "ssl": true,
+          "tls_version": "TLSv1.3"
+        },
+        "privileges": {
+          "schema_usage": true,
+          "schema_create": false,
+          "can_select": true,
+          "can_insert": false,
+          "can_update": false,
+          "can_delete": false,
+          "can_truncate": false
+        }
+      },
+      "actual": {
+        "dim_products": "80",
+        "dim_stores": "3",
+        "dim_date": "181",
+        "dim_time": "25762",
+        "fact_transactions": "149116",
+        "enriched_view": "149116",
+        "quantity": "214470",
+        "revenue": "698812.33",
+        "identity": {
+          "database": "postgres",
+          "current_user": "maven_dashboard_login",
+          "session_user": "maven_dashboard_login",
+          "server_version_num": 170012
+        },
+        "tls": {
+          "ssl": true,
+          "tls_version": "TLSv1.3"
+        },
+        "privileges": {
+          "schema_usage": true,
+          "schema_create": false,
+          "can_select": true,
+          "can_insert": false,
+          "can_update": false,
+          "can_delete": false,
+          "can_truncate": false
+        }
+      },
+      "status": "PASS",
+      "endpoint": null
+    },
+    {
+      "check_id": "SOURCE-HASHES-UNCHANGED",
+      "category": "integrity",
+      "expected": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "status": "PASS",
+      "endpoint": null
+    }
+  ],
+  "totals": {
+    "PASS": 157,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT_RUN": 0
+  },
+  "database_snapshot_before": {
+    "dim_products": "80",
+    "dim_stores": "3",
+    "dim_date": "181",
+    "dim_time": "25762",
+    "fact_transactions": "149116",
+    "enriched_view": "149116",
+    "quantity": "214470",
+    "revenue": "698812.33",
+    "identity": {
+      "database": "postgres",
+      "current_user": "maven_dashboard_login",
+      "session_user": "maven_dashboard_login",
+      "server_version_num": 170012
+    },
+    "tls": {
+      "ssl": true,
+      "tls_version": "TLSv1.3"
+    },
+    "privileges": {
+      "schema_usage": true,
+      "schema_create": false,
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false,
+      "can_truncate": false
+    }
+  },
+  "database_snapshot_after": {
+    "dim_products": "80",
+    "dim_stores": "3",
+    "dim_date": "181",
+    "dim_time": "25762",
+    "fact_transactions": "149116",
+    "enriched_view": "149116",
+    "quantity": "214470",
+    "revenue": "698812.33",
+    "identity": {
+      "database": "postgres",
+      "current_user": "maven_dashboard_login",
+      "session_user": "maven_dashboard_login",
+      "server_version_num": 170012
+    },
+    "tls": {
+      "ssl": true,
+      "tls_version": "TLSv1.3"
+    },
+    "privileges": {
+      "schema_usage": true,
+      "schema_create": false,
+      "can_select": true,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false,
+      "can_truncate": false
+    }
+  },
+  "source_sha256_before": {
+    "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_sha256_after": {
+    "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "synthetic_data_inserted": false,
+  "limitations": [
+    "Dynamic future dimensions are verified using valid filters and live database-derived metadata; no synthetic records were inserted.",
+    "A separately induced live database outage was not performed; generic database-error sanitization is covered by isolated unit tests."
+  ],
+  "previous_runtime_validation": {
+    "node": "v23.11.0",
+    "npm": "11.7.0",
+    "sandbox_build": {
+      "exit_code": 1,
+      "result": "spawn EPERM starting TypeScript worker"
+    },
+    "outside_sandbox_build": {
+      "exit_code": 0,
+      "result": "production build passed"
+    },
+    "api_http_checks": {
+      "passed": 157,
+      "failed": 0
+    },
+    "historical_only": true
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "database_size_before_bytes": 32749235,
+  "database_size_after_bytes": 63608499,
+  "database_size_delta_bytes": 30859264,
+  "database_size_after_rollback_regression_bytes": 63682227,
+  "relation_sizes_before": [
+    {
+      "relation": "dim_date",
+      "total_bytes": 40960
+    },
+    {
+      "relation": "dim_products",
+      "total_bytes": 40960
+    },
+    {
+      "relation": "dim_stores",
+      "total_bytes": 32768
+    },
+    {
+      "relation": "dim_time",
+      "total_bytes": 851968
+    },
+    {
+      "relation": "fact_transactions",
+      "total_bytes": 20471808
+    }
+  ],
+  "relation_sizes_after_initial_load": [
+    {
+      "relation": "dim_date",
+      "total_bytes": 65536
+    },
+    {
+      "relation": "dim_products",
+      "total_bytes": 49152
+    },
+    {
+      "relation": "dim_stores",
+      "total_bytes": 32768
+    },
+    {
+      "relation": "dim_time",
+      "total_bytes": 3104768
+    },
+    {
+      "relation": "fact_transactions",
+      "total_bytes": 49045504
+    }
+  ],
+  "relation_sizes_after_rollback_tests": [
+    {
+      "relation": "dim_date",
+      "table_bytes": 16384,
+      "index_bytes": 16384,
+      "total_bytes": 65536
+    },
+    {
+      "relation": "dim_products",
+      "table_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 49152
+    },
+    {
+      "relation": "dim_stores",
+      "table_bytes": 8192,
+      "index_bytes": 16384,
+      "total_bytes": 32768
+    },
+    {
+      "relation": "dim_time",
+      "table_bytes": 1351680,
+      "index_bytes": 1630208,
+      "total_bytes": 3047424
+    },
+    {
+      "relation": "fact_transactions",
+      "table_bytes": 13303808,
+      "index_bytes": 35717120,
+      "total_bytes": 49176576
+    }
+  ],
+  "free_plan_database_size_quota_bytes": 500000000,
+  "note": "Database size diukur langsung melalui PostgreSQL. Pengukuran awal dan segera pascaload berasal dari snapshot ETL pertama; snapshot pascaregression tercatat terpisah. Ukuran platform disk dan WAL tidak tersedia melalui query ini."
+}

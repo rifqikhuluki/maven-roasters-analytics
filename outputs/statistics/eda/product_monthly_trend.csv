@@ -1,0 +1,31 @@
+﻿year_month,product_id,transaction_count,quantity,product_detail,product_category,product_type,revenue
+2023-01,39,340,535,Latte Rg,Coffee,Barista Espresso,2273.75
+2023-01,41,312,456,Cappuccino Lg,Coffee,Barista Espresso,1938.00
+2023-01,55,293,441,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,1764.00
+2023-01,59,353,536,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,2412.00
+2023-01,61,330,497,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,2360.75
+2023-02,39,307,473,Latte Rg,Coffee,Barista Espresso,2010.25
+2023-02,41,299,450,Cappuccino Lg,Coffee,Barista Espresso,1912.50
+2023-02,55,308,482,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,1928.00
+2023-02,59,338,527,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,2371.50
+2023-02,61,335,490,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,2327.50
+2023-03,39,421,655,Latte Rg,Coffee,Barista Espresso,2783.75
+2023-03,41,423,623,Cappuccino Lg,Coffee,Barista Espresso,2647.75
+2023-03,55,412,625,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,2500.00
+2023-03,59,418,639,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,2875.50
+2023-03,61,418,636,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,3021.00
+2023-04,39,474,728,Latte Rg,Coffee,Barista Espresso,3094.00
+2023-04,41,464,706,Cappuccino Lg,Coffee,Barista Espresso,3000.50
+2023-04,55,483,739,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,2956.00
+2023-04,59,536,833,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,3748.50
+2023-04,61,486,735,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,3491.25
+2023-05,39,653,1019,Latte Rg,Coffee,Barista Espresso,4330.75
+2023-05,41,614,926,Cappuccino Lg,Coffee,Barista Espresso,3935.50
+2023-05,55,634,990,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,3960.00
+2023-05,59,674,1026,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,4617.00
+2023-05,61,688,1036,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,4921.00
+2023-06,39,701,1087,Latte Rg,Coffee,Barista Espresso,4619.75
+2023-06,41,660,990,Cappuccino Lg,Coffee,Barista Espresso,4207.50
+2023-06,55,700,1069,Morning Sunrise Chai Lg,Tea,Brewed Chai tea,4276.00
+2023-06,59,710,1107,Dark chocolate Lg,Drinking Chocolate,Hot chocolate,4981.50
+2023-06,61,704,1059,Sustainably Grown Organic Lg,Drinking Chocolate,Hot chocolate,5030.25

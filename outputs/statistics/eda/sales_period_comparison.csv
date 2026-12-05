@@ -1,0 +1,3 @@
+﻿current_start,current_end,previous_start,previous_end,days_current,days_previous,revenue_growth_pct,comparison_valid,comparison_type,revenue_current_usd,revenue_previous_usd,revenue_change_usd
+2023-02-01,2023-02-28,2023-01-01,2023-01-31,28,31,-6.773632571126475,True,Bulan penuh vs bulan kalender sebelumnya,76145.19,81677.74,-5532.55
+2023-06-16,2023-06-30,2023-06-01,2023-06-15,15,15,5.4027605017828995,True,Rentang parsial vs rentang sebelumnya dengan panjang sama,85432.50,81053.38,4379.12

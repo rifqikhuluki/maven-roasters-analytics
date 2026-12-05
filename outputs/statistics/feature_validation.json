@@ -1,0 +1,204 @@
+{
+  "task_id": "DATA-03",
+  "source_hashes": {
+    "raw_workbook": {
+      "path": "data/raw/coffee_shop_sales.xlsx",
+      "sha256_before": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+      "sha256_after": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+      "unchanged": true
+    },
+    "DATA02_intermediate": {
+      "path": "data/processed/coffee_shop_sales_cleaned_intermediate.csv",
+      "sha256_before_feature_stage": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+      "sha256_after_feature_stage": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+      "unchanged_during_feature_stage": true
+    }
+  },
+  "output_files": {
+    "enriched_intermediate_csv": {
+      "path": "data/processed/coffee_shop_sales_enriched_intermediate.csv",
+      "sha256": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+      "rows": 149116,
+      "columns": 22
+    },
+    "feature_dictionary_csv": "outputs/statistics/feature_dictionary.csv",
+    "feature_engineering_summary_csv": "outputs/statistics/feature_engineering_summary.csv"
+  },
+  "shape_before": {
+    "rows": 149116,
+    "columns": 11
+  },
+  "shape_after": {
+    "rows": 149116,
+    "columns": 22
+  },
+  "checks": {
+    "historical_row_count_preserved": true,
+    "exactly_22_columns": true,
+    "all_11_original_columns_retained": true,
+    "original_attributes_semantically_unchanged": true,
+    "transaction_id_set_unchanged": true,
+    "transaction_id_unique": true,
+    "no_missing_values": true,
+    "quantity_matches_DATA02": true,
+    "revenue_matches_DATA02_and_PRD": true,
+    "revenue_is_decimal_two_places": true,
+    "calendar_and_operational_features_valid": true,
+    "historical_time_periods_match_source": true,
+    "raw_workbook_hash_unchanged": true,
+    "DATA02_input_intermediate_hash_unchanged": true,
+    "cleaned_input_dataframe_unchanged": true,
+    "DATA02_intermediate_hash_unchanged_during_feature_stage": true,
+    "feature_csv_readback_matches": true,
+    "feature_dictionary_has_22_rows": true,
+    "feature_summary_has_11_rows": true,
+    "synthetic_tests_passed": true,
+    "boundary_time_tests_passed": true
+  },
+  "quantity": {
+    "before": 214470,
+    "after": 214470
+  },
+  "revenue_usd": {
+    "before": "698812.33",
+    "after": "698812.33"
+  },
+  "derived_features": [
+    "revenue",
+    "year",
+    "month",
+    "year_month",
+    "quarter",
+    "week",
+    "day_name",
+    "day_of_week",
+    "is_weekend",
+    "hour",
+    "time_period"
+  ],
+  "feature_validation": {
+    "rows": 149116,
+    "columns": 22,
+    "transaction_id_unique": true,
+    "missing_values": 0,
+    "time_period_distribution": {
+      "Morning": 81751,
+      "Afternoon": 44427,
+      "Evening": 22938
+    },
+    "year_distribution": {
+      "2023": 149116
+    },
+    "all_checks_passed": true
+  },
+  "feature_distributions": {
+    "year": {
+      "2023": 149116
+    },
+    "year_month": {
+      "2023-01": 17314,
+      "2023-02": 16359,
+      "2023-03": 21229,
+      "2023-04": 25335,
+      "2023-05": 33527,
+      "2023-06": 35352
+    },
+    "quarter": {
+      "1": 54902,
+      "2": 94214
+    },
+    "day_name": {
+      "Friday": 21701,
+      "Thursday": 21654,
+      "Monday": 21643,
+      "Wednesday": 21310,
+      "Tuesday": 21202,
+      "Sunday": 21096,
+      "Saturday": 20510
+    },
+    "is_weekend": {
+      "False": 107510,
+      "True": 41606
+    },
+    "hour": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 4594,
+      "7": 13428,
+      "8": 17654,
+      "9": 17764,
+      "10": 18545,
+      "11": 9766,
+      "12": 8708,
+      "13": 8714,
+      "14": 8933,
+      "15": 8979,
+      "16": 9093,
+      "17": 8745,
+      "18": 7498,
+      "19": 6092,
+      "20": 603,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "time_period": {
+      "Morning": 81751,
+      "Afternoon": 44427,
+      "Evening": 22938,
+      "Other": 0
+    }
+  },
+  "time_period_rules": {
+    "Morning": "06:00:00–11:59:59",
+    "Afternoon": "12:00:00–16:59:59",
+    "Evening": "17:00:00–20:59:59",
+    "Other": "Equivalent to PRD label Outside initial time bands; valid-time fallback for future data.",
+    "historical_other_count": 0,
+    "official_opening_hours_inferred": false
+  },
+  "price_residual_audit_note": {
+    "data01_binary_residual_records": 26049,
+    "prd_section_17_reference_count": 11851.0,
+    "material_precision_anomalies_above_tolerance": 0,
+    "maximum_residual": "7.105427357601001858711242676E-16",
+    "tolerance": "1E-12",
+    "rounding_rule": "Decimal.quantize(0.01, rounding=ROUND_HALF_UP)",
+    "prices_with_product_variation_before": 15,
+    "prices_with_product_variation_after": 15
+  },
+  "synthetic_validation": [
+    {
+      "case": "boundary times 00:00:00–23:59:59",
+      "passed": true
+    },
+    {
+      "case": "year/month rollover, ISO week-year, and leap day",
+      "passed": true
+    },
+    {
+      "case": "new product/store/IDs and 2024–2025 dates accepted",
+      "passed": true
+    },
+    {
+      "case": "Decimal revenue, deterministic repeat, and no input mutation",
+      "passed": true
+    },
+    {
+      "case": "unparsed date",
+      "passed": true
+    },
+    {
+      "case": "unparsed time",
+      "passed": true
+    },
+    {
+      "case": "price not Decimal cents",
+      "passed": true
+    }
+  ]
+}

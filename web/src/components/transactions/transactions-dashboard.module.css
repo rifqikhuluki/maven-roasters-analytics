@@ -1,0 +1,69 @@
+.page { display: grid; gap: 14px; min-width: 0; }
+.columnMenu summary,.exportButton,.searchBox button,.pagination button,.empty button,.error button,.drawerError button { min-height: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--foreground); font: inherit; font-size: 10px; text-decoration: none; cursor: pointer; }
+.columnMenu summary:focus-visible,.exportButton:focus-visible,.searchBox input:focus-visible,.searchBox button:focus-visible,.pagination button:focus-visible,.detailButton:focus-visible,.columnOptions input:focus-visible,.table th button:focus-visible,.empty button:focus-visible,.error button:focus-visible,.iconButton:focus-visible,.drawerError button:focus-visible { outline: 3px solid color-mix(in srgb,var(--brand-primary),transparent 35%); outline-offset: 2px; }
+.pagination button:disabled,.searchBox button:disabled { opacity: .55; cursor: not-allowed; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.searchBox { min-width: min(100%,320px); flex: 1 1 300px; min-height: 37px; display: flex; align-items: center; gap: 8px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--muted-foreground); }
+.searchBox input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 11px; }
+.searchBox input::placeholder { color: var(--muted-foreground); }
+.searchBox button { width: 27px; min-height: 27px; padding: 0; border: 0; }
+.columnMenu { position: relative; }
+.columnMenu summary { list-style: none; }
+.columnMenu summary::-webkit-details-marker { display: none; }
+.columnMenu[open] .columnOptions { position: absolute; z-index: 10; top: calc(100% + 5px); right: 0; width: 200px; display: grid; gap: 2px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: 0 8px 24px rgba(37,38,33,.12); }
+.columnOptions label { display: flex; align-items: center; gap: 8px; padding: 6px 4px; color: var(--foreground); font-size: 10px; cursor: pointer; }
+.columnOptions input { accent-color: var(--brand-primary); }
+.exportButton { border-color: var(--brand-primary); background: var(--brand-primary); color: #ffffff; font-weight: 600; }
+.exportButton:hover { border-color: var(--brand-primary); background: var(--brand-primary); filter: brightness(.96); }
+.exportStatus { margin: -7px 0 0; color: var(--muted-foreground); font-size: 9px; }
+.tableCard { min-width: 0; display: grid; gap: 14px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.resultSummary { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+.resultSummary strong { color: var(--foreground); font-size: 18px; font-variant-numeric: tabular-nums; }
+.resultSummary span,.resultSummary small { color: var(--muted-foreground); font-size: 10px; }
+.resultSummary small { margin-left: auto; }
+.tableScroll { width: 100%; min-width: 0; max-height: min(58vh, 520px); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: 9px; background: var(--card); }
+.table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; color: var(--foreground); font-size: 10px; }
+.table caption { text-align: left; }
+.table th { position: sticky; top: 0; z-index: 1; padding: 9px 11px; border-bottom: 1px solid var(--border); background: #f5f5f5; color: var(--muted-foreground); font-size: 9px; font-weight: 620; text-align: left; white-space: nowrap; }
+.table th button { min-height: auto; gap: 3px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
+.table td { max-width: 290px; height: 40px; padding: 7px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: color-mix(in srgb,var(--selected-surface),transparent 58%); }
+.numeric { text-align: right !important; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-geist-mono),ui-monospace,monospace; font-size: 9px; }
+.detailButton { min-height: 27px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font: inherit; font-size: 9px; cursor: pointer; }
+.pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+.pageInfo,.pageInfo label,.pageActions { display: flex; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 9px; }
+.pageInfo label { margin-left: 6px; }
+.pageInfo select { min-height: 31px; padding: 0 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); font: inherit; }
+.pageActions button { width: 32px; min-height: 31px; padding: 0; }
+.pageActions span { min-width: 88px; text-align: center; }
+.state,.empty { min-height: 170px; display: grid; place-content: center; justify-items: center; gap: 7px; padding: 24px; color: var(--muted-foreground); text-align: center; font-size: 11px; }
+.empty h2 { margin: 0; color: var(--foreground); font-size: 14px; }
+.empty p { margin: 0; }
+.empty button { margin-top: 5px; }
+.error { padding: 18px 0; border-top: 1px solid color-mix(in srgb,var(--negative),transparent 65%); color: var(--foreground); }
+.error h2 { margin: 0; color: var(--foreground); font-size: 14px; }
+.error p { color: var(--muted-foreground); font-size: 10px; }
+.drawerBackdrop { position: fixed; z-index: 80; inset: 0; display: flex; justify-content: flex-end; background: rgba(37,38,33,.34); }
+.drawer { width: min(520px,100%); height: 100%; overflow: auto; padding: 20px; background: var(--card); box-shadow: -12px 0 35px rgba(37,38,33,.16); }
+.drawerHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.drawerHeader span { color: var(--muted-foreground); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+.drawerHeader h2 { margin: 5px 0 0; color: var(--foreground); font-size: 17px; overflow-wrap: anywhere; }
+.iconButton { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--foreground); cursor: pointer; }
+.detailGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 14px; margin: 12px 0; }
+.detailGrid > div { min-width: 0; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.detailGrid dt { color: var(--muted-foreground); font-size: 8px; }
+.detailGrid dd { margin: 4px 0 0; color: var(--foreground); font-size: 11px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.drawerState,.drawerError { padding: 28px 4px; color: var(--muted-foreground); font-size: 11px; }
+.drawerError p { margin: 0 0 10px; }
+@media (max-width: 700px) {
+  .toolbar { align-items: stretch; }
+  .searchBox { flex-basis: 100%; }
+  .columnMenu summary,.exportButton { flex: 1; }
+  .tableCard { padding: 14px; }
+  .resultSummary small { flex-basis: 100%; margin-left: 0; }
+  .pageInfo { width: 100%; justify-content: space-between; }
+  .pagination { align-items: flex-start; }
+  .detailGrid { grid-template-columns: 1fr; }
+}

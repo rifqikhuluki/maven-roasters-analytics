@@ -1,0 +1,139 @@
+{
+  "task": "DB-03A",
+  "checked_at_utc": "2026-12-04T08:55:44.606264+00:00",
+  "connection_method": "Supabase Session Pooler (owner-provided DATABASE_ADMIN_URL)",
+  "environment": {
+    "python_version": "3.10.6",
+    "psycopg_version": "3.3.9",
+    "dotenv_version": "1.2.4",
+    "env_file_exists": true,
+    "admin_url_defined": true,
+    "ingestion_url_populated": true,
+    "readonly_url_populated": true,
+    "connection_url_or_password_recorded": false
+  },
+  "security": {
+    "sslmode_requested": "verify-full",
+    "certificate_verification": "VERIFIED_BY_LIBPQ_VERIFY_FULL",
+    "client_tls": {
+      "status": "PASS",
+      "encrypted": true,
+      "protocol": null,
+      "identity_verified": true
+    },
+    "database_backend_tls": {
+      "status": "AVAILABLE",
+      "encrypted": true,
+      "protocol": "TLSv1.3"
+    },
+    "queries_read_only": true,
+    "secrets_in_report": false,
+    "certificate_source": "DATABASE_SSLROOTCERT"
+  },
+  "target": {
+    "configured_project_name": "maven-roasters-analytics",
+    "project_name_verifiable_via_postgresql_protocol": false,
+    "target_identity_note": "PostgreSQL does not expose the Supabase dashboard project display name; the configured connection endpoint is the owner-provided target."
+  },
+  "checks": {
+    "environment_file": {
+      "status": "PASS",
+      "detail": "Environment file exists; values suppressed."
+    },
+    "admin_credential_present": {
+      "status": "PASS",
+      "detail": "DATABASE_ADMIN_URL is nonempty."
+    },
+    "application_credentials_state": {
+      "status": "PASS",
+      "detail": "Both application URLs are empty before DB-03C, or both are populated with distinct role-specific verify-full URLs for the administrator target; values suppressed."
+    },
+    "session_pooler_target": {
+      "status": "PASS",
+      "detail": "Configured endpoint matches the Supabase shared Session Pooler host and port."
+    },
+    "trusted_ca_certificate": {
+      "status": "PASS",
+      "detail": "A configured CA file was used with verify-full.",
+      "source": "DATABASE_SSLROOTCERT"
+    },
+    "client_tls_and_server_identity": {
+      "status": "PASS",
+      "detail": "Client-to-pooler TLS is active and verify-full certificate/hostname validation succeeded."
+    },
+    "server_version": {
+      "status": "PASS",
+      "detail": "PostgreSQL compatibility target is met."
+    },
+    "connection": {
+      "status": "PASS",
+      "detail": "Administrator connection succeeded."
+    },
+    "database_identity": {
+      "status": "PASS",
+      "detail": "Connected database and effective/session users were retrieved."
+    },
+    "schema_and_roles": {
+      "status": "PASS",
+      "detail": "Existing analytics schema, relations, and Maven role names were inspected."
+    },
+    "database_size": {
+      "status": "PASS",
+      "detail": "Current database size was read."
+    },
+    "database_backend_tls": {
+      "status": "PASS",
+      "detail": "pg_stat_ssl reports the PostgreSQL backend connection as encrypted."
+    }
+  },
+  "database": {
+    "version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+    "server_version_num": 170012,
+    "database_name": "postgres",
+    "current_user": "postgres",
+    "session_user": "postgres"
+  },
+  "schema_state": {
+    "analytics_schema_exists": true,
+    "relations": [
+      {
+        "name": "dim_date",
+        "kind": "r"
+      },
+      {
+        "name": "dim_products",
+        "kind": "r"
+      },
+      {
+        "name": "dim_stores",
+        "kind": "r"
+      },
+      {
+        "name": "dim_time",
+        "kind": "r"
+      },
+      {
+        "name": "fact_transactions",
+        "kind": "r"
+      },
+      {
+        "name": "v_transactions_enriched",
+        "kind": "v"
+      }
+    ],
+    "maven_roles": [
+      {
+        "name": "maven_dashboard_reader",
+        "can_login": false
+      },
+      {
+        "name": "maven_ingestion",
+        "can_login": false
+      }
+    ]
+  },
+  "database_size_bytes": 63690419,
+  "connection_error": null,
+  "final_status": "DONE",
+  "database_mutations_performed": false
+}

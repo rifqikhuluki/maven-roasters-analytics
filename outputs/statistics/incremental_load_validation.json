@@ -1,0 +1,462 @@
+{
+  "task": "ETL-02",
+  "mode": "dry_run",
+  "status": "DRY_RUN_PASSED",
+  "started_at_utc": "2026-12-04T09:30:19.315473+00:00",
+  "checks": [
+    {
+      "check_id": "ETL02-SOURCE-001",
+      "status": "PASS",
+      "detail": "CSV batch hash and source schema accepted."
+    },
+    {
+      "check_id": "ETL02-DATA-001",
+      "status": "PASS",
+      "detail": "Canonical validation and feature recomputation passed."
+    },
+    {
+      "check_id": "ETL02-PLAN-001",
+      "status": "PASS",
+      "detail": "Duplicate/new row categories reconcile."
+    },
+    {
+      "check_id": "ETL02-WRITE-001",
+      "status": "PASS",
+      "detail": "Dry-run used dashboard SELECT-only session; no writes were performed."
+    },
+    {
+      "check_id": "ETL02-SOURCE-HASH-002",
+      "status": "PASS",
+      "detail": "All DATA-05 source hashes remain unchanged."
+    }
+  ],
+  "credential_values_recorded": false,
+  "preflight": {
+    "environment": {
+      "sslmode": "verify-full forced by verified client configuration",
+      "ca_certificate_present": true,
+      "credential_file_ignored": true,
+      "credential_file_tracked": false,
+      "endpoint_match_across_roles": true,
+      "credential_values_recorded": false
+    },
+    "source_hashes": {
+      "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+      "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+      "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+      "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+    },
+    "database_sessions": {
+      "admin": {
+        "database": "postgres",
+        "current_user": "postgres",
+        "session_user": "postgres",
+        "postgresql_version": "17.12",
+        "server_version_num": 170012,
+        "backend_ssl": true,
+        "state": {
+          "counts": {
+            "dim_products": 80,
+            "dim_stores": 3,
+            "dim_date": 181,
+            "dim_time": 25762,
+            "fact_transactions": 149116,
+            "v_transactions_enriched": 149116
+          },
+          "transactions": 149116,
+          "quantity": 214470,
+          "revenue": "698812.33",
+          "fact_min_date": "2023-01-01",
+          "fact_max_date": "2023-06-30",
+          "database_size_bytes": 63764147,
+          "relation_sizes_bytes": {
+            "dim_date": {
+              "table_bytes": 16384,
+              "index_bytes": 32768,
+              "total_bytes": 90112
+            },
+            "dim_products": {
+              "table_bytes": 16384,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_stores": {
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_time": {
+              "table_bytes": 1351680,
+              "index_bytes": 1654784,
+              "total_bytes": 3047424
+            },
+            "fact_transactions": {
+              "table_bytes": 13303808,
+              "index_bytes": 35840000,
+              "total_bytes": 49176576
+            },
+            "v_transactions_enriched": {
+              "table_bytes": 0,
+              "index_bytes": 0,
+              "total_bytes": 0
+            }
+          },
+          "schema_validation": {
+            "passed": true,
+            "relations": {
+              "dim_date": "r",
+              "dim_products": "r",
+              "dim_stores": "r",
+              "dim_time": "r",
+              "fact_transactions": "r",
+              "v_transactions_enriched": "v"
+            },
+            "base_columns": 26,
+            "view_columns": 22,
+            "primary_keys": 5,
+            "foreign_keys": 4,
+            "validated_checks": 18,
+            "additional_indexes": 4,
+            "generated_revenue": {
+              "expression": "((transaction_qty)::numeric * unit_price)",
+              "precision": 12,
+              "scale": 2
+            }
+          }
+        }
+      },
+      "ingestion": {
+        "database": "postgres",
+        "current_user": "maven_ingestion_login",
+        "session_user": "maven_ingestion_login",
+        "postgresql_version": "17.12",
+        "server_version_num": 170012,
+        "backend_ssl": true,
+        "state": {
+          "counts": {
+            "dim_products": 80,
+            "dim_stores": 3,
+            "dim_date": 181,
+            "dim_time": 25762,
+            "fact_transactions": 149116,
+            "v_transactions_enriched": 149116
+          },
+          "transactions": 149116,
+          "quantity": 214470,
+          "revenue": "698812.33",
+          "fact_min_date": "2023-01-01",
+          "fact_max_date": "2023-06-30",
+          "database_size_bytes": 63764147,
+          "relation_sizes_bytes": {
+            "dim_date": {
+              "table_bytes": 16384,
+              "index_bytes": 32768,
+              "total_bytes": 90112
+            },
+            "dim_products": {
+              "table_bytes": 16384,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_stores": {
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_time": {
+              "table_bytes": 1351680,
+              "index_bytes": 1654784,
+              "total_bytes": 3047424
+            },
+            "fact_transactions": {
+              "table_bytes": 13303808,
+              "index_bytes": 35840000,
+              "total_bytes": 49176576
+            },
+            "v_transactions_enriched": {
+              "table_bytes": 0,
+              "index_bytes": 0,
+              "total_bytes": 0
+            }
+          },
+          "schema_validation": {
+            "passed": true,
+            "relations": {
+              "dim_date": "r",
+              "dim_products": "r",
+              "dim_stores": "r",
+              "dim_time": "r",
+              "fact_transactions": "r",
+              "v_transactions_enriched": "v"
+            },
+            "base_columns": 26,
+            "view_columns": 22,
+            "primary_keys": 5,
+            "foreign_keys": 4,
+            "validated_checks": 18,
+            "additional_indexes": 4,
+            "generated_revenue": {
+              "expression": "((transaction_qty)::numeric * unit_price)",
+              "precision": 12,
+              "scale": 2
+            }
+          }
+        }
+      },
+      "dashboard": {
+        "database": "postgres",
+        "current_user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login",
+        "postgresql_version": "17.12",
+        "server_version_num": 170012,
+        "backend_ssl": true,
+        "state": {
+          "counts": {
+            "dim_products": 80,
+            "dim_stores": 3,
+            "dim_date": 181,
+            "dim_time": 25762,
+            "fact_transactions": 149116,
+            "v_transactions_enriched": 149116
+          },
+          "transactions": 149116,
+          "quantity": 214470,
+          "revenue": "698812.33",
+          "fact_min_date": "2023-01-01",
+          "fact_max_date": "2023-06-30",
+          "database_size_bytes": 63764147,
+          "relation_sizes_bytes": {
+            "dim_date": {
+              "table_bytes": 16384,
+              "index_bytes": 32768,
+              "total_bytes": 90112
+            },
+            "dim_products": {
+              "table_bytes": 16384,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_stores": {
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "total_bytes": 65536
+            },
+            "dim_time": {
+              "table_bytes": 1351680,
+              "index_bytes": 1654784,
+              "total_bytes": 3047424
+            },
+            "fact_transactions": {
+              "table_bytes": 13303808,
+              "index_bytes": 35840000,
+              "total_bytes": 49176576
+            },
+            "v_transactions_enriched": {
+              "table_bytes": 0,
+              "index_bytes": 0,
+              "total_bytes": 0
+            }
+          },
+          "schema_validation": {
+            "passed": true,
+            "relations": {
+              "dim_date": "r",
+              "dim_products": "r",
+              "dim_stores": "r",
+              "dim_time": "r",
+              "fact_transactions": "r",
+              "v_transactions_enriched": "v"
+            },
+            "base_columns": 26,
+            "view_columns": 22,
+            "primary_keys": 5,
+            "foreign_keys": 4,
+            "validated_checks": 18,
+            "additional_indexes": 4,
+            "generated_revenue": {
+              "expression": "((transaction_qty)::numeric * unit_price)",
+              "precision": 12,
+              "scale": 2
+            }
+          }
+        }
+      }
+    },
+    "effective_privileges": {
+      "ingestion_schema_usage": true,
+      "ingestion_schema_create": false,
+      "ingestion_dimension_insert": true,
+      "ingestion_update": false,
+      "ingestion_delete": false,
+      "dashboard_select": true,
+      "dashboard_insert": false,
+      "dashboard_update": false,
+      "dashboard_delete": false
+    }
+  },
+  "batch_input": {
+    "filename": "incremental_batch_example.csv",
+    "sha256": "e01940d5ff023a774d57c939d551c3622dac287ee21d660b620c72cff9d6bfc1"
+  },
+  "batch": {
+    "filename": "incremental_batch_example.csv",
+    "sha256": "e01940d5ff023a774d57c939d551c3622dac287ee21d660b620c72cff9d6bfc1",
+    "input_format": "source_11",
+    "raw_rows": 3,
+    "within_batch_duplicate_excess_rows": 1,
+    "unique_transaction_ids": 2,
+    "diagnostics": {
+      "raw_rows": 3,
+      "valid_source_rows": 3,
+      "within_batch_duplicate_excess_rows": 1,
+      "unique_transaction_ids": 2,
+      "candidate_quantity": 3,
+      "candidate_revenue": "40.00",
+      "candidate_product_ids": 1,
+      "candidate_store_ids": 1,
+      "candidate_dates": 1,
+      "candidate_times": 2,
+      "text_changes_by_column": {
+        "store_location": 0,
+        "product_category": 0,
+        "product_type": 0,
+        "product_detail": 0
+      },
+      "price_diagnostics": {
+        "records_standardized": "3",
+        "binary_float_residual_records": "0",
+        "material_precision_anomaly_records": "0",
+        "maximum_absolute_residual": "0.00",
+        "tolerance": "1E-12",
+        "rounding_rule": "Decimal.quantize(0.01, rounding=ROUND_HALF_UP)"
+      },
+      "feature_validation": {
+        "rows": 2,
+        "columns": 22,
+        "transaction_id_unique": true,
+        "missing_values": 0,
+        "time_period_distribution": {
+          "Other": 2
+        },
+        "year_distribution": {
+          "2024": 2
+        },
+        "all_checks_passed": true
+      }
+    }
+  },
+  "timings_seconds": {
+    "extraction": 0.007977,
+    "validation": 0.005391,
+    "transformation": 0.009246,
+    "total_local": 0.03199,
+    "duplicate_detection_local": 0.0052498000441119075,
+    "total": 5.742439
+  },
+  "plan": {
+    "source_rows": 3,
+    "within_batch_duplicate_excess_rows": 1,
+    "unique_candidate_ids": 2,
+    "existing_exact_duplicates": 0,
+    "new_transactions": 2,
+    "new_dimensions": {
+      "products": 1,
+      "stores": 1,
+      "calendar_dates": 244,
+      "times": 2
+    },
+    "quantity_if_inserted": 3,
+    "revenue_if_inserted": "40.00",
+    "row_accounting_reconciles": true,
+    "database_state_read_only": {
+      "counts": {
+        "dim_products": 80,
+        "dim_stores": 3,
+        "dim_date": 181,
+        "dim_time": 25762,
+        "fact_transactions": 149116,
+        "v_transactions_enriched": 149116
+      },
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue": "698812.33",
+      "fact_min_date": "2023-01-01",
+      "fact_max_date": "2023-06-30",
+      "database_size_bytes": 63764147,
+      "relation_sizes_bytes": {
+        "dim_date": {
+          "table_bytes": 16384,
+          "index_bytes": 32768,
+          "total_bytes": 90112
+        },
+        "dim_products": {
+          "table_bytes": 16384,
+          "index_bytes": 16384,
+          "total_bytes": 65536
+        },
+        "dim_stores": {
+          "table_bytes": 8192,
+          "index_bytes": 16384,
+          "total_bytes": 65536
+        },
+        "dim_time": {
+          "table_bytes": 1351680,
+          "index_bytes": 1654784,
+          "total_bytes": 3047424
+        },
+        "fact_transactions": {
+          "table_bytes": 13303808,
+          "index_bytes": 35840000,
+          "total_bytes": 49176576
+        },
+        "v_transactions_enriched": {
+          "table_bytes": 0,
+          "index_bytes": 0,
+          "total_bytes": 0
+        }
+      },
+      "schema_validation": {
+        "passed": true,
+        "relations": {
+          "dim_date": "r",
+          "dim_products": "r",
+          "dim_stores": "r",
+          "dim_time": "r",
+          "fact_transactions": "r",
+          "v_transactions_enriched": "v"
+        },
+        "base_columns": 26,
+        "view_columns": 22,
+        "primary_keys": 5,
+        "foreign_keys": 4,
+        "validated_checks": 18,
+        "additional_indexes": 4,
+        "generated_revenue": {
+          "expression": "((transaction_qty)::numeric * unit_price)",
+          "precision": 12,
+          "scale": 2
+        }
+      }
+    }
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "finished_at_utc": "2026-12-04T09:30:25.057687+00:00",
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT_RUN": 0,
+    "total_checks": 5
+  }
+}

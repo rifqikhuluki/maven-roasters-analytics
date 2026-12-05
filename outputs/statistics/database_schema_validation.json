@@ -1,0 +1,310 @@
+{
+  "task": "DB-02",
+  "prd_version": "0.3",
+  "database_model_reference": "docs/database/database_model.md; Star Schema DB-01",
+  "postgresql_compatibility_target": ">= 15",
+  "postgresql_actual_version": "17.12",
+  "sql_files": [
+    "database/schema.sql",
+    "database/indexes.sql",
+    "database/views.sql",
+    "database/roles.sql",
+    "database/validation.sql",
+    "database/tests/schema_tests.sql"
+  ],
+  "documentation_files": [
+    "database/README.md"
+  ],
+  "static_validator": "database/tests/validate_static.py",
+  "table_definitions": {
+    "dim_products": [
+      "product_id",
+      "product_category",
+      "product_type",
+      "product_detail"
+    ],
+    "dim_stores": [
+      "store_id",
+      "store_location"
+    ],
+    "dim_date": [
+      "calendar_date",
+      "year",
+      "month",
+      "year_month",
+      "quarter",
+      "week",
+      "day_name",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "dim_time": [
+      "transaction_time",
+      "hour",
+      "time_period"
+    ],
+    "fact_transactions": [
+      "transaction_id",
+      "product_id",
+      "store_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "unit_price",
+      "revenue"
+    ]
+  },
+  "view_definitions": {
+    "analytics.v_transactions_enriched": [
+      "transaction_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "store_id",
+      "store_location",
+      "product_id",
+      "unit_price",
+      "product_category",
+      "product_type",
+      "product_detail",
+      "revenue",
+      "year",
+      "month",
+      "year_month",
+      "quarter",
+      "week",
+      "day_name",
+      "day_of_week",
+      "is_weekend",
+      "hour",
+      "time_period"
+    ]
+  },
+  "constraint_summary": {
+    "primary_keys": 5,
+    "foreign_keys": 4,
+    "check_constraints": 18,
+    "referential_actions": "ON DELETE RESTRICT; ON UPDATE RESTRICT"
+  },
+  "index_summary": [
+    {
+      "name": "idx_fact_transactions_date_time_id",
+      "table": "analytics.fact_transactions",
+      "method": "btree",
+      "columns": "transaction_date, transaction_time, transaction_id",
+      "runtime_measurement": "NOT_RUN"
+    },
+    {
+      "name": "idx_fact_transactions_store_date",
+      "table": "analytics.fact_transactions",
+      "method": "btree",
+      "columns": "store_id, transaction_date",
+      "runtime_measurement": "NOT_RUN"
+    },
+    {
+      "name": "idx_fact_transactions_product_date",
+      "table": "analytics.fact_transactions",
+      "method": "btree",
+      "columns": "product_id, transaction_date",
+      "runtime_measurement": "NOT_RUN"
+    },
+    {
+      "name": "idx_fact_transactions_time",
+      "table": "analytics.fact_transactions",
+      "method": "btree",
+      "columns": "transaction_time",
+      "runtime_measurement": "NOT_RUN"
+    }
+  ],
+  "role_privilege_summary": {
+    "maven_ingestion": "NOLOGIN group; USAGE/SELECT; INSERT dimensions and fact source columns only; no update/delete/truncate/DDL grants",
+    "maven_dashboard_reader": "NOLOGIN group; USAGE/SELECT only; no schema CREATE or ownership",
+    "public": "REVOKE on analytics schema and its tables/views; runtime effective ACL audit NOT_RUN",
+    "runtime_role_tests": "NOT_RUN"
+  },
+  "static_validation": {
+    "passed_checks": 21,
+    "failed_checks": 0,
+    "checks": [
+      {
+        "check_id": "ST-001",
+        "name": "DB-02 artifacts present",
+        "status": "PASS",
+        "evidence": "missing=[]"
+      },
+      {
+        "check_id": "ST-002",
+        "name": "DB-01 gate and baseline available",
+        "status": "PASS",
+        "evidence": "DB01=37 PASS/0 FAIL; PRD=0.3"
+      },
+      {
+        "check_id": "ST-003",
+        "name": "Five schema-qualified base tables",
+        "status": "PASS",
+        "evidence": "declared=['dim_products', 'dim_stores', 'dim_date', 'dim_time', 'fact_transactions']"
+      },
+      {
+        "check_id": "ST-004",
+        "name": "DB-01 dictionary covers 26 target columns",
+        "status": "PASS",
+        "evidence": "dictionary rows=26; model columns=26"
+      },
+      {
+        "check_id": "ST-005",
+        "name": "All 22 source fields mapped exactly once",
+        "status": "PASS",
+        "evidence": "mapping=22; final CSV header=22"
+      },
+      {
+        "check_id": "ST-006",
+        "name": "Setup scripts have transaction boundaries",
+        "status": "PASS",
+        "evidence": "schema/index/view/roles scripts begin and commit a transaction"
+      },
+      {
+        "check_id": "ST-007",
+        "name": "Setup SQL has no destructive reset command",
+        "status": "PASS",
+        "evidence": "setup scripts checked for executable DROP/TRUNCATE statements; test script separately asserts denied TRUNCATE"
+      },
+      {
+        "check_id": "ST-008",
+        "name": "Schema drift warning mechanism present",
+        "status": "PASS",
+        "evidence": "CREATE IF NOT EXISTS caveat documented; validation has structural assertions"
+      },
+      {
+        "check_id": "ST-009",
+        "name": "Named PK/FK/check constraints and safe actions",
+        "status": "PASS",
+        "evidence": "required names=13; FK action order compliant=True; cascade absent"
+      },
+      {
+        "check_id": "ST-010",
+        "name": "Generated stored NOT NULL revenue expression",
+        "status": "PASS",
+        "evidence": "revenue is a required stored generated value from quantity × unit_price"
+      },
+      {
+        "check_id": "ST-011",
+        "name": "Locale-independent calendar and time constraints",
+        "status": "PASS",
+        "evidence": "finite date, ISO fields, explicit English weekday CASE, time bands and 24:00 exclusion found"
+      },
+      {
+        "check_id": "ST-012",
+        "name": "Candidate B-tree indexes match DB-01",
+        "status": "PASS",
+        "evidence": "candidate indexes=['idx_fact_transactions_date_time_id', 'idx_fact_transactions_store_date', 'idx_fact_transactions_product_date', 'idx_fact_transactions_time']; PK duplicate index declarations absent"
+      },
+      {
+        "check_id": "ST-013",
+        "name": "Enriched view explicit 22-column contract/order",
+        "status": "PASS",
+        "evidence": "view columns=22; order_match=True"
+      },
+      {
+        "check_id": "ST-014",
+        "name": "Role design uses NOLOGIN groups and minimum grants",
+        "status": "PASS",
+        "evidence": "group roles, column-level fact INSERT, no elevated attributes or credentials"
+      },
+      {
+        "check_id": "ST-015",
+        "name": "Default privilege scope documented and explicit",
+        "status": "PASS",
+        "evidence": "defaults scoped to current creator and analytics schema"
+      },
+      {
+        "check_id": "ST-016",
+        "name": "Validation SQL inspects structural and access catalogs",
+        "status": "PASS",
+        "evidence": "catalog/privilege checks=9/9"
+      },
+      {
+        "check_id": "ST-017",
+        "name": "Isolated test coverage markers",
+        "status": "PASS",
+        "evidence": "asserted cases=22; exact SQLSTATE helper present"
+      },
+      {
+        "check_id": "ST-018",
+        "name": "No credentials embedded in SQL/docs",
+        "status": "PASS",
+        "evidence": "credential literal patterns not found in SQL artifacts"
+      },
+      {
+        "check_id": "ST-019",
+        "name": "README records order, safety, compatibility and pending runtime",
+        "status": "PASS",
+        "evidence": "operational guidance is present"
+      },
+      {
+        "check_id": "ST-020",
+        "name": "Source hashes match DATA-05 references",
+        "status": "PASS",
+        "evidence": "{\"cleaned_intermediate\": \"152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4\", \"enriched_intermediate\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"final_dataset\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"raw_workbook\": \"287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1\"}"
+      },
+      {
+        "check_id": "ST-021",
+        "name": "Source hashes unchanged during DB-02",
+        "status": "PASS",
+        "evidence": "{\"cleaned_intermediate\": \"152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4\", \"enriched_intermediate\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"final_dataset\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"raw_workbook\": \"287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1\"}"
+      }
+    ]
+  },
+  "runtime_validation": {
+    "passed_checks": 32,
+    "failed_checks": 0,
+    "not_run_checks": 0,
+    "evidence_report": "outputs/statistics/database_runtime_validation.json",
+    "actual_version": "PostgreSQL 17.12",
+    "runtime_connection": "verify-full; TLSv1.3",
+    "application_security_evidence": "outputs/statistics/database_security_validation.json",
+    "application_security_summary": {
+      "PASS": 60,
+      "FAIL": 0,
+      "WARNING": 0,
+      "NOT_RUN": 0,
+      "total_checks": 60
+    },
+    "note": "Runtime validation is recorded in the stage-specific DB-03 reports; the static validator does not supersede that evidence."
+  },
+  "test_environment": {
+    "psql_available": false,
+    "pg_ctl_available": false,
+    "postgres_server_binary_available": false,
+    "database_created": true,
+    "external_connection_attempted": true
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "open_issues": [
+    "Comprehensive application performance testing remains for later QA; ETL-01 records initial-load duration and PostgreSQL relation/storage measurements only."
+  ],
+  "final_implementation_status": "DONE ? runtime validation completed; historical initial load reconciled.",
+  "next_task": "ETL-02 ? Incremental Data Loading.",
+  "etl01_runtime_validation": {
+    "status": "LOADED_AND_RECONCILED",
+    "checks": {
+      "PASS": 9,
+      "FAIL": 0,
+      "WARNING": 1,
+      "NOT_RUN": 0,
+      "total_checks": 10
+    },
+    "full_source_rows_matched": 149116,
+    "final_read_only_reconciliation": "READ_ONLY_RECONCILIATION_PASSED"
+  }
+}

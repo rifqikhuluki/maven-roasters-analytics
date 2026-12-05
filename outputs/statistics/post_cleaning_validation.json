@@ -1,0 +1,179 @@
+{
+  "task_id": "DATA-02",
+  "source": {
+    "path": "data/raw/coffee_shop_sales.xlsx",
+    "sha256_before": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "sha256_after": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "hash_unchanged": true
+  },
+  "outputs": {
+    "intermediate_csv": "data/processed/coffee_shop_sales_cleaned_intermediate.csv",
+    "cleaning_summary_csv": "outputs/statistics/data_cleaning_summary.csv"
+  },
+  "before": {
+    "rows": 149116,
+    "columns": 11,
+    "transaction_id_unique": 149116,
+    "missing_cells": 0,
+    "duplicate_full_excess": 0,
+    "duplicate_id_excess": 0,
+    "duplicate_non_id_excess": 398,
+    "quantity": 214470,
+    "revenue_usd": "698812.33"
+  },
+  "after": {
+    "rows": 149116,
+    "columns": 11,
+    "transaction_id_unique": 149116,
+    "missing_cells": 0,
+    "duplicate_full_excess": 0,
+    "duplicate_id_excess": 0,
+    "duplicate_non_id_excess": 398,
+    "quantity": 214470,
+    "revenue_usd": "698812.33"
+  },
+  "checks": {
+    "row_count_preserved": true,
+    "column_count_preserved": true,
+    "transaction_id_unique": true,
+    "original_transaction_id_set_preserved": true,
+    "missing_values_after_zero": true,
+    "no_exact_duplicate_rows_after": true,
+    "no_leading_trailing_text_whitespace": true,
+    "positive_integer_quantity": true,
+    "positive_decimal_unit_price": true,
+    "unit_price_exactly_two_decimal_places": true,
+    "date_values_standardized": true,
+    "time_values_standardized_to_seconds": true,
+    "store_and_product_mappings_valid": true,
+    "total_quantity_unchanged": true,
+    "exact_revenue_unchanged": true,
+    "product_and_store_id_cardinality_preserved": true,
+    "raw_dataframe_unchanged": true,
+    "revenue_matches_DATA01_baseline": true
+  },
+  "text_changes_by_column": {
+    "store_location": 0,
+    "product_category": 0,
+    "product_type": 0,
+    "product_detail": 1952
+  },
+  "price_precision": {
+    "data01_binary_residual_records": 26049,
+    "prd_section_17_reference_count": 11851.0,
+    "material_precision_anomalies_above_tolerance": 0,
+    "maximum_residual": "7.105427357601001858711242676E-16",
+    "tolerance": "1E-12",
+    "rounding_rule": "Decimal.quantize(0.01, rounding=ROUND_HALF_UP)",
+    "prices_with_product_variation_before": 15,
+    "prices_with_product_variation_after": 15
+  },
+  "categorical_cardinality_before_after": [
+    {
+      "attribute": "store_id",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "attribute": "store_location",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "attribute": "product_id",
+      "before": 80,
+      "after": 80
+    },
+    {
+      "attribute": "product_category",
+      "before": 9,
+      "after": 9
+    },
+    {
+      "attribute": "product_type",
+      "before": 29,
+      "after": 29
+    },
+    {
+      "attribute": "product_detail",
+      "before": 80,
+      "after": 80
+    }
+  ],
+  "numeric_outlier_candidates": {
+    "quantity_before": 36,
+    "quantity_after": 36,
+    "unit_price_before": 4212,
+    "unit_price_after": 4212
+  },
+  "sample_validation": [
+    {
+      "case": "future date/new store/new product accepted; IDs preserved; duplicate non-ID attributes retained",
+      "passed": true,
+      "records": 2,
+      "text_trim_changes": {
+        "store_location": 1,
+        "product_category": 1,
+        "product_type": 0,
+        "product_detail": 1
+      }
+    },
+    {
+      "case": "missing required column",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: Kolom wajib tidak tersedia: ['product_detail']"
+    },
+    {
+      "case": "zero quantity",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: transaction_qty must be positive at row 0: '0'"
+    },
+    {
+      "case": "fractional quantity",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: transaction_qty must be an integer at row 0: '1.5'"
+    },
+    {
+      "case": "material sub-cent price",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: unit_price has material precision beyond two decimals at row 0: '2.345' (residual=0.005)"
+    },
+    {
+      "case": "duplicate transaction_id",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: transaction_id has 1 duplicate excess rows"
+    },
+    {
+      "case": "invalid transaction_time",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: transaction_time is not a valid time at row 0: '25:61:00'"
+    },
+    {
+      "case": "conflicting store mapping",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: store_id maps to multiple store_location values: [99]"
+    },
+    {
+      "case": "conflicting product metadata",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: product_id maps to conflicting metadata: [999]"
+    },
+    {
+      "case": "blank required text",
+      "passed": true,
+      "rejection": "Preprocessing rejected input: store_location: 1 required values missing/empty; store_id maps to multiple store_location values: [99]"
+    }
+  ],
+  "csv_readback": {
+    "rows": 149116,
+    "columns": 11,
+    "price_two_decimal_strings": true,
+    "date_iso": true,
+    "time_hh_mm_ss": true,
+    "round_trip_equal": true
+  },
+  "prds": {
+    "section_18_revenue_reference": "698812.33",
+    "section_17_price_residual_count_difference_documented": true
+  }
+}

@@ -1,0 +1,23 @@
+check_id,category,status,duration_seconds,details
+LOCAL-VALID-001,local,PASS,0.032334,"one valid record, exact Decimal revenue"
+LOCAL-VALID-002,local,PASS,0.022201,"2024 leap day, new category/type/store/product and Other accepted"
+LOCAL-DEDUP-001,local,PASS,0.021318,2 source rows = 1 within-batch excess + 1 candidate
+LOCAL-CONFLICT-001,local,PASS,0.00853,same ID with changed canonical quantity rejected
+LOCAL-DIM-CONFLICT-001,local,PASS,0.028139,conflicting product and store definitions within batch rejected before persistence
+LOCAL-DISTINCT-001,local,PASS,0.02462,identical business attributes with distinct IDs retained
+LOCAL-DERIVED-001,local,PASS,0.060785,enriched input recomputed; tampered year rejected
+LOCAL-INVALID-001,local,PASS,0.100349,12 invalid cases rejected as whole batches
+LOCAL-SCHEMA-001,local,PASS,0.005061,unsupported extra column rejected
+LOCAL-HASH-001,local,PASS,0.020823,input batch SHA-256 captured before parse
+MOCK-COMMIT-001,mock,PASS,1.4e-05,6 deterministic mocked persisted-state classifications; no network fault injection
+LIVE-PREFLIGHT-001,live_read_only,PASS,3.145466,"admin/ingestion/dashboard identities, verify-full TLS, schema, privileges, hashes"
+LIVE-BASELINE-001,live_read_only,PASS,33.199267,"149,116 x 22 exact source-to-view comparison; quantity/revenue baseline matches"
+LIVE-ROLLBACK-001,live_rollback_only,PASS,5.220737,"new product/store, future and backfill dates, calendar gaps, new times, 3 facts loaded and replayed, then full transaction rolled back"
+LIVE-ROLLBACK-002,live_rollback_only,PASS,7.307469,three injected failures rolled back; historical counts and totals unchanged
+LIVE-IDEMPOTENCY-001,live_rollback_only,PASS,3.124781,existing baseline transaction classified as exact duplicate; no dimension/fact writes
+LIVE-CONFLICT-001,live_rollback_only,PASS,5.289961,"existing transaction ID changes to quantity, price, date, and time rejected"
+LIVE-DIM-CONFLICT-001,live_rollback_only,PASS,2.71523,new IDs referencing existing product/store IDs with changed metadata rejected
+LIVE-LOCK-001,live_rollback_only,PASS,1.775048,second ingestion session timed out on shared transaction lock (55P03); no writes
+LIVE-BASELINE-002,live_read_only,PASS,0.971649,no synthetic records persisted; all six relations match ETL-01 baseline
+LIVE-COMMITTED-BATCH-001,live_committed,NOT_RUN,0.0,No owner-provided real incremental batch; committing synthetic data to the historical Supabase database is prohibited.
+ETL01-TIMING-001,historical_timing,WARNING,0.0,ETL-01 did not separately capture every commit/post-commit duration; this historical run is not reconstructed. ETL-02 instruments future real execution phases.

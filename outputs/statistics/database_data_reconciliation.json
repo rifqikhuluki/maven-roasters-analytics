@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "dim_products": 80,
+    "dim_stores": 3,
+    "dim_date": 181,
+    "dim_time": 25762,
+    "fact_transactions": 149116,
+    "v_transactions_enriched": 149116
+  },
+  "counts_match": true,
+  "distinct_transaction_ids": 149116,
+  "total_quantity": 214470,
+  "total_revenue": "698812.33",
+  "date_min": "2023-01-01",
+  "date_max": "2023-06-30",
+  "orphan_facts": 0,
+  "full_source_to_view_comparison": {
+    "matched_rows": 149116,
+    "expected_rows": 149116,
+    "mismatch_count": 0,
+    "first_mismatch_transaction_id": null
+  },
+  "passed": true,
+  "monthly": [
+    {
+      "year_month": "2023-01",
+      "transactions": 17314,
+      "units": 24870,
+      "revenue_usd": "81677.74"
+    },
+    {
+      "year_month": "2023-02",
+      "transactions": 16359,
+      "units": 23550,
+      "revenue_usd": "76145.19"
+    },
+    {
+      "year_month": "2023-03",
+      "transactions": 21229,
+      "units": 30406,
+      "revenue_usd": "98834.68"
+    },
+    {
+      "year_month": "2023-04",
+      "transactions": 25335,
+      "units": 36469,
+      "revenue_usd": "118941.08"
+    },
+    {
+      "year_month": "2023-05",
+      "transactions": 33527,
+      "units": 48233,
+      "revenue_usd": "156727.76"
+    },
+    {
+      "year_month": "2023-06",
+      "transactions": 35352,
+      "units": 50942,
+      "revenue_usd": "166485.88"
+    }
+  ],
+  "stores": [
+    {
+      "store_location": "Astoria",
+      "transactions": 50599,
+      "units": 70991,
+      "revenue_usd": "232243.91"
+    },
+    {
+      "store_location": "Hell's Kitchen",
+      "transactions": 50735,
+      "units": 71737,
+      "revenue_usd": "236511.17"
+    },
+    {
+      "store_location": "Lower Manhattan",
+      "transactions": 47782,
+      "units": 71742,
+      "revenue_usd": "230057.25"
+    }
+  ],
+  "dashboard_login": "maven_dashboard_login"
+}

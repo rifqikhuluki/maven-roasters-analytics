@@ -1,0 +1,1387 @@
+{
+  "task": "DB-03B",
+  "checked_at_utc": "2026-12-04T08:03:05.711044+00:00",
+  "mode": "validation only",
+  "connection": {
+    "method": "owner-configured Singapore Session Pooler",
+    "sslmode": "verify-full",
+    "credential_values_recorded": false
+  },
+  "checks": [
+    {
+      "check_id": "PRE-001",
+      "name": "DATA-05 source hashes match recorded references",
+      "status": "PASS",
+      "expected": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-002",
+      "name": "DB-02 static checks",
+      "status": "PASS",
+      "expected": "21 PASS, 0 FAIL",
+      "actual": {
+        "passed_checks": 21,
+        "failed_checks": 0,
+        "checks": [
+          {
+            "check_id": "ST-001",
+            "name": "DB-02 artifacts present",
+            "status": "PASS",
+            "evidence": "missing=[]"
+          },
+          {
+            "check_id": "ST-002",
+            "name": "DB-01 gate and baseline available",
+            "status": "PASS",
+            "evidence": "DB01=37 PASS/0 FAIL; PRD=0.3"
+          },
+          {
+            "check_id": "ST-003",
+            "name": "Five schema-qualified base tables",
+            "status": "PASS",
+            "evidence": "declared=['dim_products', 'dim_stores', 'dim_date', 'dim_time', 'fact_transactions']"
+          },
+          {
+            "check_id": "ST-004",
+            "name": "DB-01 dictionary covers 26 target columns",
+            "status": "PASS",
+            "evidence": "dictionary rows=26; model columns=26"
+          },
+          {
+            "check_id": "ST-005",
+            "name": "All 22 source fields mapped exactly once",
+            "status": "PASS",
+            "evidence": "mapping=22; final CSV header=22"
+          },
+          {
+            "check_id": "ST-006",
+            "name": "Setup scripts have transaction boundaries",
+            "status": "PASS",
+            "evidence": "schema/index/view/roles scripts begin and commit a transaction"
+          },
+          {
+            "check_id": "ST-007",
+            "name": "Setup SQL has no destructive reset command",
+            "status": "PASS",
+            "evidence": "setup scripts checked for executable DROP/TRUNCATE statements; test script separately asserts denied TRUNCATE"
+          },
+          {
+            "check_id": "ST-008",
+            "name": "Schema drift warning mechanism present",
+            "status": "PASS",
+            "evidence": "CREATE IF NOT EXISTS caveat documented; validation has structural assertions"
+          },
+          {
+            "check_id": "ST-009",
+            "name": "Named PK/FK/check constraints and safe actions",
+            "status": "PASS",
+            "evidence": "required names=13; FK action order compliant=True; cascade absent"
+          },
+          {
+            "check_id": "ST-010",
+            "name": "Generated stored NOT NULL revenue expression",
+            "status": "PASS",
+            "evidence": "revenue is a required stored generated value from quantity × unit_price"
+          },
+          {
+            "check_id": "ST-011",
+            "name": "Locale-independent calendar and time constraints",
+            "status": "PASS",
+            "evidence": "finite date, ISO fields, explicit English weekday CASE, time bands and 24:00 exclusion found"
+          },
+          {
+            "check_id": "ST-012",
+            "name": "Candidate B-tree indexes match DB-01",
+            "status": "PASS",
+            "evidence": "candidate indexes=['idx_fact_transactions_date_time_id', 'idx_fact_transactions_store_date', 'idx_fact_transactions_product_date', 'idx_fact_transactions_time']; PK duplicate index declarations absent"
+          },
+          {
+            "check_id": "ST-013",
+            "name": "Enriched view explicit 22-column contract/order",
+            "status": "PASS",
+            "evidence": "view columns=22; order_match=True"
+          },
+          {
+            "check_id": "ST-014",
+            "name": "Role design uses NOLOGIN groups and minimum grants",
+            "status": "PASS",
+            "evidence": "group roles, column-level fact INSERT, no elevated attributes or credentials"
+          },
+          {
+            "check_id": "ST-015",
+            "name": "Default privilege scope documented and explicit",
+            "status": "PASS",
+            "evidence": "defaults scoped to current creator and analytics schema"
+          },
+          {
+            "check_id": "ST-016",
+            "name": "Validation SQL inspects structural and access catalogs",
+            "status": "PASS",
+            "evidence": "catalog/privilege checks=9/9"
+          },
+          {
+            "check_id": "ST-017",
+            "name": "Isolated test coverage markers",
+            "status": "PASS",
+            "evidence": "asserted cases=22; exact SQLSTATE helper present"
+          },
+          {
+            "check_id": "ST-018",
+            "name": "No credentials embedded in SQL/docs",
+            "status": "PASS",
+            "evidence": "credential literal patterns not found in SQL artifacts"
+          },
+          {
+            "check_id": "ST-019",
+            "name": "README records order, safety, compatibility and pending runtime",
+            "status": "PASS",
+            "evidence": "operational guidance is present"
+          },
+          {
+            "check_id": "ST-020",
+            "name": "Source hashes match DATA-05 references",
+            "status": "PASS",
+            "evidence": "{\"cleaned_intermediate\": \"152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4\", \"enriched_intermediate\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"final_dataset\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"raw_workbook\": \"287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1\"}"
+          },
+          {
+            "check_id": "ST-021",
+            "name": "Source hashes unchanged during DB-02",
+            "status": "PASS",
+            "evidence": "{\"cleaned_intermediate\": \"152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4\", \"enriched_intermediate\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"final_dataset\": \"81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938\", \"raw_workbook\": \"287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1\"}"
+          }
+        ]
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-003",
+      "name": "Owner-provided Singapore Session Pooler endpoint",
+      "status": "PASS",
+      "expected": {
+        "pooler": true,
+        "port": 5432,
+        "region": "ap-southeast-1"
+      },
+      "actual": {
+        "pooler": true,
+        "port": "5432",
+        "region_match": true
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-004",
+      "name": "Database identity matches DB-03A",
+      "status": "PASS",
+      "expected": {
+        "database": "postgres",
+        "user": "postgres",
+        "version_num": 170012
+      },
+      "actual": {
+        "database": "postgres",
+        "current_user": "postgres",
+        "session_user": "postgres",
+        "version_num": 170012
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-005",
+      "name": "SSL verify-full and backend TLS",
+      "status": "PASS",
+      "expected": "certificate verified; client/backend TLS active",
+      "actual": {
+        "client_tls": true,
+        "backend_ssl": true,
+        "backend_protocol": "TLSv1.3",
+        "certificate": "database/certs/prod-ca-2021.crt"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-006",
+      "name": "PostgreSQL >= 15",
+      "status": "PASS",
+      "expected": ">= 150000",
+      "actual": 170012,
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-007",
+      "name": "Analytics target is empty or already matches the approved object set",
+      "status": "PASS",
+      "expected": {
+        "empty_before_first_deploy": true,
+        "or_exact_expected_object_set": true
+      },
+      "actual": {
+        "empty": false,
+        "exact_existing_set": true,
+        "relations": [
+          {
+            "name": "dim_date",
+            "kind": "r"
+          },
+          {
+            "name": "dim_products",
+            "kind": "r"
+          },
+          {
+            "name": "dim_stores",
+            "kind": "r"
+          },
+          {
+            "name": "dim_time",
+            "kind": "r"
+          },
+          {
+            "name": "fact_transactions",
+            "kind": "r"
+          },
+          {
+            "name": "v_transactions_enriched",
+            "kind": "v"
+          }
+        ]
+      },
+      "scope": "critical",
+      "detail": "Existing expected objects are validated in place; DDL is not rerun."
+    },
+    {
+      "check_id": "PRE-008",
+      "name": "Application role state matches validation phase",
+      "status": "PASS",
+      "expected": "absent before deployment or all roles present after successful DB-03C validation",
+      "actual": {
+        "groups": [
+          "maven_dashboard_reader",
+          "maven_ingestion"
+        ],
+        "logins": [
+          "maven_dashboard_login",
+          "maven_ingestion_login"
+        ],
+        "db03c_security_validated": true
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-009",
+      "name": "Administrator environment file ignored and untracked",
+      "status": "PASS",
+      "expected": {
+        "ignored": true,
+        "tracked": false
+      },
+      "actual": {
+        "ignored": true,
+        "tracked": false
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PRE-010",
+      "name": "Configured CA matches owner-provided file",
+      "status": "PASS",
+      "expected": "database/certs/prod-ca-2021.crt",
+      "actual": {
+        "matches": true,
+        "certificate_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PG-001",
+      "name": "PostgreSQL >= 15",
+      "status": "PASS",
+      "expected": ">= 150000",
+      "actual": 170012,
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PG-002",
+      "name": "Client TLS and verify-full",
+      "status": "PASS",
+      "expected": "encrypted; verify-full",
+      "actual": {
+        "client_tls": true,
+        "sslmode": "verify-full"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "PG-003",
+      "name": "PostgreSQL backend TLS",
+      "status": "PASS",
+      "expected": true,
+      "actual": {
+        "encrypted": true,
+        "protocol": "TLSv1.3"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-001",
+      "name": "analytics schema owner",
+      "status": "PASS",
+      "expected": "postgres",
+      "actual": "postgres",
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-002",
+      "name": "Exact base-table/view set",
+      "status": "PASS",
+      "expected": {
+        "dim_products": "r",
+        "dim_stores": "r",
+        "dim_date": "r",
+        "dim_time": "r",
+        "fact_transactions": "r",
+        "v_transactions_enriched": "v"
+      },
+      "actual": {
+        "dim_date": "r",
+        "dim_products": "r",
+        "dim_stores": "r",
+        "dim_time": "r",
+        "fact_transactions": "r",
+        "v_transactions_enriched": "v"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-003",
+      "name": "Columns, order, semantic types, numeric scale, nullability",
+      "status": "PASS",
+      "expected": {
+        "base_columns": 26,
+        "view_columns": 22,
+        "unit_price": "NUMERIC(10,2)",
+        "revenue": "NUMERIC(12,2)",
+        "time_precision": 0
+      },
+      "actual": {
+        "base_columns": 26,
+        "view_columns": 22,
+        "base_nullable_types_match": true,
+        "view_types_match": true,
+        "money_precision_scale_match": true,
+        "time_precision_match": true
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-003A",
+      "name": "Primary-key names and columns",
+      "status": "PASS",
+      "expected": [
+        [
+          "dim_date",
+          "pk_dim_date",
+          "calendar_date"
+        ],
+        [
+          "dim_products",
+          "pk_dim_products",
+          "product_id"
+        ],
+        [
+          "dim_stores",
+          "pk_dim_stores",
+          "store_id"
+        ],
+        [
+          "dim_time",
+          "pk_dim_time",
+          "transaction_time"
+        ],
+        [
+          "fact_transactions",
+          "pk_fact_transactions",
+          "transaction_id"
+        ]
+      ],
+      "actual": [
+        [
+          "dim_date",
+          "pk_dim_date",
+          "calendar_date"
+        ],
+        [
+          "dim_products",
+          "pk_dim_products",
+          "product_id"
+        ],
+        [
+          "dim_stores",
+          "pk_dim_stores",
+          "store_id"
+        ],
+        [
+          "dim_time",
+          "pk_dim_time",
+          "transaction_time"
+        ],
+        [
+          "fact_transactions",
+          "pk_fact_transactions",
+          "transaction_id"
+        ]
+      ],
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-004",
+      "name": "Validated primary/foreign/check constraints",
+      "status": "PASS",
+      "expected": {
+        "primary_keys": 5,
+        "foreign_keys": 4,
+        "check_constraints": 18,
+        "validated": true
+      },
+      "actual": {
+        "p": 5,
+        "f": 4,
+        "c": 18
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-005",
+      "name": "Foreign-key actions are RESTRICT",
+      "status": "PASS",
+      "expected": "4 FKs; ON UPDATE/DELETE RESTRICT",
+      "actual": [
+        {
+          "name": "fk_fact_transactions_date",
+          "update": "r",
+          "delete": "r",
+          "validated": true
+        },
+        {
+          "name": "fk_fact_transactions_product",
+          "update": "r",
+          "delete": "r",
+          "validated": true
+        },
+        {
+          "name": "fk_fact_transactions_store",
+          "update": "r",
+          "delete": "r",
+          "validated": true
+        },
+        {
+          "name": "fk_fact_transactions_time",
+          "update": "r",
+          "delete": "r",
+          "validated": true
+        }
+      ],
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-005A",
+      "name": "Foreign-key mappings",
+      "status": "PASS",
+      "expected": [
+        [
+          "fk_fact_transactions_date",
+          "transaction_date",
+          "dim_date",
+          "calendar_date"
+        ],
+        [
+          "fk_fact_transactions_product",
+          "product_id",
+          "dim_products",
+          "product_id"
+        ],
+        [
+          "fk_fact_transactions_store",
+          "store_id",
+          "dim_stores",
+          "store_id"
+        ],
+        [
+          "fk_fact_transactions_time",
+          "transaction_time",
+          "dim_time",
+          "transaction_time"
+        ]
+      ],
+      "actual": [
+        [
+          "fk_fact_transactions_date",
+          "transaction_date",
+          "dim_date",
+          "calendar_date"
+        ],
+        [
+          "fk_fact_transactions_product",
+          "product_id",
+          "dim_products",
+          "product_id"
+        ],
+        [
+          "fk_fact_transactions_store",
+          "store_id",
+          "dim_stores",
+          "store_id"
+        ],
+        [
+          "fk_fact_transactions_time",
+          "transaction_time",
+          "dim_time",
+          "transaction_time"
+        ]
+      ],
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-006",
+      "name": "Stored generated revenue expression",
+      "status": "PASS",
+      "expected": "quantity * transaction-level unit_price",
+      "actual": [
+        "ALWAYS",
+        "s",
+        "((transaction_qty)::numeric * unit_price)"
+      ],
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-007",
+      "name": "Four additional B-tree indexes and five PK indexes valid",
+      "status": "PASS",
+      "expected": {
+        "additional": {
+          "idx_fact_transactions_date_time_id": [
+            "transaction_date",
+            "transaction_time",
+            "transaction_id"
+          ],
+          "idx_fact_transactions_store_date": [
+            "store_id",
+            "transaction_date"
+          ],
+          "idx_fact_transactions_product_date": [
+            "product_id",
+            "transaction_date"
+          ],
+          "idx_fact_transactions_time": [
+            "transaction_time"
+          ]
+        },
+        "total_indexes": 9
+      },
+      "actual": {
+        "total_indexes": 9,
+        "additional": {
+          "idx_fact_transactions_date_time_id": {
+            "method": "btree",
+            "valid": true,
+            "ready": true,
+            "definition": "CREATE INDEX idx_fact_transactions_date_time_id ON analytics.fact_transactions USING btree (transaction_date, transaction_time, transaction_id)"
+          },
+          "idx_fact_transactions_product_date": {
+            "method": "btree",
+            "valid": true,
+            "ready": true,
+            "definition": "CREATE INDEX idx_fact_transactions_product_date ON analytics.fact_transactions USING btree (product_id, transaction_date)"
+          },
+          "idx_fact_transactions_store_date": {
+            "method": "btree",
+            "valid": true,
+            "ready": true,
+            "definition": "CREATE INDEX idx_fact_transactions_store_date ON analytics.fact_transactions USING btree (store_id, transaction_date)"
+          },
+          "idx_fact_transactions_time": {
+            "method": "btree",
+            "valid": true,
+            "ready": true,
+            "definition": "CREATE INDEX idx_fact_transactions_time ON analytics.fact_transactions USING btree (transaction_time)"
+          }
+        }
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "CAT-008",
+      "name": "Analytical view shape and security_invoker",
+      "status": "PASS",
+      "expected": [
+        "transaction_id",
+        "transaction_date",
+        "transaction_time",
+        "transaction_qty",
+        "store_id",
+        "store_location",
+        "product_id",
+        "unit_price",
+        "product_category",
+        "product_type",
+        "product_detail",
+        "revenue",
+        "year",
+        "month",
+        "year_month",
+        "quarter",
+        "week",
+        "day_name",
+        "day_of_week",
+        "is_weekend",
+        "hour",
+        "time_period"
+      ],
+      "actual": {
+        "columns": [
+          "transaction_id",
+          "transaction_date",
+          "transaction_time",
+          "transaction_qty",
+          "store_id",
+          "store_location",
+          "product_id",
+          "unit_price",
+          "product_category",
+          "product_type",
+          "product_detail",
+          "revenue",
+          "year",
+          "month",
+          "year_month",
+          "quarter",
+          "week",
+          "day_name",
+          "day_of_week",
+          "is_weekend",
+          "hour",
+          "time_period"
+        ],
+        "reloptions": [
+          "security_invoker=true"
+        ],
+        "definition": " SELECT f.transaction_id,\n    f.transaction_date,\n    f.transaction_time,\n    f.transaction_qty,\n    f.store_id,\n    s.store_location,\n    f.product_id,\n    f.unit_price,\n    p.product_category,\n    p.product_type,\n    p.product_detail,\n    f.revenue,\n    d.year,\n    d.month,\n    d.year_month,\n    d.quarter,\n    d.week,\n    d.day_name,\n    d.day_of_week,\n    d.is_weekend,\n    tm.hour,\n    tm.time_period\n   FROM analytics.fact_transactions f\n     JOIN analytics.dim_products p ON p.product_id = f.product_id\n     JOIN analytics.dim_stores s ON s.store_id = f.store_id\n     JOIN analytics.dim_date d ON d.calendar_date = f.transaction_date\n     JOIN analytics.dim_time tm ON tm.transaction_time = f.transaction_time;"
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-002",
+      "name": "No PUBLIC privileges on analytics objects",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0,
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-001",
+      "name": "Application role state matches a supported DB-03 phase",
+      "status": "PASS",
+      "expected": "roles absent before DB-03C or all four provisioned after DB-03C",
+      "actual": {
+        "groups": [
+          "maven_dashboard_reader",
+          "maven_ingestion"
+        ],
+        "logins": [
+          "maven_dashboard_login",
+          "maven_ingestion_login"
+        ]
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-003",
+      "name": "Effective application-role privilege validation",
+      "status": "PASS",
+      "expected": "DB-03C security report passes",
+      "actual": {
+        "PASS": 60,
+        "FAIL": 0,
+        "WARNING": 0,
+        "NOT_RUN": 0,
+        "total_checks": 60
+      },
+      "scope": "db03c",
+      "detail": "Validated by the independent authenticated-session security validator"
+    },
+    {
+      "check_id": "DATA-001",
+      "name": "Empty schema after deployment and tests",
+      "status": "PASS",
+      "expected": "0 rows in each table and view",
+      "actual": {
+        "tables": {
+          "dim_products": 0,
+          "dim_stores": 0,
+          "dim_date": 0,
+          "dim_time": 0,
+          "fact_transactions": 0
+        },
+        "view": 0
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "SQL-001",
+      "name": "Applicable validation.sql checks",
+      "status": "PASS",
+      "expected": "schema, columns, constraints, generated value, PUBLIC ACL and empty integrity checks",
+      "actual": "executed; only combined application-role block deferred",
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "TEST-001",
+      "name": "Applicable schema_tests.sql positive/negative cases and rollback",
+      "status": "PASS",
+      "expected": {
+        "negative_cases": 30,
+        "positive_fixture_rows": 4,
+        "post_rollback_rows": 0
+      },
+      "actual": {
+        "negative_cases_passed": 30,
+        "positive_fixture_rows": 4,
+        "post_rollback": {
+          "tables": {
+            "dim_products": 0,
+            "dim_stores": 0,
+            "dim_date": 0,
+            "dim_time": 0,
+            "fact_transactions": 0
+          },
+          "view": 0
+        },
+        "error": null
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "QUERY-001",
+      "name": "Representative SQL query planning",
+      "status": "PASS",
+      "expected": {
+        "queries": 14,
+        "all planned": true
+      },
+      "actual": {
+        "passed": 14,
+        "failed": 0
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "DATA-002",
+      "name": "No historical or synthetic records remain",
+      "status": "PASS",
+      "expected": "0 rows in each table/view",
+      "actual": {
+        "tables": {
+          "dim_products": 0,
+          "dim_stores": 0,
+          "dim_date": 0,
+          "dim_time": 0,
+          "fact_transactions": 0
+        },
+        "view": 0
+      },
+      "scope": "critical",
+      "detail": ""
+    },
+    {
+      "check_id": "INT-001",
+      "name": "Dataset hashes unchanged",
+      "status": "PASS",
+      "expected": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "scope": "critical",
+      "detail": ""
+    }
+  ],
+  "deployment": {
+    "status": "PASS",
+    "scripts": [
+      "database/schema.sql",
+      "database/indexes.sql",
+      "database/views.sql"
+    ],
+    "atomic_transaction": true,
+    "roles_sql_executed": false,
+    "ddl_executed_this_invocation": false,
+    "note": "Existing deployed schema was validated; validation-only mode performed no DDL."
+  },
+  "initial_database_state": {
+    "server_version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+    "server_version_num": 170012,
+    "database": "postgres",
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "client_tls": true,
+    "backend_ssl": true,
+    "backend_tls_protocol": "TLSv1.3",
+    "analytics_schema_exists": true,
+    "analytics_schema_owner": "postgres",
+    "analytics_relations": [
+      {
+        "name": "dim_date",
+        "kind": "r"
+      },
+      {
+        "name": "dim_products",
+        "kind": "r"
+      },
+      {
+        "name": "dim_stores",
+        "kind": "r"
+      },
+      {
+        "name": "dim_time",
+        "kind": "r"
+      },
+      {
+        "name": "fact_transactions",
+        "kind": "r"
+      },
+      {
+        "name": "v_transactions_enriched",
+        "kind": "v"
+      }
+    ],
+    "maven_application_roles": [
+      "maven_dashboard_reader",
+      "maven_ingestion"
+    ],
+    "user_schemas": [
+      "analytics",
+      "auth",
+      "extensions",
+      "graphql",
+      "graphql_public",
+      "pgbouncer",
+      "public",
+      "realtime",
+      "storage",
+      "vault"
+    ],
+    "database_size_bytes": 11564723
+  },
+  "database_after_deployment": {
+    "server_version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+    "server_version_num": 170012,
+    "database": "postgres",
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "client_tls": true,
+    "backend_ssl": true,
+    "backend_tls_protocol": "TLSv1.3",
+    "analytics_schema_exists": true,
+    "analytics_schema_owner": "postgres",
+    "analytics_relations": [
+      {
+        "name": "dim_date",
+        "kind": "r"
+      },
+      {
+        "name": "dim_products",
+        "kind": "r"
+      },
+      {
+        "name": "dim_stores",
+        "kind": "r"
+      },
+      {
+        "name": "dim_time",
+        "kind": "r"
+      },
+      {
+        "name": "fact_transactions",
+        "kind": "r"
+      },
+      {
+        "name": "v_transactions_enriched",
+        "kind": "v"
+      }
+    ],
+    "maven_application_roles": [
+      "maven_dashboard_reader",
+      "maven_ingestion"
+    ],
+    "user_schemas": [
+      "analytics",
+      "auth",
+      "extensions",
+      "graphql",
+      "graphql_public",
+      "pgbouncer",
+      "public",
+      "realtime",
+      "storage",
+      "vault"
+    ],
+    "database_size_bytes": 11564723
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "final_row_counts": {
+    "tables": {
+      "dim_products": 0,
+      "dim_stores": 0,
+      "dim_date": 0,
+      "dim_time": 0,
+      "fact_transactions": 0
+    },
+    "view": 0
+  },
+  "database_size": {
+    "before_deployment_bytes": 11466419,
+    "at_validation_start_bytes": 11564723,
+    "after_deployment_and_tests_bytes": 11564723,
+    "analytics_relation_sizes": [
+      {
+        "relation": "idx_fact_transactions_date_time_id",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "idx_fact_transactions_product_date",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "idx_fact_transactions_store_date",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "idx_fact_transactions_time",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "pk_dim_date",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "pk_dim_products",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "pk_dim_stores",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "pk_dim_time",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "pk_fact_transactions",
+        "kind": "i",
+        "bytes": 16384
+      },
+      {
+        "relation": "dim_date",
+        "kind": "r",
+        "bytes": 32768
+      },
+      {
+        "relation": "dim_products",
+        "kind": "r",
+        "bytes": 32768
+      },
+      {
+        "relation": "dim_stores",
+        "kind": "r",
+        "bytes": 32768
+      },
+      {
+        "relation": "dim_time",
+        "kind": "r",
+        "bytes": 49152
+      },
+      {
+        "relation": "fact_transactions",
+        "kind": "r",
+        "bytes": 106496
+      },
+      {
+        "relation": "v_transactions_enriched",
+        "kind": "v",
+        "bytes": 0
+      }
+    ],
+    "empty_schema_measurement_only": true,
+    "measurement_note": "Size is measured after rollback-only synthetic tests; row counts are zero. Physical relation pages may include reusable space from aborted test inserts; no final storage estimate is inferred."
+  },
+  "application_role_tests": {
+    "status": "PASS",
+    "source": "outputs/statistics/database_security_validation.json",
+    "evidence": {
+      "PASS": 60,
+      "FAIL": 0,
+      "WARNING": 0,
+      "NOT_RUN": 0,
+      "total_checks": 60
+    }
+  },
+  "database_mutations": {
+    "ddl_performed": false,
+    "historical_data_loaded": false,
+    "synthetic_rows_persisted": false,
+    "application_roles_created": false
+  },
+  "failure": null,
+  "final_status": "DONE",
+  "predeployment_state_reference": {
+    "source_report": "outputs/statistics/supabase_connection_validation.json",
+    "database": "postgres",
+    "server_version": "PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit",
+    "analytics_schema_exists": true,
+    "analytics_relations": [
+      {
+        "name": "dim_date",
+        "kind": "r"
+      },
+      {
+        "name": "dim_products",
+        "kind": "r"
+      },
+      {
+        "name": "dim_stores",
+        "kind": "r"
+      },
+      {
+        "name": "dim_time",
+        "kind": "r"
+      },
+      {
+        "name": "fact_transactions",
+        "kind": "r"
+      },
+      {
+        "name": "v_transactions_enriched",
+        "kind": "v"
+      }
+    ],
+    "maven_application_roles": [],
+    "database_size_bytes": 11466419
+  },
+  "integrity_tests": {
+    "source": "database/tests/schema_tests.sql; role-independent prefix",
+    "positive_cases": "PASS",
+    "negative_cases": [
+      {
+        "label": "duplicate product primary key",
+        "expected_sqlstate": "23505",
+        "status": "PASS"
+      },
+      {
+        "label": "product required value",
+        "expected_sqlstate": "23502",
+        "status": "PASS"
+      },
+      {
+        "label": "empty product text",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "whitespace-only product text",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "whitespace-only store text",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "non-positive product ID",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "non-positive store ID",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "inconsistent calendar attributes",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "non-finite calendar date",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "invalid ISO week-year feature",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "24:00:00 rejected",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "invalid hour",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "invalid time period for time",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "unsupported period label",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "duplicate transaction ID",
+        "expected_sqlstate": "23505",
+        "status": "PASS"
+      },
+      {
+        "label": "non-positive transaction ID",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "unknown product FK",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "label": "unknown store FK",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "label": "unknown date FK",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "label": "unknown time FK",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "label": "zero quantity",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "negative quantity",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "zero unit price",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "negative unit price",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "NaN unit price",
+        "expected_sqlstate": "23514",
+        "status": "PASS"
+      },
+      {
+        "label": "infinite unit price exceeds finite typmod",
+        "expected_sqlstate": "22003",
+        "status": "PASS"
+      },
+      {
+        "label": "generated revenue overflow",
+        "expected_sqlstate": "22003",
+        "status": "PASS"
+      },
+      {
+        "label": "manual generated revenue insertion",
+        "expected_sqlstate": "428C9",
+        "status": "PASS"
+      },
+      {
+        "label": "restrict deletion of referenced product",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "label": "restrict update of referenced store key",
+        "expected_sqlstate": "23503",
+        "status": "PASS"
+      }
+    ],
+    "negative_case_count": 30,
+    "synthetic_rows_rolled_back": true,
+    "post_rollback_counts": {
+      "tables": {
+        "dim_products": 0,
+        "dim_stores": 0,
+        "dim_date": 0,
+        "dim_time": 0,
+        "fact_transactions": 0
+      },
+      "view": 0
+    },
+    "error": null
+  },
+  "analytical_query_compatibility": {
+    "method": "EXPLAIN (FORMAT JSON), without ANALYZE",
+    "historical_performance_claimed": false,
+    "queries": [
+      {
+        "name": "global_kpis",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "average_units",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "daily_sales",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "weekly_sales",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "monthly_sales",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "cumulative_revenue",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "product_ranking",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "category_contribution",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "product_type_performance",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "store_comparison",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "hourly_analysis",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "weekday_weekend",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "time_period",
+        "status": "PASS",
+        "plan_available": true
+      },
+      {
+        "name": "transaction_explorer",
+        "status": "PASS",
+        "plan_available": true
+      }
+    ]
+  },
+  "summary": {
+    "PASS": 32,
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "deferred_to_db03c": 0
+  },
+  "final_database_size_bytes": 11564723
+}

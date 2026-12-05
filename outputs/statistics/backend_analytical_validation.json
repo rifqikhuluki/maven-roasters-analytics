@@ -1,0 +1,715 @@
+{
+  "task": "BE-03",
+  "status": "PASSED",
+  "checked_at": "2026-12-04T19:34:20.989Z",
+  "scope": [
+    "server-only analytical repositories and services",
+    "read-only historical validation",
+    "no public API route handlers"
+  ],
+  "database_identity": {
+    "database": "postgres",
+    "user": "maven_dashboard_login",
+    "session_user": "maven_dashboard_login",
+    "server_version_num": 170012,
+    "backend_tls": {
+      "ssl": true,
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    }
+  },
+  "relation_counts": {
+    "dim_date": "181",
+    "dim_products": "80",
+    "dim_stores": "3",
+    "dim_time": "25762",
+    "fact_transactions": "149116",
+    "v_transactions_enriched": "149116"
+  },
+  "timings_ms": {
+    "overview_service_ms": 2699.62,
+    "sales_service_ms": 1908.77,
+    "filtered_sales_service_ms": 615.51,
+    "products_service_ms": 3564.72,
+    "stores_service_ms": 3023.01,
+    "operations_service_ms": 2945.82,
+    "metadata_service_ms": 951.69,
+    "empty_filter_service_ms": 400.07,
+    "transactions_service_ms": 629.92
+  },
+  "checks": [
+    {
+      "check_id": "DB-IDENTITY",
+      "name": "Authenticated with dashboard login on supported PostgreSQL",
+      "status": "PASS",
+      "expected": "postgres / maven_dashboard_login / PostgreSQL >= 15",
+      "actual": {
+        "database": "postgres",
+        "current_user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login",
+        "server_version_num": 170012
+      }
+    },
+    {
+      "check_id": "DB-TLS",
+      "name": "Backend connection is encrypted and application config enforces verified TLS",
+      "status": "PASS",
+      "expected": "TLS active; client CA and hostname verification explicitly configured",
+      "actual": {
+        "backend_tls": true,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "client_tls_configuration": "explicit trusted CA, rejectUnauthorized=true, servername=database host"
+      }
+    },
+    {
+      "check_id": "DB-READONLY",
+      "name": "Application database role remains SELECT-only",
+      "status": "PASS",
+      "expected": "USAGE+SELECT only",
+      "actual": {
+        "schema_usage": true,
+        "schema_create": false,
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false
+      }
+    },
+    {
+      "check_id": "OVERVIEW-GLOBAL",
+      "name": "Global KPI baseline reconciles against historical database",
+      "status": "PASS",
+      "expected": {
+        "transactions": "149116",
+        "quantity": "214470",
+        "revenue": "698812.33",
+        "active_products": "80"
+      },
+      "actual": {
+        "revenue": "698812.33",
+        "transactions": "149116",
+        "quantity": "214470",
+        "averageTransactionValue": "4.686367",
+        "averageUnitsPerTransaction": "1.438276",
+        "averageDailyRevenue": "3860.841602",
+        "averageDailyTransactions": "823.845304",
+        "activeProducts": "80",
+        "calendarDays": "181"
+      }
+    },
+    {
+      "check_id": "OVERVIEW-GROWTH",
+      "name": "Latest covered full-month growth uses calendar month comparison",
+      "status": "PASS",
+      "expected": {
+        "comparison": "May 2023",
+        "growth_percent": "6.226159"
+      },
+      "actual": {
+        "currentPeriod": {
+          "startDate": "2023-06-01",
+          "endDate": "2023-06-30"
+        },
+        "comparisonPeriod": {
+          "startDate": "2023-05-01",
+          "endDate": "2023-05-31"
+        },
+        "currentRevenue": "166485.88",
+        "comparisonRevenue": "156727.76",
+        "revenueChange": "9758.12",
+        "growthPercent": "6.226159",
+        "status": "available"
+      }
+    },
+    {
+      "check_id": "OVERVIEW-SHAPE",
+      "name": "Overview returns categories, stores, top products, monthly trend and recent transactions",
+      "status": "PASS",
+      "expected": {
+        "categories": 9,
+        "stores": 3,
+        "monthly_periods": 6,
+        "recent_transactions": 10,
+        "top_revenue_product": "Sustainably Grown Organic Lg"
+      },
+      "actual": {
+        "categories": 9,
+        "stores": 3,
+        "monthly_periods": 6,
+        "recent_transactions": 10,
+        "top_revenue_product": "Sustainably Grown Organic Lg"
+      }
+    },
+    {
+      "check_id": "SALES-SERIES",
+      "name": "Sales service returns daily, weekly, monthly, quarterly and monthly comparison series",
+      "status": "PASS",
+      "expected": "complete dynamically generated series",
+      "actual": {
+        "daily": 181,
+        "weekly": 27,
+        "monthly": 6,
+        "quarterly": 2
+      }
+    },
+    {
+      "check_id": "SALES-JUNE",
+      "name": "Monthly revenue and growth match the validated EDA baseline",
+      "status": "PASS",
+      "expected": "May 156727.76; June 166485.88; growth 6.226159%",
+      "actual": {
+        "may": {
+          "periodStart": "2023-05-01",
+          "periodLabel": "2023-05",
+          "revenue": "156727.76",
+          "transactions": "33527",
+          "quantity": "48233",
+          "revenueGrowthPercent": "31.769242"
+        },
+        "june": {
+          "periodStart": "2023-06-01",
+          "periodLabel": "2023-06",
+          "revenue": "166485.88",
+          "transactions": "35352",
+          "quantity": "50942",
+          "revenueGrowthPercent": "6.226159"
+        }
+      }
+    },
+    {
+      "check_id": "SALES-FILTER",
+      "name": "Filtered complete-month comparison preserves the non-time store filter",
+      "status": "PASS",
+      "expected": "June versus May within the same store filter",
+      "actual": {
+        "currentPeriod": {
+          "startDate": "2023-06-01",
+          "endDate": "2023-06-30"
+        },
+        "comparisonPeriod": {
+          "startDate": "2023-05-01",
+          "endDate": "2023-05-31"
+        },
+        "currentRevenue": "55083.11",
+        "comparisonRevenue": "52428.76",
+        "revenueChange": "2654.35",
+        "growthPercent": "5.062775",
+        "status": "available"
+      }
+    },
+    {
+      "check_id": "SALES-DYNAMIC-DATE",
+      "name": "A valid date outside historical coverage is accepted and yields an empty one-day period",
+      "status": "PASS",
+      "expected": "valid leap date; zero records; calendar denominator one",
+      "actual": {
+        "range": {
+          "startDate": "2024-02-29",
+          "endDate": "2024-02-29"
+        },
+        "metrics": {
+          "revenue": "0.00",
+          "transactions": "0",
+          "quantity": "0",
+          "averageTransactionValue": null,
+          "averageUnitsPerTransaction": null,
+          "averageDailyRevenue": "0.000000",
+          "averageDailyTransactions": "0.000000",
+          "activeProducts": "0",
+          "calendarDays": "1"
+        },
+        "daily_periods": 1
+      }
+    },
+    {
+      "check_id": "PRODUCT-RANK",
+      "name": "Product rankings use deterministic product ID tie-breaks and dynamic cardinality",
+      "status": "PASS",
+      "expected": "80 products; expected historical leaders",
+      "actual": {
+        "active_products": "80",
+        "top_revenue": {
+          "productId": "61",
+          "productDetail": "Sustainably Grown Organic Lg",
+          "productCategory": "Drinking Chocolate",
+          "productType": "Hot chocolate",
+          "transactions": "2961",
+          "quantity": "4453",
+          "revenue": "21151.75",
+          "revenueContributionPercent": "3.026814",
+          "revenueRank": 1,
+          "quantityRank": 11
+        },
+        "top_quantity": {
+          "productId": "50",
+          "productDetail": "Earl Grey Rg",
+          "productCategory": "Tea",
+          "productType": "Brewed Black tea",
+          "transactions": "3053",
+          "quantity": "4708",
+          "revenue": "11770.00",
+          "revenueContributionPercent": "1.684286",
+          "revenueRank": 26,
+          "quantityRank": 1
+        }
+      }
+    },
+    {
+      "check_id": "PRODUCT-ABC",
+      "name": "Pareto threshold and ABC class counts match validated baseline",
+      "status": "PASS",
+      "expected": {
+        "products_to_80_percent": 43,
+        "classes": {
+          "A": 43,
+          "B": 18,
+          "C": 19
+        }
+      },
+      "actual": {
+        "products_to_80_percent": 43,
+        "classes": {
+          "A": 43,
+          "B": 18,
+          "C": 19
+        },
+        "final_cumulative": "100.000000"
+      }
+    },
+    {
+      "check_id": "STORE-BASELINE",
+      "name": "Store metrics reconcile and contribution totals are exact within rounding",
+      "status": "PASS",
+      "expected": "3 stores; 149116 transactions; revenue USD 698812.33",
+      "actual": [
+        {
+          "storeId": "8",
+          "storeLocation": "Hell's Kitchen",
+          "transactions": "50735",
+          "quantity": "71737",
+          "revenue": "236511.17",
+          "contributionPercent": "33.844733",
+          "averageTransactionValue": "4.661696",
+          "averageUnitsPerTransaction": "1.413955",
+          "averageDailyRevenue": "1306.691547",
+          "averageDailyTransactions": "280.303867",
+          "revenueRank": 1
+        },
+        {
+          "storeId": "3",
+          "storeLocation": "Astoria",
+          "transactions": "50599",
+          "quantity": "70991",
+          "revenue": "232243.91",
+          "contributionPercent": "33.234089",
+          "averageTransactionValue": "4.589891",
+          "averageUnitsPerTransaction": "1.403012",
+          "averageDailyRevenue": "1283.115525",
+          "averageDailyTransactions": "279.552486",
+          "revenueRank": 2
+        },
+        {
+          "storeId": "5",
+          "storeLocation": "Lower Manhattan",
+          "transactions": "47782",
+          "quantity": "71742",
+          "revenue": "230057.25",
+          "contributionPercent": "32.921178",
+          "averageTransactionValue": "4.814726",
+          "averageUnitsPerTransaction": "1.501444",
+          "averageDailyRevenue": "1271.034530",
+          "averageDailyTransactions": "263.988950",
+          "revenueRank": 3
+        }
+      ]
+    },
+    {
+      "check_id": "OPERATIONS-SHAPE",
+      "name": "Operational distributions include all hours, weekdays, day-hour cells and periods",
+      "status": "PASS",
+      "expected": {
+        "hours": 24,
+        "weekdays": 7,
+        "day_hour_cells": 168,
+        "periods": 4
+      },
+      "actual": {
+        "hours": 24,
+        "weekdays": 7,
+        "day_hour_cells": 168,
+        "periods": 4
+      }
+    },
+    {
+      "check_id": "OPERATIONS-BASELINE",
+      "name": "Operational peak and morning revenue match validated baseline",
+      "status": "PASS",
+      "expected": {
+        "peak_hour": 10,
+        "peak_transactions": "18545",
+        "morning_revenue": "388288.67",
+        "busiest_day": "Friday"
+      },
+      "actual": {
+        "peak_hour": {
+          "hour": 10,
+          "transactions": "18545",
+          "quantity": "26713",
+          "revenue": "88673.39"
+        },
+        "morning": {
+          "time_period": "Morning",
+          "transactions": "81751",
+          "quantity": "117629",
+          "revenue": "388288.67",
+          "context_revenue": "698812.33",
+          "contribution_percent": "55.56408399376696744900"
+        },
+        "busiest_day": {
+          "day_of_week": 5,
+          "day_name": "Friday",
+          "transactions": "21701",
+          "quantity": "31207",
+          "revenue": "101373.00",
+          "calendar_days": "26",
+          "average_daily_transactions": "834.6538461538461538",
+          "average_daily_quantity": "1200.2692307692307692",
+          "average_daily_revenue": "3898.9615384615384615"
+        }
+      }
+    },
+    {
+      "check_id": "METADATA-DYNAMIC",
+      "name": "Metadata is retrieved from live records and reflects current coverage and options",
+      "status": "PASS",
+      "expected": "coverage 2023-01-01..2023-06-30; 3 stores; 80 products",
+      "actual": {
+        "globalCoverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "filteredCoverage": {
+          "startDate": "2023-01-01",
+          "endDate": "2023-06-30",
+          "transactionCount": "149116"
+        },
+        "optionCounts": {
+          "stores": 3,
+          "categories": 9,
+          "productTypes": 29,
+          "products": 80,
+          "years": 1,
+          "yearMonths": 6,
+          "weekdays": 7,
+          "hours": 15,
+          "timePeriods": 3
+        }
+      }
+    },
+    {
+      "check_id": "FILTER-STORE",
+      "name": "Store filter constrains metrics to the selected dynamically discovered store",
+      "status": "PASS",
+      "expected": "one selected store with transactions",
+      "actual": {
+        "metrics": {
+          "revenue": "232243.91",
+          "transactions": "50599",
+          "quantity": "70991",
+          "averageTransactionValue": "4.589891",
+          "averageUnitsPerTransaction": "1.403012",
+          "averageDailyRevenue": "1283.115525",
+          "averageDailyTransactions": "279.552486",
+          "activeProducts": "79",
+          "calendarDays": "181"
+        },
+        "stores": [
+          {
+            "storeId": "3",
+            "storeLocation": "Astoria",
+            "transactions": "50599"
+          }
+        ]
+      }
+    },
+    {
+      "check_id": "FILTER-CATEGORY",
+      "name": "Category filter constrains all returned category metrics consistently",
+      "status": "PASS",
+      "expected": "only selected category with matching nonzero KPI",
+      "actual": {
+        "category": "Bakery",
+        "metrics": {
+          "revenue": "82315.64",
+          "transactions": "22796",
+          "quantity": "23214",
+          "averageTransactionValue": "3.610969",
+          "averageUnitsPerTransaction": "1.018337",
+          "averageDailyRevenue": "454.782541",
+          "averageDailyTransactions": "125.944751",
+          "activeProducts": "11",
+          "calendarDays": "181"
+        },
+        "categoryResults": 1
+      }
+    },
+    {
+      "check_id": "FILTER-OPERATIONAL",
+      "name": "Hour, time-period, and weekday filters combine consistently",
+      "status": "PASS",
+      "expected": "only hour 10/Morning/weekday records",
+      "actual": {
+        "transactions": "13385",
+        "nonzeroHours": [
+          10
+        ],
+        "nonzeroPeriods": [
+          "Morning"
+        ]
+      }
+    },
+    {
+      "check_id": "FILTER-EMPTY",
+      "name": "Valid unknown dimension ID returns an empty result without historical-list rejection",
+      "status": "PASS",
+      "expected": "zero transactions and revenue",
+      "actual": {
+        "revenue": "0.00",
+        "transactions": "0",
+        "quantity": "0",
+        "averageTransactionValue": null,
+        "averageUnitsPerTransaction": null,
+        "averageDailyRevenue": "0.000000",
+        "averageDailyTransactions": "0.000000",
+        "activeProducts": "0",
+        "calendarDays": "181"
+      }
+    },
+    {
+      "check_id": "FILTER-INVALID",
+      "name": "Malformed dates are rejected by the shared filter contract",
+      "status": "PASS",
+      "expected": "rejected",
+      "actual": "rejected"
+    },
+    {
+      "check_id": "TRANSACTION-PAGE",
+      "name": "Transaction explorer returns stable server-side page and full total",
+      "status": "PASS",
+      "expected": {
+        "page_size": 25,
+        "total_items": "149116",
+        "date_sort": "descending"
+      },
+      "actual": {
+        "item_count": 25,
+        "total_items": "149116",
+        "first": {
+          "transactionId": "148362",
+          "transactionDate": "2023-06-30",
+          "transactionTime": "06:01:09",
+          "transactionQty": 2,
+          "storeId": "5",
+          "storeLocation": "Lower Manhattan",
+          "productId": "40",
+          "unitPrice": "3.75",
+          "productCategory": "Coffee",
+          "productType": "Barista Espresso",
+          "productDetail": "Cappuccino",
+          "revenue": "7.50",
+          "year": 2023,
+          "month": 6,
+          "yearMonth": "2023-06",
+          "quarter": 2,
+          "week": "2023-W26",
+          "dayName": "Friday",
+          "dayOfWeek": 5,
+          "isWeekend": false,
+          "hour": 6,
+          "timePeriod": "Morning"
+        },
+        "last": {
+          "transactionId": "148386",
+          "transactionDate": "2023-06-30",
+          "transactionTime": "06:45:51",
+          "transactionQty": 1,
+          "storeId": "8",
+          "storeLocation": "Hell's Kitchen",
+          "productId": "17",
+          "unitPrice": "9.50",
+          "productCategory": "Loose Tea",
+          "productType": "Chai tea",
+          "productDetail": "Morning Sunrise Chai",
+          "revenue": "9.50",
+          "year": 2023,
+          "month": 6,
+          "yearMonth": "2023-06",
+          "quarter": 2,
+          "week": "2023-W26",
+          "dayName": "Friday",
+          "dayOfWeek": 5,
+          "isWeekend": false,
+          "hour": 6,
+          "timePeriod": "Morning"
+        }
+      }
+    },
+    {
+      "check_id": "TRANSACTION-BOUNDARIES",
+      "name": "Last and out-of-range pages preserve accurate pagination counts",
+      "status": "PASS",
+      "expected": "last page=16; next page=empty; total pages=5965",
+      "actual": {
+        "last_page_count": 16,
+        "last_page_total": 5965,
+        "beyond_page_count": 0
+      }
+    },
+    {
+      "check_id": "TRANSACTION-DETAIL",
+      "name": "Detail service safely retrieves a source transaction by validated ID",
+      "status": "PASS",
+      "expected": "148362",
+      "actual": "148362"
+    },
+    {
+      "check_id": "TRANSACTION-SEARCH",
+      "name": "Search metacharacters are treated as literal input",
+      "status": "PASS",
+      "expected": "no matches for literal %, _ and backslash sequence",
+      "actual": {
+        "total_items": "0"
+      }
+    },
+    {
+      "check_id": "SOURCE-HASHES",
+      "name": "Analytics services did not modify validated dataset files",
+      "status": "PASS",
+      "expected": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      }
+    },
+    {
+      "check_id": "SOURCE-HASH-BASELINE",
+      "name": "Input dataset SHA-256 values match existing validation references",
+      "status": "PASS",
+      "expected": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      }
+    }
+  ],
+  "summary": {
+    "PASS": 27,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT_RUN": 0,
+    "total": 27
+  },
+  "source_hashes_before": {
+    "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "data/raw/coffee_shop_sales.xlsx": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "data/processed/coffee_shop_sales_cleaned_intermediate.csv": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "data/processed/coffee_shop_sales_enriched_intermediate.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "data/processed/coffee_shop_sales_cleaned.csv": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "credential_values_recorded": false,
+  "stage08_closure_validation": {
+    "status": "PASSED",
+    "runtime": {
+      "node": "v22.23.5",
+      "npm": "10.9.9",
+      "node_path": "C:/tools/node-v22.23.5-win-x64/node.exe",
+      "npm_path": "C:/tools/node-v22.23.5-win-x64/npm.cmd"
+    },
+    "build": {
+      "exit_code": 0,
+      "result": "Complete Next.js 16.5.0 production build passed using explicit Node.js 22.23.5; TypeScript validation and page generation succeeded."
+    },
+    "regression": {
+      "be03_unit": {
+        "passed": 4,
+        "failed": 0
+      },
+      "analytical_integration": {
+        "passed": 27,
+        "failed": 0,
+        "warning": 0,
+        "not_run": 0
+      },
+      "database_connection": {
+        "passed": 26,
+        "failed": 0,
+        "warning": 0,
+        "not_run": 0
+      },
+      "api_unit": {
+        "passed": 7,
+        "failed": 0
+      },
+      "api_http": {
+        "passed": 157,
+        "failed": 0,
+        "warning": 0,
+        "not_run": 0
+      },
+      "typecheck": "PASS",
+      "eslint": "PASS",
+      "npm_ci": "PASS",
+      "npm_audit": {
+        "status": "PASS",
+        "vulnerabilities": 0
+      }
+    },
+    "production_smoke": {
+      "root_http": 200,
+      "process_health_http": 200,
+      "database_health_http": 200,
+      "post_health_http": 405,
+      "server_stopped": true
+    },
+    "previous_runtime_evidence": {
+      "node": "v23.11.0",
+      "npm": "11.7.0",
+      "sandbox_build": {
+        "exit_code": 1,
+        "result": "spawn EPERM starting TypeScript worker"
+      },
+      "outside_sandbox_build": {
+        "exit_code": 0,
+        "result": "passed"
+      },
+      "preserved_as_historical": true
+    },
+    "warnings": [
+      "Existing ESLint 10 peer dependency range warnings remain; no dependency versions changed.",
+      "Node.js experimental type stripping and module typeless warnings appear in test runs."
+    ],
+    "database_snapshot_unchanged": true,
+    "source_sha256_unchanged": true
+  }
+}

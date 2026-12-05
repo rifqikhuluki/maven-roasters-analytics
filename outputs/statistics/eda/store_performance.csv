@@ -1,0 +1,4 @@
+﻿store_id,transaction_count,quantity,store_location,revenue_contribution_pct,average_units_per_transaction,average_daily_transactions,active_products,revenue,average_transaction_value,average_daily_revenue
+8,50735,71737,Hell's Kitchen,33.84473339215408,1.4139548635064552,280.30386740331494,80,236511.17,4.66,1306.69
+3,50599,70991,Astoria,33.23408875742075,1.4030119172315658,279.5524861878453,79,232243.91,4.59,1283.12
+5,47782,71742,Lower Manhattan,32.92117785042517,1.5014440584320456,263.9889502762431,80,230057.25,4.81,1271.03

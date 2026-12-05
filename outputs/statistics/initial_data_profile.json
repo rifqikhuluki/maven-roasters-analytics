@@ -1,0 +1,931 @@
+{
+  "task_id": "DATA-01",
+  "source": {
+    "relative_path": "data/raw/coffee_shop_sales.xlsx",
+    "worksheet": "Transactions",
+    "sha256_before": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "sha256_after": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "file_size_bytes": 8970256
+  },
+  "environment": {
+    "python": "3.10.6",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.10.9",
+    "seaborn": "0.13.2"
+  },
+  "dataset_overview": {
+    "rows": 149116,
+    "columns": 11,
+    "column_names": [
+      "transaction_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "store_id",
+      "store_location",
+      "product_id",
+      "unit_price",
+      "product_category",
+      "product_type",
+      "product_detail"
+    ],
+    "memory_bytes": 55932291,
+    "actual_dtypes": {
+      "transaction_id": "int64",
+      "transaction_date": "datetime64[ns]",
+      "transaction_time": "object",
+      "transaction_qty": "int64",
+      "store_id": "int64",
+      "store_location": "object",
+      "product_id": "int64",
+      "unit_price": "float64",
+      "product_category": "object",
+      "product_type": "object",
+      "product_detail": "object"
+    }
+  },
+  "data_dictionary": [
+    {
+      "column_name": "transaction_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "description": "ID record; kandidat primary key.",
+      "example_value": 1,
+      "analytical_role": "Identitas transaksi tercatat"
+    },
+    {
+      "column_name": "transaction_date",
+      "actual_data_type": "datetime64[ns]",
+      "expected_semantic_type": "Date",
+      "description": "Tanggal kalender transaksi.",
+      "example_value": "2023-01-01 00:00:00",
+      "analytical_role": "Filter/agregasi temporal"
+    },
+    {
+      "column_name": "transaction_time",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Time",
+      "description": "Waktu lokal; bukan jam buka resmi.",
+      "example_value": "07:06:11",
+      "analytical_role": "Pola waktu transaksi"
+    },
+    {
+      "column_name": "transaction_qty",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Integer quantity",
+      "description": "Jumlah unit pada baris.",
+      "example_value": 2,
+      "analytical_role": "Volume penjualan"
+    },
+    {
+      "column_name": "store_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "description": "ID cabang.",
+      "example_value": 5,
+      "analytical_role": "Kunci cabang"
+    },
+    {
+      "column_name": "store_location",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category/label",
+      "description": "Nama lokasi cabang.",
+      "example_value": "Lower Manhattan",
+      "analytical_role": "Label cabang"
+    },
+    {
+      "column_name": "product_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "description": "ID produk.",
+      "example_value": 32,
+      "analytical_role": "Kunci produk"
+    },
+    {
+      "column_name": "unit_price",
+      "actual_data_type": "float64",
+      "expected_semantic_type": "Decimal currency (USD)",
+      "description": "Harga aktual per unit transaksi.",
+      "example_value": 3.0,
+      "analytical_role": "Nilai moneter"
+    },
+    {
+      "column_name": "product_category",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category",
+      "description": "Kategori produk.",
+      "example_value": "Coffee",
+      "analytical_role": "Segmentasi produk"
+    },
+    {
+      "column_name": "product_type",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category",
+      "description": "Jenis produk.",
+      "example_value": "Gourmet brewed coffee",
+      "analytical_role": "Segmentasi produk"
+    },
+    {
+      "column_name": "product_detail",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Text/label",
+      "description": "Deskripsi produk.",
+      "example_value": "Ethiopia Rg",
+      "analytical_role": "Label produk"
+    }
+  ],
+  "type_analysis": [
+    {
+      "column_name": "transaction_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "integer/BIGINT; pertahankan gap"
+    },
+    {
+      "column_name": "transaction_date",
+      "actual_data_type": "datetime64[ns]",
+      "expected_semantic_type": "Date",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "date/datetime64"
+    },
+    {
+      "column_name": "transaction_time",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Time",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "time-of-day"
+    },
+    {
+      "column_name": "transaction_qty",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Integer quantity",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "positive integer"
+    },
+    {
+      "column_name": "store_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "integer key"
+    },
+    {
+      "column_name": "store_location",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category/label",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "trimmed text"
+    },
+    {
+      "column_name": "product_id",
+      "actual_data_type": "int64",
+      "expected_semantic_type": "Identifier",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "integer key"
+    },
+    {
+      "column_name": "unit_price",
+      "actual_data_type": "float64",
+      "expected_semantic_type": "Decimal currency (USD)",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "decimal USD dua desimal; harga per transaksi"
+    },
+    {
+      "column_name": "product_category",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "trimmed category"
+    },
+    {
+      "column_name": "product_type",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Category",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "trimmed category"
+    },
+    {
+      "column_name": "product_detail",
+      "actual_data_type": "object",
+      "expected_semantic_type": "Text/label",
+      "parse_failures": 0,
+      "recommended_preprocessing_type": "trimmed text"
+    }
+  ],
+  "missing_values": [
+    {
+      "column_name": "transaction_id",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "transaction_date",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "transaction_time",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "transaction_qty",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "store_id",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "store_location",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "product_id",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "unit_price",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "product_category",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "product_type",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    },
+    {
+      "column_name": "product_detail",
+      "null_or_nan": 0,
+      "empty_string": 0,
+      "whitespace_only_string": 0,
+      "missing_percentage_null_nan": 0.0
+    }
+  ],
+  "duplicates": [
+    {
+      "definition": "All attributes",
+      "excess_rows": 0,
+      "rows_in_repeated_groups": 0
+    },
+    {
+      "definition": "transaction_id",
+      "excess_rows": 0,
+      "rows_in_repeated_groups": 0
+    },
+    {
+      "definition": "All attributes except transaction_id",
+      "excess_rows": 398,
+      "rows_in_repeated_groups": 743
+    }
+  ],
+  "transaction_id": {
+    "record_count": 149116,
+    "unique_transaction_ids": 149116,
+    "duplicate_id_excess_rows": 0,
+    "minimum_id": 1,
+    "maximum_id": 149456,
+    "inclusive_id_span": 149456,
+    "numeric_gaps_within_span": 340,
+    "first_20_gaps": [
+      3252,
+      3253,
+      3254,
+      3255,
+      3256,
+      3257,
+      3258,
+      3259,
+      3260,
+      3261,
+      3262,
+      3263,
+      3264,
+      3265,
+      3266,
+      3267,
+      3268,
+      3269,
+      3270,
+      3271
+    ],
+    "candidate_primary_key_unique": true,
+    "key_validity": {
+      "transaction_id": {
+        "invalid_or_nonpositive_or_noninteger_records": 0,
+        "unique_values": 149116,
+        "minimum": 1.0,
+        "maximum": 149456.0
+      },
+      "store_id": {
+        "invalid_or_nonpositive_or_noninteger_records": 0,
+        "unique_values": 3,
+        "minimum": 3.0,
+        "maximum": 8.0
+      },
+      "product_id": {
+        "invalid_or_nonpositive_or_noninteger_records": 0,
+        "unique_values": 80,
+        "minimum": 1.0,
+        "maximum": 87.0
+      }
+    },
+    "observation_unit": "Satu record/baris transaksi tercatat pada worksheet Transactions."
+  },
+  "key_validity": {
+    "transaction_id": {
+      "invalid_or_nonpositive_or_noninteger_records": 0,
+      "unique_values": 149116,
+      "minimum": 1.0,
+      "maximum": 149456.0
+    },
+    "store_id": {
+      "invalid_or_nonpositive_or_noninteger_records": 0,
+      "unique_values": 3,
+      "minimum": 3.0,
+      "maximum": 8.0
+    },
+    "product_id": {
+      "invalid_or_nonpositive_or_noninteger_records": 0,
+      "unique_values": 80,
+      "minimum": 1.0,
+      "maximum": 87.0
+    }
+  },
+  "numerical_profile": {
+    "transaction_qty": {
+      "count": 149116.0,
+      "mean": 1.438276241315486,
+      "std": 0.5425087647372191,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 8.0,
+      "zero_count": 0,
+      "negative_count": 0,
+      "iqr_lower_bound": -0.5,
+      "iqr_upper_bound": 3.5,
+      "iqr_candidate_outlier_count": 36,
+      "non_integer_count": 0
+    },
+    "unit_price": {
+      "count": 149116.0,
+      "mean": 3.382219413074385,
+      "std": 2.6587226166627165,
+      "min": 0.8,
+      "25%": 2.5,
+      "50%": 3.0,
+      "75%": 3.75,
+      "max": 45.0,
+      "zero_count": 0,
+      "negative_count": 0,
+      "iqr_lower_bound": 0.625,
+      "iqr_upper_bound": 5.625,
+      "iqr_candidate_outlier_count": 4212
+    }
+  },
+  "price_precision": {
+    "different_from_rounded_2dp": 26049,
+    "residual_above_1e-12": 0,
+    "maximum_absolute_residual": 7.105427357601002e-16,
+    "tolerance": 1e-12,
+    "method": "Per-cell Decimal.from_float(value) compared to decimal value rounded to 0.01."
+  },
+  "categorical_profile": [
+    {
+      "column_name": "store_id",
+      "cardinality": 3,
+      "null_count": 0,
+      "example_values": [
+        5,
+        8,
+        3
+      ],
+      "top_10_frequency": {
+        "8": 50735,
+        "3": 50599,
+        "5": 47782
+      }
+    },
+    {
+      "column_name": "store_location",
+      "cardinality": 3,
+      "null_count": 0,
+      "example_values": [
+        "Lower Manhattan",
+        "Hell's Kitchen",
+        "Astoria"
+      ],
+      "top_10_frequency": {
+        "Hell's Kitchen": 50735,
+        "Astoria": 50599,
+        "Lower Manhattan": 47782
+      }
+    },
+    {
+      "column_name": "product_id",
+      "cardinality": 80,
+      "null_count": 0,
+      "example_values": [
+        32,
+        57,
+        59,
+        22,
+        77
+      ],
+      "top_10_frequency": {
+        "71": 3076,
+        "50": 3053,
+        "59": 3029,
+        "54": 3026,
+        "29": 3013,
+        "38": 2990,
+        "61": 2961,
+        "52": 2955,
+        "57": 2951,
+        "44": 2949
+      }
+    },
+    {
+      "column_name": "product_category",
+      "cardinality": 9,
+      "null_count": 0,
+      "example_values": [
+        "Coffee",
+        "Tea",
+        "Drinking Chocolate",
+        "Bakery",
+        "Flavours"
+      ],
+      "top_10_frequency": {
+        "Coffee": 58416,
+        "Tea": 45449,
+        "Bakery": 22796,
+        "Drinking Chocolate": 11468,
+        "Flavours": 6790,
+        "Coffee beans": 1753,
+        "Loose Tea": 1210,
+        "Branded": 747,
+        "Packaged Chocolate": 487
+      }
+    },
+    {
+      "column_name": "product_type",
+      "cardinality": 29,
+      "null_count": 0,
+      "example_values": [
+        "Gourmet brewed coffee",
+        "Brewed Chai tea",
+        "Hot chocolate",
+        "Drip coffee",
+        "Scone"
+      ],
+      "top_10_frequency": {
+        "Brewed Chai tea": 17183,
+        "Gourmet brewed coffee": 16912,
+        "Barista Espresso": 16403,
+        "Hot chocolate": 11468,
+        "Brewed Black tea": 11350,
+        "Brewed herbal tea": 11245,
+        "Scone": 10173,
+        "Organic brewed coffee": 8489,
+        "Drip coffee": 8477,
+        "Premium brewed coffee": 8135
+      }
+    },
+    {
+      "column_name": "product_detail",
+      "cardinality": 80,
+      "null_count": 0,
+      "example_values": [
+        "Ethiopia Rg",
+        "Spicy Eye Opener Chai Lg",
+        "Dark chocolate Lg",
+        "Our Old Time Diner Blend Sm",
+        "Oatmeal Scone"
+      ],
+      "top_10_frequency": {
+        "Chocolate Croissant": 3076,
+        "Earl Grey Rg": 3053,
+        "Dark chocolate Lg": 3029,
+        "Morning Sunrise Chai Rg": 3026,
+        "Columbian Medium Roast Rg": 3013,
+        "Latte": 2990,
+        "Sustainably Grown Organic Lg": 2961,
+        "Traditional Blend Chai Rg": 2955,
+        "Spicy Eye Opener Chai Lg": 2951,
+        "Peppermint Rg": 2949
+      }
+    }
+  ],
+  "temporal_profile": {
+    "minimum_date": "2023-01-01",
+    "maximum_date": "2023-06-30",
+    "unique_transaction_dates": 181,
+    "calendar_days_in_span": 181,
+    "dates_without_transactions": 0,
+    "missing_calendar_dates": [],
+    "minimum_time": "0 days 06:00:00",
+    "maximum_time": "0 days 20:59:32",
+    "invalid_date_parse_count": 0,
+    "invalid_time_parse_count": 0
+  },
+  "consistency": {
+    "distinct_store_id_location_pairs": 3,
+    "store_ids_with_conflicting_locations": [],
+    "product_ids_with_conflicting_metadata": [],
+    "whitespace_by_text_column": {
+      "transaction_time": {
+        "leading_or_trailing": 0,
+        "whitespace_only": 0
+      },
+      "store_location": {
+        "leading_or_trailing": 0,
+        "whitespace_only": 0
+      },
+      "product_category": {
+        "leading_or_trailing": 0,
+        "whitespace_only": 0
+      },
+      "product_type": {
+        "leading_or_trailing": 0,
+        "whitespace_only": 0
+      },
+      "product_detail": {
+        "leading_or_trailing": 1952,
+        "whitespace_only": 0
+      }
+    },
+    "records_with_any_text_whitespace": 1952,
+    "capitalization_variants": {
+      "transaction_time": {},
+      "store_location": {},
+      "product_category": {},
+      "product_type": {},
+      "product_detail": {}
+    },
+    "products_with_multiple_prices_after_cent_normalization": 15,
+    "product_ids_with_price_variation": [
+      9,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      78,
+      79,
+      81,
+      82,
+      83,
+      87
+    ]
+  },
+  "baseline_comparison_prd_section_18": {
+    "rows": {
+      "actual": 149116,
+      "prd_reference": 149116,
+      "matches": true
+    },
+    "unique_transaction_ids": {
+      "actual": 149116,
+      "prd_reference": 149116,
+      "matches": true
+    },
+    "units_sold": {
+      "actual": 214470,
+      "prd_reference": 214470,
+      "matches": true
+    },
+    "revenue_usd": {
+      "actual": 698812.33,
+      "prd_reference": 698812.33,
+      "matches": true
+    },
+    "date_start": {
+      "actual": "2023-01-01",
+      "prd_reference": "2023-01-01",
+      "matches": true
+    },
+    "date_end": {
+      "actual": "2023-06-30",
+      "prd_reference": "2023-06-30",
+      "matches": true
+    },
+    "products": {
+      "actual": 80,
+      "prd_reference": 80,
+      "matches": true
+    },
+    "categories": {
+      "actual": 9,
+      "prd_reference": 9,
+      "matches": true
+    },
+    "product_types": {
+      "actual": 29,
+      "prd_reference": 29,
+      "matches": true
+    },
+    "stores": {
+      "actual": 3,
+      "prd_reference": 3,
+      "matches": true
+    },
+    "detailed_metrics": {
+      "average_transaction_value_usd": {
+        "actual": 4.69,
+        "prd_reference": 4.69,
+        "matches": true
+      },
+      "average_units_per_transaction": {
+        "actual": 1.4383,
+        "prd_reference": 1.4383,
+        "matches": true
+      },
+      "average_daily_revenue_usd": {
+        "actual": 3860.84,
+        "prd_reference": 3860.84,
+        "matches": true
+      },
+      "average_daily_transactions": {
+        "actual": 823.85,
+        "prd_reference": 823.85,
+        "matches": true
+      },
+      "peak_transaction_hour": {
+        "actual": "10:00-10:59 (18,545)",
+        "prd_reference": "10:00-10:59 (18,545)",
+        "matches": true
+      },
+      "busiest_day_average_transactions": {
+        "actual": "Friday (834.65/day)",
+        "prd_reference": "Friday (834.65/day)",
+        "matches": true
+      },
+      "top_product_by_quantity": {
+        "actual": "Earl Grey Rg (4,708 units)",
+        "prd_reference": "Earl Grey Rg (4,708 units)",
+        "matches": true
+      },
+      "top_product_by_revenue": {
+        "actual": "Sustainably Grown Organic Lg (USD 21,151.75)",
+        "prd_reference": "Sustainably Grown Organic Lg (USD 21,151.75)",
+        "matches": true
+      },
+      "monthly_revenue_usd": {
+        "actual": {
+          "2023-01": 81677.74,
+          "2023-02": 76145.19,
+          "2023-03": 98834.68,
+          "2023-04": 118941.08,
+          "2023-05": 156727.76,
+          "2023-06": 166485.88
+        },
+        "prd_reference": {
+          "2023-01": 81677.74,
+          "2023-02": 76145.19,
+          "2023-03": 98834.68,
+          "2023-04": 118941.08,
+          "2023-05": 156727.76,
+          "2023-06": 166485.88
+        },
+        "matches": true
+      },
+      "store_revenue_usd": {
+        "actual": {
+          "Astoria": 232243.91,
+          "Hell's Kitchen": 236511.17,
+          "Lower Manhattan": 230057.25
+        },
+        "prd_reference": {
+          "Astoria": 232243.91,
+          "Hell's Kitchen": 236511.17,
+          "Lower Manhattan": 230057.25
+        },
+        "matches": true
+      }
+    }
+  },
+  "quality_findings": [
+    {
+      "issue_id": "CMP-01",
+      "data_quality_dimension": "Completeness",
+      "finding": "Null/NaN, empty, whitespace-only total: 0 cells.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Nilai kosong dapat mengurangi cakupan atau merusak relasi/filter.",
+      "recommended_treatment": "Validasi; jangan imputasi atau buang tanpa aturan PRD.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "UNI-01",
+      "data_quality_dimension": "Uniqueness",
+      "finding": "transaction_id excess rows: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "ID berulang melanggar kandidat primary key dan hitung transaksi.",
+      "recommended_treatment": "Selidiki konflik key; jangan renumber ID.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "UNI-02",
+      "data_quality_dimension": "Uniqueness",
+      "finding": "Exact duplicate excess rows: 0; non-ID duplicate excess rows: 398.",
+      "affected_records": 398,
+      "severity": "Info",
+      "analytical_impact": "Record dengan atribut non-ID identik dapat merupakan transaksi tercatat yang berbeda.",
+      "recommended_treatment": "Pertahankan kecuali terbukti duplikasi teknis sesuai aturan import.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "VAL-01",
+      "data_quality_dimension": "Validity",
+      "finding": "Quantity null/nonpositive: 0; noninteger: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Quantity invalid memengaruhi volume dan revenue.",
+      "recommended_treatment": "Validasi quantity positif/integer; reject sesuai aturan batch.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "VAL-02",
+      "data_quality_dimension": "Validity",
+      "finding": "Unit price null/nonpositive: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Harga invalid menghambat revenue.",
+      "recommended_treatment": "Validasi harga positif dan presisi; jangan menebak harga.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "VAL-03",
+      "data_quality_dimension": "Validity",
+      "finding": "Date/time parse failures: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Waktu invalid mengganggu filter dan agregasi temporal.",
+      "recommended_treatment": "Validasi tipe dan format pada salinan preprocessing.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "CON-01",
+      "data_quality_dimension": "Consistency",
+      "finding": "Store ID dengan lebih dari satu lokasi: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Mapping cabang tidak konsisten dapat memecah agregasi/filter.",
+      "recommended_treatment": "Validasi pasangan store_id-store_location.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "CON-02",
+      "data_quality_dimension": "Consistency",
+      "finding": "Product ID dengan metadata konflik: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Konflik atribut produk dapat memecah agregasi.",
+      "recommended_treatment": "Validasi relasi product_id; jangan memilih label arbitrer.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "CON-03",
+      "data_quality_dimension": "Consistency",
+      "finding": "Record dengan whitespace tepi/whitespace-only: 1952.",
+      "affected_records": 1952,
+      "severity": "Low",
+      "analytical_impact": "Whitespace dapat membuat label berbeda atau mengganggu pencarian.",
+      "recommended_treatment": "Trim hanya pada hasil preprocessing dan catat perubahan.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "CON-04",
+      "data_quality_dimension": "Consistency",
+      "finding": "Produk dengan variasi harga per cent: 15; residual float nonzero: 26049; residual >1e-12: 0.",
+      "affected_records": 26049,
+      "severity": "Info",
+      "analytical_impact": "Residu kecil dapat berupa artefak float; variasi harga faktual tetap penting.",
+      "recommended_treatment": "Gunakan cents/Decimal untuk uang; pertahankan harga transaksi.",
+      "target_preprocessing_task": "DATA-02"
+    },
+    {
+      "issue_id": "NUM-01",
+      "data_quality_dimension": "Validity",
+      "finding": "IQR candidate outliers pada minimal satu atribut numerik: 4233.",
+      "affected_records": 4233,
+      "severity": "Low",
+      "analytical_impact": "Nilai ekstrem memengaruhi statistik tetapi tidak otomatis invalid.",
+      "recommended_treatment": "Pertahankan; tinjau konteks pada EDA.",
+      "target_preprocessing_task": "DATA-04"
+    },
+    {
+      "issue_id": "COV-01",
+      "data_quality_dimension": "Temporal coverage",
+      "finding": "Tanggal tanpa transaksi dalam rentang observed: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Gunakan denominator kalender; tanggal kosong tidak menyatakan kedai tutup.",
+      "recommended_treatment": "Temukan cakupan dinamis; jangan hardcode tanggal awal.",
+      "target_preprocessing_task": "DATA-03"
+    },
+    {
+      "issue_id": "ACC-01",
+      "data_quality_dimension": "Accuracy limitations",
+      "finding": "Tidak tersedia customer ID, biaya, stok, atau data pegawai.",
+      "affected_records": 149116,
+      "severity": "Informational limitation",
+      "analytical_impact": "Tidak dapat menyimpulkan pelanggan unik, profit, inventaris, atau efisiensi staffing.",
+      "recommended_treatment": "Batasi simpulan pada atribut transaksi/pola permintaan yang tersedia.",
+      "target_preprocessing_task": "Tidak ada"
+    },
+    {
+      "issue_id": "VAL-04",
+      "data_quality_dimension": "Validity",
+      "finding": "Invalid/nonpositive/noninteger transaction/store/product key values: 0.",
+      "affected_records": 0,
+      "severity": "Info",
+      "analytical_impact": "Key invalid mengganggu primary/foreign key dan relasi.",
+      "recommended_treatment": "Validasi tipe, nilai positif, keunikan, dan relasi sebelum load.",
+      "target_preprocessing_task": "DATA-02"
+    }
+  ],
+  "prd_section_17_comparison": [
+    {
+      "finding": "transaction_id_gaps",
+      "prd_section_17_reference": 340.0,
+      "actual": 340.0,
+      "matches_reference": true,
+      "possible_cause_if_different": ""
+    },
+    {
+      "finding": "non_id_duplicate_excess_rows",
+      "prd_section_17_reference": 398.0,
+      "actual": 398.0,
+      "matches_reference": true,
+      "possible_cause_if_different": ""
+    },
+    {
+      "finding": "product_detail_whitespace_rows",
+      "prd_section_17_reference": 1952.0,
+      "actual": 1952.0,
+      "matches_reference": true,
+      "possible_cause_if_different": ""
+    },
+    {
+      "finding": "price_binary_residual_cells",
+      "prd_section_17_reference": 11851.0,
+      "actual": 26049.0,
+      "matches_reference": false,
+      "possible_cause_if_different": "Jika berbeda, kemungkinan definisi/residual dihitung dengan jalur representasi berbeda; audit awal tidak menyebut formula rinci. Periksa kembali sumber dan metode sebelum preprocessing."
+    },
+    {
+      "finding": "maximum_price_residual",
+      "prd_section_17_reference": 7e-16,
+      "actual": 7.105427357601002e-16,
+      "matches_reference": true,
+      "possible_cause_if_different": "Toleransi pembandingan adalah 1e-12; harga tidak diubah."
+    },
+    {
+      "finding": "products_with_price_variation",
+      "prd_section_17_reference": 15.0,
+      "actual": 15.0,
+      "matches_reference": true,
+      "possible_cause_if_different": ""
+    }
+  ]
+}

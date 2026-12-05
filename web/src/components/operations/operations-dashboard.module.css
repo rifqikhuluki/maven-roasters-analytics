@@ -1,0 +1,73 @@
+.page { display: grid; gap: 13px; min-width: 0; }
+.rankControl select, .error button { min-height: 35px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--card); color: var(--foreground); font: inherit; font-size: 10px; cursor: pointer; }
+.rankControl select:focus-visible, .error button:focus-visible, .storeSelector button:focus-visible, .productLegendItem:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-primary), transparent 35%); outline-offset: 2px; }
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.metric { min-width: 0; min-height: 104px; display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+.metricHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.metricHeading span { color: var(--muted-foreground); font-size: 9px; font-weight: 580; }
+.metricHeading svg { flex: 0 0 auto; color: var(--muted-foreground); }
+.metric strong { margin-top: 7px; color: var(--foreground); font-size: clamp(19px,2vw,25px); line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.035em; white-space: nowrap; }
+.metric small { margin-top: auto; padding-top: 5px; color: var(--muted-foreground); font-size: 8px; line-height: 1.4; }
+.metricFeatured { background: #F97316; border-color: #F97316; }
+.metricFeatured .metricHeading span, .metricFeatured .metricHeading svg, .metricFeatured strong, .metricFeatured small { color: #FFFFFF; }
+.grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 13px; align-items: stretch; }
+.panel { min-width: 0; padding: 15px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); }
+.panelHeader { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.panelHeader h2 { margin: 0; color: var(--foreground); font-size: 13px; font-weight: 640; letter-spacing: -.015em; }
+.panelHeader p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 9px; line-height: 1.45; }
+.span5 { grid-column: span 5; }
+.span6 { grid-column: span 6; }
+.span7 { grid-column: span 7; }
+.span12 { grid-column: span 12; }
+.chart { display: block; width: 100%; height: 270px; min-width: 0; }
+.heatmap { display: block; width: 100%; height: 340px; }
+.categoryDemandPanel { display: flex; flex-direction: column; }
+.categoryHeatmapWrap { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: var(--category-chart-min-height,320px); }
+.categoryHeatmap { display: block; width: 100%; height: 100%; min-width: 0; }
+.categoryHeatmapFootnote { margin-top: auto; padding-top: 8px; }
+.productChart { display: block; width: 100%; height: 290px; min-width: 0; }
+.footnote { margin: 7px 0 0; color: var(--muted-foreground); font-size: 8px; line-height: 1.5; }
+.periodLegend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px; margin-top: 4px; }
+.periodLegend > div { display: grid; grid-template-columns: 8px minmax(0,1fr) auto; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 9px; }
+.periodLegend i { width: 7px; height: 7px; border-radius: 50%; }
+.periodLegend strong { color: var(--foreground); font-variant-numeric: tabular-nums; }
+.rankControl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 2px 0 6px; color: var(--muted-foreground); font-size: 9px; }
+.rankControl select { min-height: 30px; padding: 0 8px; font-size: 9px; }
+.productLegend { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px 10px; margin-top: 10px; }
+.productLegendItem { min-width: 0; display: flex; align-items: flex-start; gap: 7px; padding: 4px 3px; border: 0; border-radius: 5px; background: transparent; color: var(--foreground); text-align: left; font: inherit; font-size: 9px; line-height: 1.35; cursor: pointer; }
+.productLegendItem[aria-pressed="false"] { color: var(--muted-foreground); opacity: .62; }
+.productLegendItem i { width: 8px; height: 8px; flex: 0 0 8px; margin-top: 2px; border-radius: 2px; background: var(--product-color); }
+.productLegendItem span { min-width: 0; overflow-wrap: anywhere; }
+.storeSelector { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 65%; padding: 3px; border: 1px solid #EAEAEA; border-radius: 8px; background: #F5F5F5; }
+.storeSelector button { min-height: 29px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 9px; cursor: pointer; }
+.storeSelector button[aria-pressed="true"] { background: #F97316; color: #FFFFFF; }
+.insights { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 9px; }
+.insights article { min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-left: 3px solid #F97316; border-radius: 8px; background: #FFF9F4; }
+.insightHeading { display: flex; align-items: center; gap: 7px; }
+.insightHeading svg { flex: 0 0 auto; color: #F97316; }
+.insights article span { color: var(--muted-foreground); font-size: 8px; text-transform: uppercase; letter-spacing: .055em; }
+.insights article p { margin: 6px 0 0; color: var(--foreground); font-size: 11px; line-height: 1.55; }
+.insights > .footnote { grid-column: 1/-1; }
+.state { display: grid; min-height: 180px; place-items: center; padding: 20px; color: var(--muted-foreground); font-size: 11px; text-align: center; }
+.error { padding: 24px; border: 1px solid color-mix(in srgb,var(--negative),transparent 65%); border-radius: 10px; background: var(--card); }
+.error h2 { margin: 0; color: var(--foreground); font-size: 15px; }
+.error p { color: var(--muted-foreground); font-size: 11px; }
+@media (max-width: 900px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .span5,.span6,.span7 { grid-column: span 12; }
+}
+@media (max-width: 600px) {
+  .metrics { gap: 7px; }
+  .metric { min-height: 104px; padding: 11px; }
+  .metric strong { font-size: 18px; }
+  .panel { padding: 12px; }
+  .panelHeader { flex-direction: column; }
+  .chart { height: 245px; }
+  .heatmap { height: 330px; }
+  .productChart { height: 290px; }
+  .productLegend { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .storeSelector { max-width: 100%; justify-content: flex-start; }
+  .storeSelector button { min-height: 44px; }
+  .rankControl { justify-content: space-between; }
+  .periodLegend { grid-template-columns: 1fr; }
+}

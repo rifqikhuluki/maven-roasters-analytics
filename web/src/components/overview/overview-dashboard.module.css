@@ -1,0 +1,121 @@
+.overviewPage { display: grid; gap: 14px; }
+.primaryMetricGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.metricGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.metricCard, .growthCard { min-width: 0; min-height: 112px; display: flex; flex-direction: column; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.featuredMetric { grid-column: span 6; min-height: 124px; border-color: var(--brand-primary); background: var(--brand-primary); color: #ffffff; }
+.primaryMetricGrid > .growthCard { grid-column: span 6; min-height: 124px; }
+.metricLabel { min-height: 22px; color: var(--muted-foreground); font-size: 11px; font-weight: 580; line-height: 1.4; }
+.featuredMetric .metricLabel, .featuredMetric .metricNote { color: #ffffff; text-shadow: 0 1px 1px rgb(95 39 0 / 42%); }
+.metricValue { max-width: 100%; margin-top: auto; padding-top: 8px; font-size: clamp(14px, 1.2vw, 20px); font-weight: 640; letter-spacing: -.045em; font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.featuredMetric .metricValue { color: #ffffff; font-size: clamp(20px, 2vw, 30px); text-shadow: 0 1px 1px rgb(95 39 0 / 42%); }
+.metricNote { margin-top: 5px; color: var(--muted-foreground); font-size: 10px; line-height: 1.35; }
+.growthTitle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted-foreground); font-size: 11px; font-weight: 580; }
+.growthIcon { width: 26px; height: 26px; display: grid; flex: 0 0 26px; place-items: center; border-radius: 8px; background: #e9f3ed; color: var(--success); }
+.growthIcon.negative { background: #f8e9e6; color: var(--danger); }
+.growthValue { margin-top: auto; padding-top: 9px; color: var(--success); font-size: clamp(18px, 1.7vw, 25px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.035em; white-space: nowrap; }
+.growthNegative { color: var(--danger); }
+.growthUnavailable { color: var(--muted-foreground); }
+.growthCard p { margin: 5px 0 0; color: var(--muted-foreground); font-size: 9px; line-height: 1.4; }
+.analyticsGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.panel { min-width: 0; padding: 15px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.panelHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.panelHeader h2 { margin: 0; font-size: 14px; font-weight: 630; letter-spacing: -.02em; }
+.panelHeader p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 10px; line-height: 1.4; }
+.trendPanel, .categoryPanel { grid-column: span 6; }
+.storePanel { grid-column: span 7; }
+.productsPanel { grid-column: span 5; }
+.recentPanel { grid-column: span 8; }
+.insightsPanel { grid-column: span 4; }
+.chart { width: 100%; height: 238px; }
+.chartFootnote { margin: 3px 0 0; color: var(--muted-foreground); font-size: 9px; line-height: 1.4; }
+.visuallyHidden { width: 1px; height: 1px; position: absolute; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); border: 0; }
+.categoryComposition { min-width: 0; display: grid; grid-template-columns: minmax(180px, .9fr) minmax(0, 1.1fr); align-items: center; gap: 8px; }
+.donut { width: 100%; height: 218px; }
+.legendList { max-height: 218px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 9px 12px; padding: 4px 4px 4px 0; overflow-x: hidden; overflow-y: auto; }
+.legendRow { min-width: 0; }
+.legendName { min-width: 0; display: flex; align-items: flex-start; gap: 7px; color: var(--foreground); font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
+.legendName i { width: 9px; height: 9px; flex: 0 0 9px; margin-top: 2px; border-radius: 3px; }
+.storePanel { padding: 11px 12px; }
+.storePanel .panelHeader { margin-bottom: 2px; }
+.storeChart { width: 100%; height: 242px; }
+.leaderGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.leaderCard { min-width: 0; min-height: 127px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 11px; border: 1px solid var(--border); border-radius: 9px; background: #fff; }
+.leaderCard > span { color: var(--muted-foreground); font-size: 10px; font-weight: 600; }
+.leaderName { width: 100%; overflow: hidden; font-size: 12px; font-weight: 630; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.leaderCard small { color: var(--muted-foreground); font-size: 9px; line-height: 1.35; }
+.leaderCard b { margin-top: auto; padding-top: 3px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.transactionTableWrap { max-width: 100%; overflow-x: auto; }
+.transactionTable { width: 100%; min-width: 650px; border-collapse: collapse; table-layout: fixed; }
+.transactionTable th { padding: 8px 7px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-size: 9px; font-weight: 600; text-align: left; white-space: nowrap; }
+.transactionTable td { max-width: 0; padding: 10px 7px; border-bottom: 1px solid #eff0ed; overflow: hidden; color: var(--foreground); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.transactionTable th:nth-child(1), .transactionTable td:nth-child(1) { width: 27%; }
+.transactionTable th:nth-child(2), .transactionTable td:nth-child(2) { width: 20%; }
+.transactionTable th:nth-child(3), .transactionTable td:nth-child(3) { width: 22%; }
+.transactionTable th:nth-child(4), .transactionTable td:nth-child(4) { width: 8%; }
+.transactionTable th:nth-child(5), .transactionTable td:nth-child(5) { width: 23%; }
+.transactionTable time { font-variant-numeric: tabular-nums; }
+.numericCell { text-align: right !important; font-variant-numeric: tabular-nums; }
+.explorerLink { min-height: 34px; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--brand-ink); font-size: 10px; font-weight: 620; text-decoration: none; }
+.explorerLink:hover { text-decoration: underline; }
+.explorerLink:focus-visible, .errorState button:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-primary), transparent 40%); outline-offset: 2px; }
+.insightList { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.insightList li { position: relative; padding: 8px 9px 8px 21px; border-radius: 7px; background: #fff7ed; color: var(--foreground); font-size: 10px; line-height: 1.5; }
+.insightList li::before { position: absolute; top: 13px; left: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-primary); content: ""; }
+.insightContext { margin: 8px 0 0; color: var(--muted-foreground); font-size: 9px; line-height: 1.45; }
+.panelState, .chartState { min-height: 88px; display: grid; place-items: center; padding: 16px; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; text-align: center; }
+.pageState { min-height: 250px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted-foreground); font-size: 12px; }
+.stateSpinner { width: 17px; height: 17px; border: 2px solid var(--border); border-top-color: var(--brand-primary); border-radius: 50%; animation: rotate 750ms linear infinite; }
+.errorState { max-width: 520px; margin: 24px auto; padding: 24px; border: 1px solid #efd2cb; border-radius: 12px; background: var(--card); }
+.pageEyebrow { color: var(--brand-ink); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.errorState h2 { margin: 8px 0; font-size: 18px; }
+.errorState p { color: var(--muted-foreground); font-size: 12px; line-height: 1.55; }
+.errorState button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--brand-primary); color: #ffffff; font-size: 11px; font-weight: 600; text-shadow: 0 1px 1px rgb(95 39 0 / 42%); cursor: pointer; }
+.staleNotice { margin-top: -5px; color: var(--muted-foreground); font-size: 10px; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+@media (max-width: 1180px) {
+  .metricGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metricCard, .growthCard { min-height: 106px; }
+  .metricValue { font-size: clamp(15px, 2vw, 21px); }
+  .featuredMetric { min-height: 124px; }
+  .featuredMetric .metricValue { font-size: clamp(20px, 2.35vw, 29px); }
+  .primaryMetricGrid > .growthCard { min-height: 124px; }
+  .trendPanel, .categoryPanel { grid-column: span 12; }
+  .storePanel { grid-column: span 8; }
+  .productsPanel { grid-column: span 4; }
+  .recentPanel, .insightsPanel { grid-column: span 12; }
+}
+
+@media (max-width: 900px) {
+  .storePanel, .productsPanel { grid-column: span 12; }
+  .categoryComposition { grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); }
+}
+
+@media (max-width: 760px) {
+  .overviewPage { gap: 10px; }
+  .primaryMetricGrid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .metricGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metricCard, .growthCard { min-height: 106px; padding: 11px; }
+  .featuredMetric, .primaryMetricGrid > .growthCard { grid-column: 1; min-height: 140px; }
+  .metricLabel { min-height: 28px; font-size: 10px; }
+  .metricValue { font-size: clamp(17px, 5vw, 22px); }
+  .featuredMetric .metricValue { font-size: clamp(21px, 6vw, 27px); }
+  .metricNote { font-size: 9px; }
+  .analyticsGrid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .trendPanel, .categoryPanel, .storePanel, .productsPanel, .recentPanel, .insightsPanel { grid-column: 1; }
+  .panel { padding: 12px; }
+  .chart { height: 220px; }
+  .categoryComposition { grid-template-columns: minmax(180px, .8fr) minmax(0, 1.2fr); gap: 4px; }
+  .donut, .legendList { height: 190px; max-height: 190px; }
+  .storeChart { height: 220px; }
+  .leaderCard { min-height: 120px; }
+}
+
+@media (max-width: 380px) {
+  .categoryComposition { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .legendName { font-size: 9px; }
+  .metricCard, .growthCard { padding: 9px; }
+  .metricGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) { .stateSpinner { animation: none; } }

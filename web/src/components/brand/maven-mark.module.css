@@ -1,0 +1,18 @@
+.mark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-weight: 720;
+  letter-spacing: -0.09em;
+  line-height: 1;
+}
+
+.espresso {
+  background: var(--surface-dark);
+  color: var(--featured-foreground);
+}

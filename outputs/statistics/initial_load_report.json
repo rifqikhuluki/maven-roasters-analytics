@@ -1,0 +1,424 @@
+{
+  "task": "ETL-01",
+  "started_at_utc": "2026-12-04T08:28:53.761104+00:00",
+  "mode": "initial_load",
+  "status": "LOADED_AND_RECONCILED",
+  "checks": [
+    {
+      "check_id": "ETL-SOURCE-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-SCHEMA-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-LOAD-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-RECON-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-KPI-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-REPEAT-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-HASH-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-SEC-001",
+      "status": "PASS"
+    },
+    {
+      "check_id": "ETL-TIMING-001",
+      "status": "WARNING",
+      "detail": "Commit duration not separately timed."
+    },
+    {
+      "check_id": "ETL-DBSCHEMA-001",
+      "status": "PASS",
+      "detail": "Read-only runtime catalog: 5 PK, 4 FK, 18 validated checks, 4 additional valid indexes, generated revenue NUMERIC(12,2), 26 base columns and 22 view columns."
+    }
+  ],
+  "source": {
+    "sha256": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "rows": 149116,
+    "columns": 22,
+    "unique_transaction_ids": 149116,
+    "products": 80,
+    "stores": 3,
+    "dates": 181,
+    "times": 25762,
+    "categories": 9,
+    "product_types": 29,
+    "quantity": 214470,
+    "revenue": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30",
+    "text_changes": {
+      "store_location": 0,
+      "product_category": 0,
+      "product_type": 0,
+      "product_detail": 0
+    },
+    "price_diagnostics": {
+      "records_standardized": "149116",
+      "binary_float_residual_records": "0",
+      "material_precision_anomaly_records": "0",
+      "maximum_absolute_residual": "0.00",
+      "tolerance": "1E-12",
+      "rounding_rule": "Decimal.quantize(0.01, rounding=ROUND_HALF_UP)"
+    },
+    "integrity": {
+      "rows": 149116,
+      "unique_transaction_ids": 149116,
+      "missing_by_column": {
+        "transaction_id": 0,
+        "transaction_date": 0,
+        "transaction_time": 0,
+        "transaction_qty": 0,
+        "store_id": 0,
+        "store_location": 0,
+        "product_id": 0,
+        "unit_price": 0,
+        "product_category": 0,
+        "product_type": 0,
+        "product_detail": 0
+      },
+      "store_mapping_conflicts": 0,
+      "product_metadata_conflicts": 0,
+      "all_checks_passed": true
+    },
+    "extract_validation_seconds": 38.113
+  },
+  "preflight": {
+    "database": {
+      "database": "postgres",
+      "current_user": "maven_ingestion_login",
+      "session_user": "maven_ingestion_login",
+      "postgresql_version": "17.12",
+      "server_version_num": 170012,
+      "database_size_bytes": 63682227,
+      "database_size_pretty": "61 MB",
+      "max_wal_size_setting": "1GB",
+      "relation_counts": {
+        "dim_products": 80,
+        "dim_stores": 3,
+        "dim_date": 181,
+        "dim_time": 25762,
+        "fact_transactions": 149116,
+        "v_transactions_enriched": 149116
+      },
+      "relation_sizes": [
+        {
+          "relation": "dim_date",
+          "table_bytes": 16384,
+          "index_bytes": 16384,
+          "total_bytes": 65536
+        },
+        {
+          "relation": "dim_products",
+          "table_bytes": 8192,
+          "index_bytes": 16384,
+          "total_bytes": 49152
+        },
+        {
+          "relation": "dim_stores",
+          "table_bytes": 8192,
+          "index_bytes": 16384,
+          "total_bytes": 32768
+        },
+        {
+          "relation": "dim_time",
+          "table_bytes": 1351680,
+          "index_bytes": 1630208,
+          "total_bytes": 3047424
+        },
+        {
+          "relation": "fact_transactions",
+          "table_bytes": 13303808,
+          "index_bytes": 35717120,
+          "total_bytes": 49176576
+        }
+      ],
+      "backend_ssl": true,
+      "backend_tls_protocol": "TLSv1.3"
+    },
+    "credential_file_ignored": true,
+    "ssl_verify_full": true,
+    "ca_file_present": true,
+    "estimated_database_bytes_upper_bound": 177356242,
+    "free_plan_database_size_quota_bytes": 500000000,
+    "environment_ignored": true,
+    "environment_tracked": false
+  },
+  "precommit": {
+    "counts": {
+      "dim_products": 80,
+      "dim_stores": 3,
+      "dim_date": 181,
+      "dim_time": 25762,
+      "fact_transactions": 149116,
+      "v_transactions_enriched": 149116
+    },
+    "counts_match": true,
+    "distinct_transaction_ids": 149116,
+    "total_quantity": 214470,
+    "total_revenue": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30",
+    "orphan_facts": 0,
+    "full_source_to_view_comparison": {
+      "matched_rows": 149116,
+      "expected_rows": 149116,
+      "mismatch_count": 0,
+      "first_mismatch_transaction_id": null
+    },
+    "passed": true,
+    "load_result": "ALREADY_LOADED",
+    "writes_performed": false
+  },
+  "timings_seconds": {
+    "extract_validation": 38.113,
+    "total_pipeline": 57.211
+  },
+  "post_commit": {
+    "counts": {
+      "dim_products": 80,
+      "dim_stores": 3,
+      "dim_date": 181,
+      "dim_time": 25762,
+      "fact_transactions": 149116,
+      "v_transactions_enriched": 149116
+    },
+    "counts_match": true,
+    "distinct_transaction_ids": 149116,
+    "total_quantity": 214470,
+    "total_revenue": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30",
+    "orphan_facts": 0,
+    "full_source_to_view_comparison": {
+      "matched_rows": 149116,
+      "expected_rows": 149116,
+      "mismatch_count": 0,
+      "first_mismatch_transaction_id": null
+    },
+    "passed": true
+  },
+  "post_commit_database": {
+    "database": "postgres",
+    "current_user": "maven_dashboard_login",
+    "session_user": "maven_dashboard_login",
+    "postgresql_version": "17.12",
+    "server_version_num": 170012,
+    "database_size_bytes": 63682227,
+    "database_size_pretty": "61 MB",
+    "max_wal_size_setting": "1GB",
+    "relation_counts": {
+      "dim_products": 80,
+      "dim_stores": 3,
+      "dim_date": 181,
+      "dim_time": 25762,
+      "fact_transactions": 149116,
+      "v_transactions_enriched": 149116
+    },
+    "relation_sizes": [
+      {
+        "relation": "dim_date",
+        "table_bytes": 16384,
+        "index_bytes": 16384,
+        "total_bytes": 65536
+      },
+      {
+        "relation": "dim_products",
+        "table_bytes": 8192,
+        "index_bytes": 16384,
+        "total_bytes": 49152
+      },
+      {
+        "relation": "dim_stores",
+        "table_bytes": 8192,
+        "index_bytes": 16384,
+        "total_bytes": 32768
+      },
+      {
+        "relation": "dim_time",
+        "table_bytes": 1351680,
+        "index_bytes": 1630208,
+        "total_bytes": 3047424
+      },
+      {
+        "relation": "fact_transactions",
+        "table_bytes": 13303808,
+        "index_bytes": 35717120,
+        "total_bytes": 49176576
+      }
+    ],
+    "backend_ssl": true,
+    "backend_tls_protocol": "TLSv1.3"
+  },
+  "kpi_reconciliation": {
+    "checks": 50,
+    "passed": 50,
+    "failed": 0
+  },
+  "initial_load_evidence": {
+    "status": "LOADED_AND_RECONCILED",
+    "timings_seconds": {
+      "dim_products": 0.059,
+      "dim_stores": 0.059,
+      "dim_date": 0.064,
+      "dim_time": 0.33,
+      "fact_transactions": 10.129,
+      "precommit_reconciliation": 11.2,
+      "extract_validation": 25.803,
+      "total_pipeline": 61.336
+    },
+    "precommit": {
+      "counts": {
+        "dim_products": 80,
+        "dim_stores": 3,
+        "dim_date": 181,
+        "dim_time": 25762,
+        "fact_transactions": 149116,
+        "v_transactions_enriched": 149116
+      },
+      "counts_match": true,
+      "distinct_transaction_ids": 149116,
+      "total_quantity": 214470,
+      "total_revenue": "698812.33",
+      "date_min": "2023-01-01",
+      "date_max": "2023-06-30",
+      "orphan_facts": 0,
+      "full_source_to_view_comparison": {
+        "matched_rows": 149116,
+        "expected_rows": 149116,
+        "mismatch_count": 0,
+        "first_mismatch_transaction_id": null
+      },
+      "passed": true,
+      "load_result": "LOADED",
+      "writes_performed": true
+    },
+    "preflight": {
+      "database": {
+        "database_size_bytes": 32749235,
+        "relation_counts": {
+          "dim_products": 0,
+          "dim_stores": 0,
+          "dim_date": 0,
+          "dim_time": 0,
+          "fact_transactions": 0,
+          "v_transactions_enriched": 0
+        }
+      },
+      "ssl_verify_full": true
+    },
+    "post_commit_database": {
+      "database_size_bytes": 63608499,
+      "database_size_pretty": "61 MB",
+      "relation_counts": {
+        "dim_products": 80,
+        "dim_stores": 3,
+        "dim_date": 181,
+        "dim_time": 25762,
+        "fact_transactions": 149116,
+        "v_transactions_enriched": 149116
+      }
+    },
+    "commit_duration_separately_measured": false
+  },
+  "repeat_invocation": {
+    "result": "ALREADY_LOADED",
+    "writes_performed": false,
+    "full_equivalence_passed": true
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "finished_at_utc": "2026-12-04T08:29:51.079929+00:00",
+  "current_run_result": "ALREADY_LOADED",
+  "timing_limitations": [
+    "COMMIT latency and post-commit duration were not separately instrumented on the initial write; both are included in the observed 61.336-second total.",
+    "Network loss near COMMIT was not induced; recovery logic reconciles with dashboard login and never retries automatically."
+  ],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "WARNING": 1,
+    "NOT_RUN": 0,
+    "total_checks": 10
+  },
+  "final_read_only_reconciliation": {
+    "counts": {
+      "dim_products": 80,
+      "dim_stores": 3,
+      "dim_date": 181,
+      "dim_time": 25762,
+      "fact_transactions": 149116,
+      "v_transactions_enriched": 149116
+    },
+    "counts_match": true,
+    "distinct_transaction_ids": 149116,
+    "total_quantity": 214470,
+    "total_revenue": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30",
+    "orphan_facts": 0,
+    "full_source_to_view_comparison": {
+      "matched_rows": 149116,
+      "expected_rows": 149116,
+      "mismatch_count": 0,
+      "first_mismatch_transaction_id": null
+    },
+    "passed": true
+  },
+  "final_read_only_reconciliation_status": "READ_ONLY_RECONCILIATION_PASSED",
+  "final_read_only_kpi_summary": {
+    "checks": 50,
+    "passed": 50,
+    "failed": 0
+  },
+  "final_runtime_schema_validation": {
+    "relation_names_match": true,
+    "relation_kinds": {
+      "dim_date": "r",
+      "dim_products": "r",
+      "dim_stores": "r",
+      "dim_time": "r",
+      "fact_transactions": "r",
+      "v_transactions_enriched": "v"
+    },
+    "base_table_columns": 26,
+    "view_columns": 22,
+    "primary_keys": 5,
+    "foreign_keys": 4,
+    "validated_check_constraints": 18,
+    "additional_valid_indexes": 4,
+    "generated_revenue": {
+      "is_generated": "ALWAYS",
+      "expression": "((transaction_qty)::numeric * unit_price)",
+      "data_type": "numeric",
+      "precision": 12,
+      "scale": 2
+    },
+    "passed": true
+  }
+}

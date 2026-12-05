@@ -1,0 +1,3 @@
+﻿day_type,transaction_count,quantity,calendar_days,average_daily_transactions,average_daily_quantity,revenue,average_daily_revenue
+Weekday,107510,154674,130,827.0,1189.8,503587.54,3873.75
+Weekend,41606,59796,51,815.8039215686274,1172.4705882352941,195224.79,3827.94

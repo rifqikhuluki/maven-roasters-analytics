@@ -1,0 +1,15 @@
+﻿issue_id,data_quality_dimension,finding,affected_records,severity,analytical_impact,recommended_treatment,target_preprocessing_task
+CMP-01,Completeness,"Null/NaN, empty, whitespace-only total: 0 cells.",0,Info,Nilai kosong dapat mengurangi cakupan atau merusak relasi/filter.,Validasi; jangan imputasi atau buang tanpa aturan PRD.,DATA-02
+UNI-01,Uniqueness,transaction_id excess rows: 0.,0,Info,ID berulang melanggar kandidat primary key dan hitung transaksi.,Selidiki konflik key; jangan renumber ID.,DATA-02
+UNI-02,Uniqueness,Exact duplicate excess rows: 0; non-ID duplicate excess rows: 398.,398,Info,Record dengan atribut non-ID identik dapat merupakan transaksi tercatat yang berbeda.,Pertahankan kecuali terbukti duplikasi teknis sesuai aturan import.,DATA-02
+VAL-01,Validity,Quantity null/nonpositive: 0; noninteger: 0.,0,Info,Quantity invalid memengaruhi volume dan revenue.,Validasi quantity positif/integer; reject sesuai aturan batch.,DATA-02
+VAL-02,Validity,Unit price null/nonpositive: 0.,0,Info,Harga invalid menghambat revenue.,Validasi harga positif dan presisi; jangan menebak harga.,DATA-02
+VAL-03,Validity,Date/time parse failures: 0.,0,Info,Waktu invalid mengganggu filter dan agregasi temporal.,Validasi tipe dan format pada salinan preprocessing.,DATA-02
+CON-01,Consistency,Store ID dengan lebih dari satu lokasi: 0.,0,Info,Mapping cabang tidak konsisten dapat memecah agregasi/filter.,Validasi pasangan store_id-store_location.,DATA-02
+CON-02,Consistency,Product ID dengan metadata konflik: 0.,0,Info,Konflik atribut produk dapat memecah agregasi.,Validasi relasi product_id; jangan memilih label arbitrer.,DATA-02
+CON-03,Consistency,Record dengan whitespace tepi/whitespace-only: 1952.,1952,Low,Whitespace dapat membuat label berbeda atau mengganggu pencarian.,Trim hanya pada hasil preprocessing dan catat perubahan.,DATA-02
+CON-04,Consistency,Produk dengan variasi harga per cent: 15; residual float nonzero: 26049; residual >1e-12: 0.,26049,Info,Residu kecil dapat berupa artefak float; variasi harga faktual tetap penting.,Gunakan cents/Decimal untuk uang; pertahankan harga transaksi.,DATA-02
+NUM-01,Validity,IQR candidate outliers pada minimal satu atribut numerik: 4233.,4233,Low,Nilai ekstrem memengaruhi statistik tetapi tidak otomatis invalid.,Pertahankan; tinjau konteks pada EDA.,DATA-04
+COV-01,Temporal coverage,Tanggal tanpa transaksi dalam rentang observed: 0.,0,Info,Gunakan denominator kalender; tanggal kosong tidak menyatakan kedai tutup.,Temukan cakupan dinamis; jangan hardcode tanggal awal.,DATA-03
+ACC-01,Accuracy limitations,"Tidak tersedia customer ID, biaya, stok, atau data pegawai.",149116,Informational limitation,"Tidak dapat menyimpulkan pelanggan unik, profit, inventaris, atau efisiensi staffing.",Batasi simpulan pada atribut transaksi/pola permintaan yang tersedia.,Tidak ada
+VAL-04,Validity,Invalid/nonpositive/noninteger transaction/store/product key values: 0.,0,Info,Key invalid mengganggu primary/foreign key dan relasi.,"Validasi tipe, nilai positif, keunikan, dan relasi sebelum load.",DATA-02

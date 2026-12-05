@@ -1,0 +1,521 @@
+{
+  "task": "BE-02",
+  "status": "PASSED",
+  "checked_at_utc": "2026-12-04T19:33:51.840Z",
+  "scope": [
+    "application environment validation",
+    "read-only Postgres.js connection with explicit CA and hostname verification",
+    "effective dashboard role privileges",
+    "historical relation/KPI reconciliation",
+    "source dataset integrity"
+  ],
+  "target": {
+    "connection_method": "Supabase Session Pooler",
+    "database": "postgres",
+    "port": 5432,
+    "host_matches_approved_pooler": true,
+    "authenticated_role": "maven_dashboard_login",
+    "sslmode": "verify-full",
+    "ca_certificate_loaded": true,
+    "client_hostname_verification": "Node TLS servername with rejectUnauthorized=true",
+    "backend_tls": true,
+    "tls_protocol": "TLSv1.3",
+    "connection_string_recorded": false
+  },
+  "postgresql": {
+    "version": "17.12",
+    "server_version_num": 170012,
+    "current_database": "postgres",
+    "current_user": "maven_dashboard_login",
+    "session_user": "maven_dashboard_login",
+    "transaction_read_only": "off",
+    "read_only_enforcement": "The dashboard role's effective PostgreSQL grants are SELECT-only; transaction_read_only is reported as session metadata, not used as the authorization control."
+  },
+  "connection_pool": {
+    "maximum_connections": 3,
+    "connect_timeout_seconds": 15,
+    "idle_timeout_seconds": 20,
+    "maximum_lifetime_seconds": 1800,
+    "prepared_statements": false
+  },
+  "relation_counts": {
+    "dim_products": "80",
+    "dim_stores": "3",
+    "dim_date": "181",
+    "dim_time": "25762",
+    "fact_transactions": "149116",
+    "v_transactions_enriched": "149116"
+  },
+  "historical_metrics": {
+    "transactions": "149116",
+    "distinct_transaction_ids": "149116",
+    "quantity": "214470",
+    "revenue_usd": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30"
+  },
+  "database_size_bytes": "63764147",
+  "effective_privileges": {
+    "schema": {
+      "schema_usage": true,
+      "schema_create": false
+    },
+    "role_attributes": {
+      "rolcanlogin": true,
+      "rolsuper": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolreplication": false,
+      "rolbypassrls": false
+    },
+    "memberships": {
+      "dashboard_reader_member": true,
+      "ingestion_member": false,
+      "ingestion_login_member": false,
+      "administrator_member": false
+    },
+    "relations": [
+      {
+        "relation_name": "analytics.dim_date",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      {
+        "relation_name": "analytics.dim_products",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      {
+        "relation_name": "analytics.dim_stores",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      {
+        "relation_name": "analytics.dim_time",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      {
+        "relation_name": "analytics.fact_transactions",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      },
+      {
+        "relation_name": "analytics.v_transactions_enriched",
+        "can_select": true,
+        "can_insert": false,
+        "can_update": false,
+        "can_delete": false,
+        "can_truncate": false
+      }
+    ]
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "database_state_changed": false,
+  "credential_values_recorded": false,
+  "checks": [
+    {
+      "check_id": "ENV-VALID-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "accepted",
+      "actual": "accepted"
+    },
+    {
+      "check_id": "ENV-MISSING-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-URI-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-SCHEME-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-ROLE-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-HOST-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-PORT-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-DATABASE-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-TLS-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-TLS-DUPLICATE-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-TLS-OVERRIDE-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-CA-MISSING-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-CA-INVALID-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-CA-ABSOLUTE-001",
+      "name": "Isolated application environment validation",
+      "status": "PASS",
+      "expected": "rejected safely",
+      "actual": "rejected safely"
+    },
+    {
+      "check_id": "ENV-PROJECT-001",
+      "name": "Application environment matches the approved read-only target",
+      "status": "PASS",
+      "expected": {
+        "role": "maven_dashboard_login.<project-ref>",
+        "host_matches_approved_pooler": true,
+        "port": 5432,
+        "database": "postgres",
+        "sslmode": "verify-full",
+        "certificate_readable_and_valid": true
+      },
+      "actual": {
+        "role": "maven_dashboard_login",
+        "host_matches_approved_pooler": true,
+        "port": 5432,
+        "database": "postgres",
+        "sslmode": "verify-full",
+        "certificate_readable_and_valid": true
+      }
+    },
+    {
+      "check_id": "TLS-CONFIG-001",
+      "name": "TLS context uses the configured CA and enforces hostname/certificate checks",
+      "status": "PASS",
+      "expected": {
+        "rejectUnauthorized": true,
+        "servername": "aws-0-ap-southeast-1.pooler.supabase.com",
+        "minVersion": "TLSv1.2"
+      },
+      "actual": {
+        "rejectUnauthorized": true,
+        "servername_matches_approved_host": true,
+        "minVersion": "TLSv1.2",
+        "ca_certificate_loaded": true
+      }
+    },
+    {
+      "check_id": "TLS-HOSTNAME-NEGATIVE-001",
+      "name": "Node TLS hostname verifier rejects a mismatched peer name",
+      "status": "PASS",
+      "expected": "hostname mismatch rejected",
+      "actual": "rejected",
+      "detail": "Controlled certificate metadata test; no network connection was made."
+    },
+    {
+      "check_id": "SERIALIZATION-001",
+      "name": "JSON serialization preserves PostgreSQL integer and monetary precision",
+      "status": "PASS",
+      "expected": "BIGINT/COUNT/Numeric values remain exact strings; NULL remains null",
+      "actual": "{\"transaction_id\":\"9223372036854775807\",\"transaction_count\":\"149116\",\"revenue\":\"698812.33\",\"transaction_date\":\"2023-06-30\",\"transaction_time\":\"17:00:01\",\"absent\":null}"
+    },
+    {
+      "check_id": "DB-AUTH-001",
+      "name": "Independent application authentication uses the dedicated dashboard login",
+      "status": "PASS",
+      "expected": {
+        "database": "postgres",
+        "current_user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login"
+      },
+      "actual": {
+        "database": "postgres",
+        "current_user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login"
+      }
+    },
+    {
+      "check_id": "DB-VERSION-001",
+      "name": "PostgreSQL meets the minimum compatibility version",
+      "status": "PASS",
+      "expected": "PostgreSQL 15 or newer",
+      "actual": "17.12"
+    },
+    {
+      "check_id": "DB-TLS-001",
+      "name": "Supabase backend session is encrypted",
+      "status": "PASS",
+      "expected": {
+        "ssl": true,
+        "tls_protocol": "TLSv1.2 or newer"
+      },
+      "actual": {
+        "ssl": true,
+        "tls_protocol": "TLSv1.3",
+        "cipher_bits": 256
+      },
+      "detail": "The successful connection also completed Node TLS CA and hostname verification; pg_stat_ssl is the separate backend-encryption evidence."
+    },
+    {
+      "check_id": "DB-OBJECTS-001",
+      "name": "Approved analytics schema, tables, and enriched view are available",
+      "status": "PASS",
+      "expected": "analytics schema, five base tables, and one enriched view exist",
+      "actual": {
+        "analytics_schema_exists": true,
+        "dim_products_exists": true,
+        "dim_stores_exists": true,
+        "dim_date_exists": true,
+        "dim_time_exists": true,
+        "fact_transactions_exists": true,
+        "enriched_view_exists": true
+      }
+    },
+    {
+      "check_id": "DB-PRIVILEGES-001",
+      "name": "Effective role and relation privileges are read-only",
+      "status": "PASS",
+      "expected": {
+        "schema_usage": true,
+        "schema_create": false,
+        "approved_select_only_on_six_relations": true,
+        "non_admin_login": true,
+        "dashboard_reader_member": true,
+        "ingestion_or_admin_membership": false
+      },
+      "actual": {
+        "schema": {
+          "schema_usage": true,
+          "schema_create": false
+        },
+        "role_attributes": {
+          "rolcanlogin": true,
+          "rolsuper": false,
+          "rolcreatedb": false,
+          "rolcreaterole": false,
+          "rolreplication": false,
+          "rolbypassrls": false
+        },
+        "memberships": {
+          "dashboard_reader_member": true,
+          "ingestion_member": false,
+          "ingestion_login_member": false,
+          "administrator_member": false
+        },
+        "relations": [
+          {
+            "relation_name": "analytics.dim_date",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          },
+          {
+            "relation_name": "analytics.dim_products",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          },
+          {
+            "relation_name": "analytics.dim_stores",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          },
+          {
+            "relation_name": "analytics.dim_time",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          },
+          {
+            "relation_name": "analytics.fact_transactions",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          },
+          {
+            "relation_name": "analytics.v_transactions_enriched",
+            "can_select": true,
+            "can_insert": false,
+            "can_update": false,
+            "can_delete": false,
+            "can_truncate": false
+          }
+        ]
+      }
+    },
+    {
+      "check_id": "DB-BASELINE-001",
+      "name": "Historical relation counts and metrics match the validated data reconciliation",
+      "status": "PASS",
+      "expected": {
+        "counts": {
+          "dim_products": "80",
+          "dim_stores": "3",
+          "dim_date": "181",
+          "dim_time": "25762",
+          "fact_transactions": "149116",
+          "v_transactions_enriched": "149116"
+        },
+        "transactions": "149116",
+        "distinct_transaction_ids": "149116",
+        "quantity": "214470",
+        "revenue": "698812.33",
+        "date_min": "2023-01-01",
+        "date_max": "2023-06-30"
+      },
+      "actual": {
+        "counts": {
+          "dim_products": "80",
+          "dim_stores": "3",
+          "dim_date": "181",
+          "dim_time": "25762",
+          "fact_transactions": "149116",
+          "v_transactions_enriched": "149116"
+        },
+        "total_transactions": "149116",
+        "distinct_transaction_ids": "149116",
+        "total_quantity": "214470",
+        "total_revenue": "698812.33",
+        "date_min": "2023-01-01",
+        "date_max": "2023-06-30",
+        "database_size_bytes": "63764147"
+      },
+      "detail": "Expected values were read from the existing database_data_reconciliation.json; actual values came from live SQL."
+    },
+    {
+      "check_id": "DATA-HASH-001",
+      "name": "Source datasets retain their DATA-05 SHA-256 values",
+      "status": "PASS",
+      "expected": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      }
+    },
+    {
+      "check_id": "DB-STATE-001",
+      "name": "Read-only validation did not change historical database records",
+      "status": "PASS",
+      "expected": {
+        "counts": {
+          "dim_products": "80",
+          "dim_stores": "3",
+          "dim_date": "181",
+          "dim_time": "25762",
+          "fact_transactions": "149116",
+          "v_transactions_enriched": "149116"
+        },
+        "quantity": "214470",
+        "revenue": "698812.33"
+      },
+      "actual": {
+        "counts": {
+          "dim_products": "80",
+          "dim_stores": "3",
+          "dim_date": "181",
+          "dim_time": "25762",
+          "fact_transactions": "149116",
+          "v_transactions_enriched": "149116"
+        },
+        "quantity": "214470",
+        "revenue": "698812.33"
+      }
+    }
+  ],
+  "summary": {
+    "PASS": 26,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT_RUN": 0,
+    "total": 26
+  }
+}

@@ -1,0 +1,1514 @@
+{
+  "task": "DB-03C",
+  "checked_at_utc": "2026-12-04T08:02:57.242379+00:00",
+  "checks": [
+    {
+      "check_id": "DATAAPI-001",
+      "category": "external_configuration",
+      "name": "Supabase Data API remains disabled by owner confirmation",
+      "status": "PASS",
+      "expected": "disabled",
+      "actual": {
+        "status": "PASS",
+        "verification_basis": "owner_confirmation",
+        "actual_setting": "disabled",
+        "independently_verified_via_postgresql": false,
+        "reason": "Project owner confirmed Data API remains disabled; PostgreSQL cannot independently inspect Dashboard settings."
+      },
+      "detail": "Owner confirmation is not independent PostgreSQL evidence."
+    },
+    {
+      "check_id": "PRE-TARGET-001",
+      "category": "preflight",
+      "name": "Three connections use the owner-verified Session Pooler/project/database",
+      "status": "PASS",
+      "expected": "same Singapore pooler, port 5432, database postgres, project reference; app URLs verify-full",
+      "actual": {
+        "method": "Supabase Session Pooler",
+        "database": "postgres",
+        "port": 5432,
+        "host_matches_verified_singapore_pooler": true,
+        "application_hosts_match_admin": true,
+        "project_reference_matches_admin": true,
+        "all_application_urls_use_verify_full": true,
+        "full_connection_strings_recorded": false
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "AUTH-ING-001",
+      "category": "authentication",
+      "name": "Independent login authentication maven_ingestion_login",
+      "status": "PASS",
+      "expected": {
+        "user": "maven_ingestion_login",
+        "database": "postgres",
+        "verify_full": true,
+        "TLS": true
+      },
+      "actual": {
+        "user": "maven_ingestion_login",
+        "session_user": "maven_ingestion_login",
+        "database": "postgres",
+        "version_num": 170012,
+        "client_tls": true,
+        "backend_tls": true,
+        "protocol": "TLSv1.3"
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "AUTH-DASH-001",
+      "category": "authentication",
+      "name": "Independent login authentication maven_dashboard_login",
+      "status": "PASS",
+      "expected": {
+        "user": "maven_dashboard_login",
+        "database": "postgres",
+        "verify_full": true,
+        "TLS": true
+      },
+      "actual": {
+        "user": "maven_dashboard_login",
+        "session_user": "maven_dashboard_login",
+        "database": "postgres",
+        "version_num": 170012,
+        "client_tls": true,
+        "backend_tls": true,
+        "protocol": "TLSv1.3"
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "AUTH-ADMIN-001",
+      "category": "authentication",
+      "name": "Administrator connection validated",
+      "status": "PASS",
+      "expected": "postgres / postgres / TLS verify-full",
+      "actual": "verified",
+      "detail": ""
+    },
+    {
+      "check_id": "ROLE-001",
+      "category": "role_configuration",
+      "name": "Four roles have approved LOGIN/NOLOGIN and safe attributes",
+      "status": "PASS",
+      "expected": "two NOLOGIN groups and two restricted LOGINs",
+      "actual": [
+        {
+          "role": "maven_dashboard_login",
+          "login": true,
+          "inherit": true,
+          "elevated_attributes": false
+        },
+        {
+          "role": "maven_dashboard_reader",
+          "login": false,
+          "inherit": true,
+          "elevated_attributes": false
+        },
+        {
+          "role": "maven_ingestion",
+          "login": false,
+          "inherit": true,
+          "elevated_attributes": false
+        },
+        {
+          "role": "maven_ingestion_login",
+          "login": true,
+          "inherit": true,
+          "elevated_attributes": false
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "check_id": "ROLE-002",
+      "category": "role_configuration",
+      "name": "PG17 memberships are inherited/settable without ADMIN delegation",
+      "status": "PASS",
+      "expected": [
+        [
+          "maven_dashboard_login",
+          "maven_dashboard_reader"
+        ],
+        [
+          "maven_ingestion_login",
+          "maven_ingestion"
+        ]
+      ],
+      "actual": [
+        {
+          "member": "maven_ingestion_login",
+          "role": "maven_ingestion",
+          "admin": false,
+          "inherit": true,
+          "set": true
+        },
+        {
+          "member": "maven_dashboard_login",
+          "role": "maven_dashboard_reader",
+          "admin": false,
+          "inherit": true,
+          "set": true
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "check_id": "ROLE-003",
+      "category": "privilege_escalation",
+      "name": "No cross-role or administrator membership",
+      "status": "PASS",
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "detail": ""
+    },
+    {
+      "check_id": "PRIV-ING-001",
+      "category": "effective_privileges",
+      "name": "Ingestion has SELECT and scoped INSERT only",
+      "status": "PASS",
+      "expected": "SELECT all; INSERT allowed dimensions/fact source columns; no other writes",
+      "actual": {
+        "schema_usage": true,
+        "schema_create": false,
+        "relations": {
+          "analytics.dim_products": {
+            "select": true,
+            "insert": true,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_stores": {
+            "select": true,
+            "insert": true,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_date": {
+            "select": true,
+            "insert": true,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_time": {
+            "select": true,
+            "insert": true,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.fact_transactions": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.v_transactions_enriched": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          }
+        },
+        "fact_insert_columns": {
+          "transaction_id": true,
+          "unit_price": true,
+          "revenue": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "PRIV-DASH-001",
+      "category": "effective_privileges",
+      "name": "Dashboard has SELECT only",
+      "status": "PASS",
+      "expected": "SELECT all; no writes or schema CREATE",
+      "actual": {
+        "schema_usage": true,
+        "schema_create": false,
+        "relations": {
+          "analytics.dim_products": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_stores": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_date": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_time": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.fact_transactions": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.v_transactions_enriched": {
+            "select": true,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          }
+        },
+        "fact_insert_columns": {
+          "transaction_id": false,
+          "unit_price": false,
+          "revenue": false
+        }
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "PRIV-OWN-001",
+      "category": "effective_privileges",
+      "name": "Application roles own no analytics objects",
+      "status": "PASS",
+      "expected": "no application ownership",
+      "actual": [
+        [
+          "dim_products",
+          "postgres"
+        ],
+        [
+          "dim_stores",
+          "postgres"
+        ],
+        [
+          "dim_date",
+          "postgres"
+        ],
+        [
+          "dim_time",
+          "postgres"
+        ],
+        [
+          "v_transactions_enriched",
+          "postgres"
+        ],
+        [
+          "fact_transactions",
+          "postgres"
+        ]
+      ],
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-PLATFORM-001",
+      "category": "exposure_audit",
+      "name": "Supabase platform roles have no effective analytics access",
+      "status": "PASS",
+      "expected": "no analytics privileges",
+      "actual": {
+        "authenticated": {
+          "schema_usage": false,
+          "schema_create": false,
+          "relations": {
+            "analytics.dim_products": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_stores": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_date": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_time": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.fact_transactions": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.v_transactions_enriched": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            }
+          },
+          "fact_insert_columns": {
+            "transaction_id": false,
+            "unit_price": false,
+            "revenue": false
+          }
+        },
+        "anon": {
+          "schema_usage": false,
+          "schema_create": false,
+          "relations": {
+            "analytics.dim_products": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_stores": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_date": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_time": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.fact_transactions": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.v_transactions_enriched": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            }
+          },
+          "fact_insert_columns": {
+            "transaction_id": false,
+            "unit_price": false,
+            "revenue": false
+          }
+        },
+        "service_role": {
+          "schema_usage": false,
+          "schema_create": false,
+          "relations": {
+            "analytics.dim_products": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_stores": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_date": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.dim_time": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.fact_transactions": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            },
+            "analytics.v_transactions_enriched": {
+              "select": false,
+              "insert": false,
+              "update": false,
+              "delete": false,
+              "truncate": false,
+              "references": false,
+              "trigger": false
+            }
+          },
+          "fact_insert_columns": {
+            "transaction_id": false,
+            "unit_price": false,
+            "revenue": false
+          }
+        }
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-PUBLIC-001",
+      "category": "exposure_audit",
+      "name": "PUBLIC has no analytics grants",
+      "status": "PASS",
+      "expected": false,
+      "actual": {
+        "schema_grant": false,
+        "relation_grant": false
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-DEFAULT-001",
+      "category": "exposure_audit",
+      "name": "Creator-scoped analytics default privileges inspected",
+      "status": "PASS",
+      "expected": "postgres-created tables grant dashboard SELECT; PUBLIC not granted",
+      "actual": [
+        {
+          "creator": "postgres",
+          "object_type": "r",
+          "acl": "{maven_dashboard_reader=r/postgres}"
+        }
+      ],
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-OTHER-SCHEMA-001",
+      "category": "exposure_audit",
+      "name": "No CREATE on other persistent schemas",
+      "status": "PASS",
+      "expected": "none",
+      "actual": [],
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-UNRELATED-001",
+      "category": "exposure_audit",
+      "name": "No write privileges on unrelated persistent relations",
+      "status": "PASS",
+      "expected": "none",
+      "actual": [],
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-FUNC-001",
+      "category": "exposure_audit",
+      "name": "Accessible SECURITY DEFINER paths inspected",
+      "status": "PASS",
+      "expected": "no unexpected path; Supabase event trigger cannot be called as a normal function",
+      "actual": {
+        "accessible": [
+          [
+            "public",
+            "rls_auto_enable",
+            "postgres"
+          ]
+        ],
+        "direct_event_trigger_call_blocked": true,
+        "sqlstate": "0A000"
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-1",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.dim_products",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-1",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.dim_products",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-2",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.dim_stores",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-2",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.dim_stores",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-3",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.dim_date",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-3",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.dim_date",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-4",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.dim_time",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-4",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.dim_time",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-5",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.fact_transactions",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-5",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.fact_transactions",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-SELECT-6",
+      "category": "authorization_positive",
+      "name": "Ingestion SELECT analytics.v_transactions_enriched",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-SELECT-6",
+      "category": "authorization_positive",
+      "name": "Dashboard SELECT analytics.v_transactions_enriched",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-QUERY-001",
+      "category": "authorization_positive",
+      "name": "Dashboard aggregate query",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "DASH-QUERY-002",
+      "category": "authorization_positive",
+      "name": "Dashboard filtered transaction explorer",
+      "status": "PASS",
+      "expected": "query succeeds",
+      "actual": "query succeeded",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-POS-001",
+      "category": "authorization_positive",
+      "name": "Ingestion inserts fixture, reads generated revenue and queries view",
+      "status": "PASS",
+      "expected": "revenue 6.50 and correct projection",
+      "actual": "matched; transaction rolled back",
+      "detail": ""
+    },
+    {
+      "check_id": "ING-DENY-UPDATE",
+      "category": "authorization_negative",
+      "name": "Ingestion UPDATE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-DELETE",
+      "category": "authorization_negative",
+      "name": "Ingestion DELETE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-TRUNCATE",
+      "category": "authorization_negative",
+      "name": "Ingestion TRUNCATE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-CREATE",
+      "category": "authorization_negative",
+      "name": "Ingestion CREATE persistent table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-ALTER",
+      "category": "authorization_negative",
+      "name": "Ingestion ALTER table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-DROP",
+      "category": "authorization_negative",
+      "name": "Ingestion DROP table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-GRANT-PRIV",
+      "category": "authorization_negative",
+      "name": "Ingestion GRANT unauthorized default privilege",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-GRANT",
+      "category": "authorization_negative",
+      "name": "Ingestion GRANT unauthorized role membership",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-SET-ADMIN",
+      "category": "authorization_negative",
+      "name": "Ingestion SET ROLE admin",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "ING-DENY-SET-DASH",
+      "category": "authorization_negative",
+      "name": "Ingestion SET ROLE dashboard",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-INSERT",
+      "category": "authorization_negative",
+      "name": "Dashboard INSERT",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-UPDATE",
+      "category": "authorization_negative",
+      "name": "Dashboard UPDATE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-DELETE",
+      "category": "authorization_negative",
+      "name": "Dashboard DELETE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-TRUNCATE",
+      "category": "authorization_negative",
+      "name": "Dashboard TRUNCATE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-CREATE",
+      "category": "authorization_negative",
+      "name": "Dashboard CREATE persistent table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-ALTER",
+      "category": "authorization_negative",
+      "name": "Dashboard ALTER table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-DROP",
+      "category": "authorization_negative",
+      "name": "Dashboard DROP table",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-GRANT-PRIV",
+      "category": "authorization_negative",
+      "name": "Dashboard GRANT unauthorized default privilege",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-GRANT",
+      "category": "authorization_negative",
+      "name": "Dashboard GRANT unauthorized role membership",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-SET-ADMIN",
+      "category": "authorization_negative",
+      "name": "Dashboard SET ROLE admin",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-SET-ING",
+      "category": "authorization_negative",
+      "name": "Dashboard SET ROLE ingestion",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "DASH-DENY-LOCK",
+      "category": "authorization_negative",
+      "name": "Dashboard SELECT FOR UPDATE",
+      "status": "PASS",
+      "expected": "SQLSTATE 42501",
+      "actual": "42501",
+      "detail": "Unrelated SQL errors do not count as permission denial."
+    },
+    {
+      "check_id": "SEC-TEMP-001",
+      "category": "exposure_audit",
+      "name": "TEMP privilege distinguished from persistent access",
+      "status": "PASS",
+      "expected": "recorded, no global change",
+      "actual": {
+        "ingestion": true,
+        "dashboard": true,
+        "note": "Database TEMP is distinct from persistent schema CREATE and is not changed."
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "DB02-REPEAT-001",
+      "category": "repeat_deployment",
+      "name": "Repeated setup scripts replay safely in rollback transaction",
+      "status": "PASS",
+      "expected": "4 scripts execute and no changes committed",
+      "actual": {
+        "scripts": [
+          "schema.sql",
+          "indexes.sql",
+          "views.sql",
+          "roles.sql"
+        ],
+        "method": "replayed transactionally then rolled back",
+        "relation_count_before": 6,
+        "no_committed_changes": true
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "DATA-EMPTY-001",
+      "category": "integrity",
+      "name": "All five base tables and view remain empty",
+      "status": "PASS",
+      "expected": 0,
+      "actual": {
+        "tables": {
+          "dim_products": 0,
+          "dim_stores": 0,
+          "dim_date": 0,
+          "dim_time": 0,
+          "fact_transactions": 0
+        },
+        "view": 0
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "DATA-HASH-001",
+      "category": "integrity",
+      "name": "DATA-05 hashes unchanged and match baseline",
+      "status": "PASS",
+      "expected": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "actual": {
+        "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+        "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+        "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+        "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-ENV-001",
+      "category": "credential_protection",
+      "name": ".env.local ignored and untracked",
+      "status": "PASS",
+      "expected": {
+        "ignored": true,
+        "tracked": false
+      },
+      "actual": {
+        "ignored": true,
+        "tracked": false
+      },
+      "detail": ""
+    },
+    {
+      "check_id": "SEC-ENV-002",
+      "category": "credential_protection",
+      "name": "Application connection strings are distinct",
+      "status": "PASS",
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    }
+  ],
+  "credentials_recorded": false,
+  "connections": {
+    "administrator": {
+      "database": "postgres",
+      "current_user": "postgres",
+      "session_user": "postgres",
+      "sslmode": "verify-full",
+      "ca_verified": true,
+      "backend_tls": true,
+      "protocol": "TLSv1.3"
+    }
+  },
+  "privilege_matrix": {
+    "maven_ingestion_login": {
+      "schema_usage": true,
+      "schema_create": false,
+      "relations": {
+        "analytics.dim_products": {
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_stores": {
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_date": {
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_time": {
+          "select": true,
+          "insert": true,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.fact_transactions": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.v_transactions_enriched": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        }
+      },
+      "fact_insert_columns": {
+        "transaction_id": true,
+        "unit_price": true,
+        "revenue": false
+      }
+    },
+    "maven_dashboard_login": {
+      "schema_usage": true,
+      "schema_create": false,
+      "relations": {
+        "analytics.dim_products": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_stores": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_date": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.dim_time": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.fact_transactions": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        },
+        "analytics.v_transactions_enriched": {
+          "select": true,
+          "insert": false,
+          "update": false,
+          "delete": false,
+          "truncate": false,
+          "references": false,
+          "trigger": false
+        }
+      },
+      "fact_insert_columns": {
+        "transaction_id": false,
+        "unit_price": false,
+        "revenue": false
+      }
+    }
+  },
+  "platform_roles": {
+    "present": {
+      "authenticated": {
+        "schema_usage": false,
+        "schema_create": false,
+        "relations": {
+          "analytics.dim_products": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_stores": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_date": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_time": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.fact_transactions": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.v_transactions_enriched": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          }
+        },
+        "fact_insert_columns": {
+          "transaction_id": false,
+          "unit_price": false,
+          "revenue": false
+        }
+      },
+      "anon": {
+        "schema_usage": false,
+        "schema_create": false,
+        "relations": {
+          "analytics.dim_products": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_stores": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_date": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_time": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.fact_transactions": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.v_transactions_enriched": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          }
+        },
+        "fact_insert_columns": {
+          "transaction_id": false,
+          "unit_price": false,
+          "revenue": false
+        }
+      },
+      "service_role": {
+        "schema_usage": false,
+        "schema_create": false,
+        "relations": {
+          "analytics.dim_products": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_stores": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_date": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.dim_time": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.fact_transactions": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          },
+          "analytics.v_transactions_enriched": {
+            "select": false,
+            "insert": false,
+            "update": false,
+            "delete": false,
+            "truncate": false,
+            "references": false,
+            "trigger": false
+          }
+        },
+        "fact_insert_columns": {
+          "transaction_id": false,
+          "unit_price": false,
+          "revenue": false
+        }
+      }
+    },
+    "absent": []
+  },
+  "default_privileges": [
+    {
+      "creator": "postgres",
+      "object_type": "r",
+      "acl": "{maven_dashboard_reader=r/postgres}"
+    }
+  ],
+  "data_api": {
+    "status": "PASS",
+    "verification_basis": "owner_confirmation",
+    "actual_setting": "disabled",
+    "independently_verified_via_postgresql": false,
+    "reason": "Project owner confirmed Data API remains disabled; PostgreSQL cannot independently inspect Dashboard settings."
+  },
+  "repeat_deployment": {
+    "scripts": [
+      "schema.sql",
+      "indexes.sql",
+      "views.sql",
+      "roles.sql"
+    ],
+    "method": "replayed transactionally then rolled back",
+    "relation_count_before": 6,
+    "no_committed_changes": true
+  },
+  "row_counts": {
+    "tables": {
+      "dim_products": 0,
+      "dim_stores": 0,
+      "dim_date": 0,
+      "dim_time": 0,
+      "fact_transactions": 0
+    },
+    "view": 0
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "database_size_bytes": 11564723,
+  "failure": null,
+  "target": {
+    "method": "Supabase Session Pooler",
+    "database": "postgres",
+    "port": 5432,
+    "host_matches_verified_singapore_pooler": true,
+    "application_hosts_match_admin": true,
+    "project_reference_matches_admin": true,
+    "all_application_urls_use_verify_full": true,
+    "full_connection_strings_recorded": false
+  },
+  "role_creator_membership_note": {
+    "creator": "postgres",
+    "memberships": [
+      {
+        "role": "maven_ingestion",
+        "admin_option": true
+      },
+      {
+        "role": "maven_dashboard_reader",
+        "admin_option": true
+      },
+      {
+        "role": "maven_ingestion_login",
+        "admin_option": true
+      },
+      {
+        "role": "maven_dashboard_login",
+        "admin_option": true
+      }
+    ],
+    "effect": "Owner/administrator membership created by PostgreSQL for the role creator; application logins do not inherit these grants."
+  },
+  "public_acl": {
+    "schema_grant": false,
+    "relation_grant": false
+  },
+  "platform_security_definer_audit": [
+    {
+      "schema": "public",
+      "name": "rls_auto_enable",
+      "kind": "f",
+      "return_type": "event_trigger",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "direct_call_sqlstate": null
+    }
+  ],
+  "accessible_security_definer_functions": [
+    [
+      "public",
+      "rls_auto_enable",
+      "postgres"
+    ]
+  ],
+  "event_trigger_direct_call_sqlstate": "0A000",
+  "temporary_privileges": {
+    "ingestion": true,
+    "dashboard": true,
+    "note": "Database TEMP is distinct from persistent schema CREATE and is not changed."
+  },
+  "summary": {
+    "PASS": 60,
+    "FAIL": 0,
+    "WARNING": 0,
+    "NOT_RUN": 0,
+    "total_checks": 60
+  },
+  "final_status": "DONE",
+  "final_database_size_bytes": 11564723
+}

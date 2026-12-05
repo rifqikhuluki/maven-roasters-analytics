@@ -1,0 +1,412 @@
+{
+  "task_id": "DATA-05",
+  "validation_scope": "Final gate from original workbook through cleaning, feature engineering, EDA, final analytical CSV, dynamic preprocessing probes, and conceptual DB readiness.",
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "final_dataset": {
+    "path": "data\\processed\\coffee_shop_sales_cleaned.csv",
+    "sha256": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "rows": 149116,
+    "columns": 22,
+    "column_order": [
+      "transaction_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "store_id",
+      "store_location",
+      "product_id",
+      "unit_price",
+      "product_category",
+      "product_type",
+      "product_detail",
+      "revenue",
+      "year",
+      "month",
+      "year_month",
+      "quarter",
+      "week",
+      "day_name",
+      "day_of_week",
+      "is_weekend",
+      "hour",
+      "time_period"
+    ],
+    "byte_identical_to_enriched_intermediate": true,
+    "readback_semantic_equivalence": true
+  },
+  "dataset_shape": {
+    "raw": {
+      "rows": 149116,
+      "columns": 11
+    },
+    "cleaned_intermediate": {
+      "rows": 149116,
+      "columns": 11
+    },
+    "enriched_intermediate": {
+      "rows": 149116,
+      "columns": 22
+    },
+    "final": {
+      "rows": 149116,
+      "columns": 22
+    }
+  },
+  "validation_checks": {
+    "CMP-01": true,
+    "UNQ-01": true,
+    "UNQ-02": true,
+    "UNQ-03": true,
+    "UNQ-04": true,
+    "VAL-01": true,
+    "VAL-02": true,
+    "CON-01": true,
+    "CON-02": true,
+    "CON-03": true,
+    "INT-01": true,
+    "INT-02": true,
+    "INT-03": true,
+    "INT-04": true,
+    "INT-05": true,
+    "INT-06": true,
+    "FEAT-FEATURE-REVENUE": true,
+    "FEAT-YEAR": true,
+    "FEAT-MONTH": true,
+    "FEAT-YEAR_MONTH": true,
+    "FEAT-QUARTER": true,
+    "FEAT-WEEK": true,
+    "FEAT-DAY_NAME": true,
+    "FEAT-DAY_OF_WEEK": true,
+    "FEAT-IS_WEEKEND": true,
+    "FEAT-HOUR": true,
+    "FEAT-TIME_PERIOD": true,
+    "FEAT-REVENUE": true,
+    "FEAT-OTHER": true,
+    "EDA-SALES-DAILY-CSV": true,
+    "EDA-SALES-WEEKLY-CSV": true,
+    "EDA-SALES-MONTHLY-CSV": true,
+    "EDA-PRODUCT-PERFORMANCE-CSV": true,
+    "EDA-CATEGORY-PERFORMANCE-CSV": true,
+    "EDA-PRODUCT-TYPE-PERFORMANCE-CSV": true,
+    "EDA-STORE-PERFORMANCE-CSV": true,
+    "EDA-OPERATIONAL-HOURLY-CSV": true,
+    "EDA-OPERATIONAL-TIME-PERIOD-CSV": true,
+    "EDA-PRODUCT-PARETO-ABC-CSV": true,
+    "EDA-PRODUCT-ABC-SUMMARY-CSV": true,
+    "EDA-OPERATIONAL-DAY-OF-WEEK-CSV": true,
+    "EDA-OPERATIONAL-WEEKDAY-WEEKEND-CSV": true,
+    "EDA-OPERATIONAL-DAY-HOUR-CSV": true,
+    "EDA-REPRESENTATIVE-FILTERS-CSV": true,
+    "EDA-BUSINESS-QUESTIONS-EVALUATION-CSV": true,
+    "EDA-BUSINESS-INSIGHTS-CSV": true,
+    "EDA-GROWTH-ROOT-CAUSE": true,
+    "DYN-NEW_KEYS_AND_DIMENSIONS": true,
+    "DYN-NEW_YEAR_ISO_ROLLOVER": true,
+    "DYN-LEAP_DAY": true,
+    "DYN-OUTSIDE_BAND_RETAINED": true,
+    "DYN-DECIMAL_REVENUE": true,
+    "DYN-DETERMINISTIC": true,
+    "DYN-INPUT_UNCHANGED": true,
+    "DYN-FEATURES_VALID": true,
+    "DYN-REJECT_ZERO_QUANTITY": true,
+    "DYN-REJECT_MISSING_REQUIRED": true,
+    "DYN-REJECT_BAD_DATE": true,
+    "DYN-REJECT_BAD_TIME": true,
+    "DYN-REJECT_CONFLICTING_DUPLICATE_ID": true,
+    "PRICE-RESIDUAL-TOLERANCE": true,
+    "PRICE-VARIATION": true,
+    "OUTLIERS-RETAINED": true,
+    "DBREADY-TRANSACTION_ID_CANDIDATE_PRIMARY_KEY": true,
+    "DBREADY-PRODUCT_METADATA_CONSISTENT": true,
+    "DBREADY-STORE_METADATA_CONSISTENT": true,
+    "DBREADY-DATE_TIME_DIMENSIONS_AVAILABLE": true,
+    "DBREADY-REQUIRED_FIELDS_COMPLETE": true,
+    "DBREADY-UNIT_PRICE_FITS_NUMERIC_10_2": true,
+    "DBREADY-REVENUE_FITS_NUMERIC_12_2": true,
+    "DBREADY-DIMENSION_CANDIDATES_CONSISTENT": true,
+    "DBREADY-REUSABLE_BATCH_VALIDATION_AVAILABLE": true,
+    "FINAL-READBACK": true,
+    "FINAL-FORMAT": true,
+    "FINAL-HASH": true,
+    "SOURCE-HASHES": true,
+    "KPI-TOTAL_REVENUE": true,
+    "KPI-TOTAL_TRANSACTIONS": true,
+    "KPI-TOTAL_UNITS": true,
+    "KPI-AVERAGE_TRANSACTION_VALUE": true,
+    "KPI-AVERAGE_UNITS_PER_TRANSACTION": true,
+    "KPI-AVERAGE_DAILY_REVENUE": true,
+    "KPI-AVERAGE_DAILY_TRANSACTIONS": true,
+    "KPI-REVENUE_GROWTH": true,
+    "KPI-REVENUE_CONTRIBUTION": true,
+    "KPI-PEAK_HOUR": true,
+    "KPI-ACTIVE_PRODUCTS": true,
+    "KPI-REVENUE_RANK": true,
+    "KPI-QUANTITY_RANK": true,
+    "PRD-SECTION-18": true
+  },
+  "passed_checks": 90,
+  "failed_checks": 0,
+  "warning_checks": 1,
+  "warnings": [
+    {
+      "check_id": "METH-PRICE-RESIDUAL",
+      "issue": "Per-cell Decimal.from_float reproduces 26,049 binary residuals; PRD reports 11,851 but does not specify its full counting rule. None exceed tolerance; cent-level monetary values are unchanged.",
+      "impact": "Metodologis/informasional; tidak mengubah nilai transaksi atau KPI."
+    }
+  ],
+  "unresolved_discrepancies": [
+    {
+      "id": "METH-PRICE-RESIDUAL",
+      "status": "DOCUMENTED_NON_MATERIAL_METHOD_DIFFERENCE",
+      "PRD_Section_17_count": 11851,
+      "recomputed_count": 26049,
+      "residuals_over_1e-12": 0,
+      "maximum_residual": "7.105427357601001858711242676E-16",
+      "impact": "No cents-level price changes or financial KPI differences; no critical issue."
+    }
+  ],
+  "cross_stage_reconciliation": {
+    "row_counts": {
+      "raw": 149116,
+      "cleaned": 149116,
+      "enriched": 149116
+    },
+    "column_counts": {
+      "raw": 11,
+      "cleaned": 11,
+      "enriched": 22
+    },
+    "transaction_id_set_and_order_preserved": true,
+    "original_attributes_preserved": true,
+    "raw_to_cleaned_unexplained_row_differences": 0,
+    "transaction_id_gaps": 340,
+    "excess_non_id_duplicate_rows_retained": 398,
+    "units": 214470,
+    "revenue_usd": "698812.33",
+    "products": 80,
+    "stores": 3,
+    "categories": 9,
+    "product_types": 29,
+    "coverage_start": "2023-01-01",
+    "coverage_end": "2023-06-30"
+  },
+  "feature_engineering_reconciliation": {
+    "checks": {
+      "revenue": true,
+      "year": true,
+      "month": true,
+      "year_month": true,
+      "quarter": true,
+      "week": true,
+      "day_name": true,
+      "day_of_week": true,
+      "is_weekend": true,
+      "hour": true,
+      "time_period": true
+    },
+    "row_revenue_formula_all_rows": true,
+    "time_period_distribution": {
+      "Morning": 81751,
+      "Afternoon": 44427,
+      "Evening": 22938
+    }
+  },
+  "kpi_reconciliation": {
+    "checks": {
+      "total_revenue": true,
+      "total_transactions": true,
+      "total_units": true,
+      "average_transaction_value": true,
+      "average_units_per_transaction": true,
+      "average_daily_revenue": true,
+      "average_daily_transactions": true,
+      "revenue_growth": true,
+      "revenue_contribution": true,
+      "peak_hour": true,
+      "active_products": true,
+      "revenue_rank": true,
+      "quantity_rank": true
+    },
+    "computed_global_kpis": {
+      "total_revenue_usd": "698812.33",
+      "total_transactions": 149116,
+      "total_units_sold": 214470,
+      "average_transaction_value_usd": "4.69",
+      "average_units_per_transaction": 1.4383,
+      "average_daily_revenue_usd": "3860.84",
+      "average_daily_transactions": 823.8453,
+      "latest_valid_month_growth_pct": 6.226159
+    }
+  },
+  "eda_reconciliation": {
+    "checks": {
+      "sales_daily.csv": true,
+      "sales_weekly.csv": true,
+      "sales_monthly.csv": true,
+      "product_performance.csv": true,
+      "category_performance.csv": true,
+      "product_type_performance.csv": true,
+      "store_performance.csv": true,
+      "operational_hourly.csv": true,
+      "operational_time_period.csv": true,
+      "product_pareto_abc.csv": true,
+      "product_abc_summary.csv": true,
+      "operational_day_of_week.csv": true,
+      "operational_weekday_weekend.csv": true,
+      "operational_day_hour.csv": true,
+      "representative_filters.csv": true,
+      "business_questions_evaluation.csv": true,
+      "business_insights.csv": true
+    },
+    "all_checks_passed": true,
+    "june_growth_discrepancy": {
+      "previous_reported_pct": 9.532843264418723,
+      "prior_equal_length_window": "2023-05-02 to 2023-05-31",
+      "equal_window_pct": 9.532843264418723,
+      "May_calendar_revenue_usd": "156727.76",
+      "June_calendar_revenue_usd": "166485.88",
+      "correct_calendar_month_growth_pct": 6.2261592968597235,
+      "revenue_change_usd": "9758.12",
+      "root_cause": "The full-month path called the equal-length compare_ranges helper: June 1–30 was compared with May 2–31, omitting May 1. PRD requires June full-month total compared with May full-month total.",
+      "correction": "Monthly rows now compare full calendar months; only partial ranges use the immediately prior equal-length window. EDA exports and BQ-04 were regenerated.",
+      "resolved": true,
+      "corrected_outputs": [
+        "analytics/notebooks/03_exploratory_analysis.ipynb",
+        "outputs/statistics/eda/sales_monthly.csv",
+        "outputs/statistics/eda/sales_period_comparison.csv",
+        "outputs/statistics/eda/overview_kpi_summary.json",
+        "outputs/insights/business_questions_evaluation.csv"
+      ]
+    },
+    "pareto_abc": {
+      "products_to_80_pct": 43,
+      "class_summary": {
+        "A": {
+          "product_count": 43,
+          "revenue_usd": "562693.83",
+          "revenue_share_pct": 80.521451
+        },
+        "B": {
+          "product_count": 18,
+          "revenue_usd": "103152.21",
+          "revenue_share_pct": 14.761075
+        },
+        "C": {
+          "product_count": 19,
+          "revenue_usd": "32966.29",
+          "revenue_share_pct": 4.717474
+        }
+      },
+      "total_revenue_reconciles": true,
+      "cumulative_monotonic": true
+    }
+  },
+  "dynamic_data_compatibility": {
+    "checks": {
+      "new_keys_and_dimensions": true,
+      "new_year_iso_rollover": true,
+      "leap_day": true,
+      "outside_band_retained": true,
+      "decimal_revenue": true,
+      "deterministic": true,
+      "input_unchanged": true,
+      "features_valid": true,
+      "reject_zero_quantity": true,
+      "reject_missing_required": true,
+      "reject_bad_date": true,
+      "reject_bad_time": true,
+      "reject_conflicting_duplicate_id": true
+    },
+    "invalid_cases_rejected": {
+      "zero_quantity": true,
+      "missing_required": true,
+      "bad_date": true,
+      "bad_time": true,
+      "conflicting_duplicate_id": true
+    },
+    "synthetic_rows_in_final_dataset": false,
+    "input_dataframe_mutated": false
+  },
+  "database_readiness": {
+    "status": "READY_FOR_DB_01_MODELING",
+    "checks": {
+      "transaction_id_candidate_primary_key": true,
+      "product_metadata_consistent": true,
+      "store_metadata_consistent": true,
+      "date_time_dimensions_available": true,
+      "required_fields_complete": true,
+      "unit_price_fits_NUMERIC_10_2": true,
+      "revenue_fits_NUMERIC_12_2": true,
+      "dimension_candidates_consistent": true,
+      "reusable_batch_validation_available": true
+    },
+    "candidate_primary_key": [
+      "transaction_id"
+    ],
+    "candidate_transaction_fact_attributes": [
+      "transaction_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "store_id",
+      "product_id",
+      "unit_price",
+      "revenue"
+    ],
+    "candidate_product_dimension_attributes": [
+      "product_id",
+      "product_category",
+      "product_type",
+      "product_detail"
+    ],
+    "candidate_store_dimension_attributes": [
+      "store_id",
+      "store_location"
+    ],
+    "candidate_date_dimension_attributes": [
+      "transaction_date",
+      "year",
+      "month",
+      "year_month",
+      "quarter",
+      "week",
+      "day_name",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "candidate_time_dimension_attributes": [
+      "transaction_time",
+      "hour",
+      "time_period"
+    ],
+    "money_types": {
+      "unit_price": "Fits NUMERIC(10,2)",
+      "revenue": "Fits NUMERIC(12,2)",
+      "max_unit_price_usd": "45.00",
+      "max_row_revenue_usd": "360.00"
+    },
+    "initial_loading": "Ready for DB-01 review; preserve transaction keys and validate dimensions.",
+    "incremental_loading": "Reusable batch validation is available; database idempotency, atomicity, conflict handling, and privileges are not implemented or tested in DATA-05.",
+    "scope": "Conceptual assessment only; physical schema is DB-01."
+  },
+  "data_limitations": [
+    "Dataset tidak memiliki customer_id, biaya/margin, diskon, inventory, roster pegawai, atau jam buka resmi.",
+    "Coverage enam bulan tidak mendukung klaim kausal atau seasonality tahunan."
+  ],
+  "final_acceptance": {
+    "decision": "PASS_WITH_DOCUMENTED_METHOD_WARNING",
+    "data_analytics_pipeline_complete": true,
+    "critical_failures": 0,
+    "material_unresolved_analytical_discrepancy": false,
+    "next_task": "DB-01 — Database Modeling"
+  }
+}

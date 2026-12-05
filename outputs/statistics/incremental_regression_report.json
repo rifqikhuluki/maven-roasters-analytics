@@ -1,0 +1,232 @@
+{
+  "task": "ETL-02",
+  "validation_type": "local, mock, read-only live, rollback-only live",
+  "checks": [
+    {
+      "check_id": "LOCAL-VALID-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.032334,
+      "details": "one valid record, exact Decimal revenue"
+    },
+    {
+      "check_id": "LOCAL-VALID-002",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.022201,
+      "details": "2024 leap day, new category/type/store/product and Other accepted"
+    },
+    {
+      "check_id": "LOCAL-DEDUP-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.021318,
+      "details": "2 source rows = 1 within-batch excess + 1 candidate"
+    },
+    {
+      "check_id": "LOCAL-CONFLICT-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.00853,
+      "details": "same ID with changed canonical quantity rejected"
+    },
+    {
+      "check_id": "LOCAL-DIM-CONFLICT-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.028139,
+      "details": "conflicting product and store definitions within batch rejected before persistence"
+    },
+    {
+      "check_id": "LOCAL-DISTINCT-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.02462,
+      "details": "identical business attributes with distinct IDs retained"
+    },
+    {
+      "check_id": "LOCAL-DERIVED-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.060785,
+      "details": "enriched input recomputed; tampered year rejected"
+    },
+    {
+      "check_id": "LOCAL-INVALID-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.100349,
+      "details": "12 invalid cases rejected as whole batches"
+    },
+    {
+      "check_id": "LOCAL-SCHEMA-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.005061,
+      "details": "unsupported extra column rejected"
+    },
+    {
+      "check_id": "LOCAL-HASH-001",
+      "category": "local",
+      "status": "PASS",
+      "duration_seconds": 0.020823,
+      "details": "input batch SHA-256 captured before parse"
+    },
+    {
+      "check_id": "MOCK-COMMIT-001",
+      "category": "mock",
+      "status": "PASS",
+      "duration_seconds": 1.4e-05,
+      "details": "6 deterministic mocked persisted-state classifications; no network fault injection"
+    },
+    {
+      "check_id": "LIVE-PREFLIGHT-001",
+      "category": "live_read_only",
+      "status": "PASS",
+      "duration_seconds": 3.145466,
+      "details": "admin/ingestion/dashboard identities, verify-full TLS, schema, privileges, hashes"
+    },
+    {
+      "check_id": "LIVE-BASELINE-001",
+      "category": "live_read_only",
+      "status": "PASS",
+      "duration_seconds": 33.199267,
+      "details": "149,116 x 22 exact source-to-view comparison; quantity/revenue baseline matches"
+    },
+    {
+      "check_id": "LIVE-ROLLBACK-001",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 5.220737,
+      "details": "new product/store, future and backfill dates, calendar gaps, new times, 3 facts loaded and replayed, then full transaction rolled back"
+    },
+    {
+      "check_id": "LIVE-ROLLBACK-002",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 7.307469,
+      "details": "three injected failures rolled back; historical counts and totals unchanged"
+    },
+    {
+      "check_id": "LIVE-IDEMPOTENCY-001",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 3.124781,
+      "details": "existing baseline transaction classified as exact duplicate; no dimension/fact writes"
+    },
+    {
+      "check_id": "LIVE-CONFLICT-001",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 5.289961,
+      "details": "existing transaction ID changes to quantity, price, date, and time rejected"
+    },
+    {
+      "check_id": "LIVE-DIM-CONFLICT-001",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 2.71523,
+      "details": "new IDs referencing existing product/store IDs with changed metadata rejected"
+    },
+    {
+      "check_id": "LIVE-LOCK-001",
+      "category": "live_rollback_only",
+      "status": "PASS",
+      "duration_seconds": 1.775048,
+      "details": "second ingestion session timed out on shared transaction lock (55P03); no writes"
+    },
+    {
+      "check_id": "LIVE-BASELINE-002",
+      "category": "live_read_only",
+      "status": "PASS",
+      "duration_seconds": 0.971649,
+      "details": "no synthetic records persisted; all six relations match ETL-01 baseline"
+    },
+    {
+      "check_id": "LIVE-COMMITTED-BATCH-001",
+      "category": "live_committed",
+      "status": "NOT_RUN",
+      "duration_seconds": 0.0,
+      "details": "No owner-provided real incremental batch; committing synthetic data to the historical Supabase database is prohibited."
+    },
+    {
+      "check_id": "ETL01-TIMING-001",
+      "category": "historical_timing",
+      "status": "WARNING",
+      "duration_seconds": 0.0,
+      "details": "ETL-01 did not separately capture every commit/post-commit duration; this historical run is not reconstructed. ETL-02 instruments future real execution phases."
+    }
+  ],
+  "summary": {
+    "PASS": 20,
+    "FAIL": 0,
+    "WARNING": 1,
+    "NOT_RUN": 1,
+    "total": 22
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+    "final_dataset": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "final_live_database_state": {
+    "relation_counts": {
+      "dim_products": 80,
+      "dim_stores": 3,
+      "dim_date": 181,
+      "dim_time": 25762,
+      "fact_transactions": 149116,
+      "v_transactions_enriched": 149116
+    },
+    "quantity": 214470,
+    "revenue": "698812.33",
+    "date_min": "2023-01-01",
+    "date_max": "2023-06-30",
+    "database_size_bytes": 63764147,
+    "relation_sizes_bytes": {
+      "dim_date": {
+        "table_bytes": 16384,
+        "index_bytes": 32768,
+        "total_bytes": 90112
+      },
+      "dim_products": {
+        "table_bytes": 16384,
+        "index_bytes": 16384,
+        "total_bytes": 65536
+      },
+      "dim_stores": {
+        "table_bytes": 8192,
+        "index_bytes": 16384,
+        "total_bytes": 65536
+      },
+      "dim_time": {
+        "table_bytes": 1351680,
+        "index_bytes": 1654784,
+        "total_bytes": 3047424
+      },
+      "fact_transactions": {
+        "table_bytes": 13303808,
+        "index_bytes": 35840000,
+        "total_bytes": 49176576
+      },
+      "v_transactions_enriched": {
+        "table_bytes": 0,
+        "index_bytes": 0,
+        "total_bytes": 0
+      }
+    }
+  },
+  "storage_measurement": {
+    "pre_test_database_size_bytes": 63764147,
+    "post_test_database_size_bytes": 63764147,
+    "observed_delta_bytes": 0,
+    "note": "Database/relation size is a PostgreSQL catalog measurement and may move due managed maintenance; rollback confirms no persisted synthetic rows."
+  },
+  "live_committed_incremental_batch": {
+    "status": "NOT_RUN",
+    "reason": "No owner-provided business batch was supplied; synthetic persistence to the historical Supabase schema is prohibited."
+  },
+  "mock_uncertain_commit": "Mock classification only; not evidence of a live network fault or committed batch.",
+  "synthetic_live_records_persisted": false
+}

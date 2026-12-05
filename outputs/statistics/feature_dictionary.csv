@@ -1,0 +1,23 @@
+﻿column_name,original_or_derived,data_type,source_attribute,transformation_rule,description,example_value,analytical_usage
+transaction_id,Original,integer,transaction_id sumber,Dipertahankan dari workbook.,Identitas record transaksi.,1,Penyatuan dan pencarian transaksi
+transaction_date,Original,date,transaction_date sumber,Dibaca dan distandardisasi pada DATA-02.,Tanggal kalender transaksi.,2023-01-01,Filter dan kalender
+transaction_time,Original,time HH:MM:SS,transaction_time sumber,Detik dipertahankan pada DATA-02.,"Waktu transaksi lokal, bukan jam buka resmi.",07:06:11,Pola waktu
+transaction_qty,Original,integer,transaction_qty sumber,Dipertahankan sebagai integer positif.,Jumlah unit pada baris.,2,Volume
+store_id,Original,integer,store_id sumber,Dipertahankan sebagai key.,ID cabang.,5,Dimensi cabang
+store_location,Original,text,store_location sumber,Whitespace tepi di-trim pada DATA-02.,Nama lokasi cabang.,Lower Manhattan,Label/filter cabang
+product_id,Original,integer,product_id sumber,Dipertahankan sebagai key.,ID produk.,32,Dimensi produk
+unit_price,Original,Decimal(2),unit_price sumber,Decimal dua tempat; harga per transaksi dipertahankan.,Harga aktual per unit dalam USD.,3.00,Revenue dan analisis harga
+product_category,Original,text,product_category sumber,Whitespace tepi di-trim pada DATA-02.,Kategori produk.,Coffee,Segmentasi kategori
+product_type,Original,text,product_type sumber,Whitespace tepi di-trim pada DATA-02.,Jenis produk.,Gourmet brewed coffee,Segmentasi jenis
+product_detail,Original,text,product_detail sumber,Whitespace tepi di-trim pada DATA-02.,Label/detail produk.,Ethiopia Rg,Peringkat dan pencarian produk
+revenue,Derived,Decimal(2),"transaction_qty, unit_price","Decimal(quantity × unit_price), quantize 0.01.","Revenue penjualan, bukan profit.",6.00,KPI dan agregasi pendapatan
+year,Derived,integer,transaction_date,Tahun kalender.,Tahun transaksi.,2023,Filter/tren tahunan
+month,Derived,integer 1–12,transaction_date,Nomor bulan kalender.,Bulan kalender.,1,Filter/agregasi bulanan
+year_month,Derived,text YYYY-MM,transaction_date,"Tahun dan bulan kalender, zero-padded.",Periode bulan yang kronologis.,2023-01,Tren bulanan
+quarter,Derived,integer 1–4,transaction_date,(month−1)//3 + 1.,Kuartal kalender.,1,Agregasi kuartal
+week,Derived,text YYYY-Www,transaction_date,ISO week-year dan ISO week number.,Minggu menurut ISO 8601.,2022-W52,Tren mingguan
+day_name,Derived,text English,transaction_date,Mapping weekday tetap Monday–Sunday.,Nama hari bahasa Inggris.,Sunday,Distribusi hari
+day_of_week,Derived,integer 1–7,transaction_date,"ISO weekday; Monday=1, Sunday=7.",Urutan hari ISO.,7,Urutan heatmap/agregasi hari
+is_weekend,Derived,boolean,transaction_date,True untuk ISO weekday 6 atau 7.,Penanda Sabtu/Minggu.,True,Perbandingan day type
+hour,Derived,integer 0–23,transaction_time,Komponen jam lokal.,Jam transaksi.,7,Distribusi per jam
+time_period,Derived,category,transaction_time,Morning 06–11:59:59; Afternoon 12–16:59:59; Evening 17–20:59:59; Other (ekuivalen dengan PRD ?Outside initial time bands?) di luar rentang.,"Band waktu permintaan; Other fallback teknis, bukan kategori historis jika count nol.",Morning,Agregasi periode operasional

@@ -1,0 +1,4 @@
+﻿example_id,date_start,date_end,store_id,product_category,product_type,product_id,day_type,time_period,matching_transactions,revenue_usd,units,contribution_denominator_usd,top_product_id,category_share_sum_pct
+FILTER-1,2023-01-01,2023-01-31,5,Coffee,Gourmet brewed coffee,32,Weekend,Morning,15,75.00,25,75.00,32,100.0
+FILTER-2,2023-04-01,2023-04-30,8,Coffee,Gourmet brewed coffee,28,Weekday,Morning,57,176.00,88,176.00,28,100.0
+FILTER-3,2023-06-01,2023-06-30,8,Flavours,Regular syrup,64,Weekday,Evening,19,25.60,32,25.60,64,100.0

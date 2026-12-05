@@ -1,0 +1,4 @@
+transaction_id,transaction_date,transaction_time,transaction_qty,store_id,store_location,product_id,unit_price,product_category,product_type,product_detail
+990100001,2024-02-29,05:59:59,1,990100001,Sample Expansion Store,990100001,12.50,Sample Category,Sample Type,Sample Product
+990100001,2024-02-29,05:59:59,1,990100001,Sample Expansion Store,990100001,12.50,Sample Category,Sample Type,Sample Product
+990100002,2024-02-29,21:00:00,2,990100001,Sample Expansion Store,990100001,13.75,Sample Category,Sample Type,Sample Product

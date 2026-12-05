@@ -1,0 +1,1647 @@
+{
+  "project_name": "Maven Roasters Analytics",
+  "prd_version": "0.3",
+  "dataset_filename": "coffee_shop_sales_cleaned.csv",
+  "dataset_sha256": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938",
+  "source_lineage": {
+    "raw_workbook": {
+      "path": "data\\raw\\coffee_shop_sales.xlsx",
+      "sha256": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1"
+    },
+    "cleaned_intermediate": {
+      "path": "data\\processed\\coffee_shop_sales_cleaned_intermediate.csv",
+      "sha256": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4"
+    },
+    "enriched_intermediate": {
+      "path": "data\\processed\\coffee_shop_sales_enriched_intermediate.csv",
+      "sha256": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+    }
+  },
+  "data_coverage": {
+    "start": "2023-01-01",
+    "end": "2023-06-30",
+    "calendar_days": 181
+  },
+  "filter_context": "All rows in final analytical dataset; no filters.",
+  "currency": "USD",
+  "dataset": {
+    "row_count": 149116,
+    "column_count": 22,
+    "columns": [
+      "transaction_id",
+      "transaction_date",
+      "transaction_time",
+      "transaction_qty",
+      "store_id",
+      "store_location",
+      "product_id",
+      "unit_price",
+      "product_category",
+      "product_type",
+      "product_detail",
+      "revenue",
+      "year",
+      "month",
+      "year_month",
+      "quarter",
+      "week",
+      "day_name",
+      "day_of_week",
+      "is_weekend",
+      "hour",
+      "time_period"
+    ],
+    "transaction_id_unique": true,
+    "transaction_id_min": 1,
+    "transaction_id_max": 149456,
+    "transaction_id_gaps": 340
+  },
+  "global_kpis": {
+    "total_revenue_usd": "698812.33",
+    "total_transactions": 149116,
+    "total_units_sold": 214470,
+    "average_transaction_value_usd": "4.69",
+    "average_units_per_transaction": 1.4383,
+    "average_daily_revenue_usd": "3860.84",
+    "average_daily_transactions": 823.8453,
+    "latest_valid_month_growth_pct": 6.226159,
+    "latest_valid_growth_comparison": "2023-06 vs 2023-05",
+    "revenue_contribution_by_category_pct": {
+      "Bakery": 11.779363,
+      "Branded": 1.947161,
+      "Coffee": 38.630178,
+      "Coffee beans": 5.736197,
+      "Drinking Chocolate": 10.362725,
+      "Flavours": 1.203299,
+      "Loose Tea": 1.604665,
+      "Packaged Chocolate": 0.630733,
+      "Tea": 28.105679
+    },
+    "revenue_contribution_by_store_pct": {
+      "Astoria": 33.234089,
+      "Lower Manhattan": 32.921178,
+      "Hell's Kitchen": 33.844733
+    },
+    "revenue_contribution_by_product_id_pct": {
+      "1": 0.551221,
+      "2": 0.471371,
+      "3": 0.356712,
+      "4": 0.438959,
+      "5": 0.317682,
+      "6": 0.655112,
+      "7": 0.412629,
+      "8": 1.674269,
+      "9": 0.666488,
+      "10": 0.191754,
+      "11": 0.194673,
+      "12": 0.195954,
+      "13": 0.2062,
+      "14": 0.181866,
+      "15": 0.210464,
+      "16": 0.195954,
+      "17": 0.228387,
+      "18": 0.191167,
+      "19": 0.108069,
+      "20": 0.240351,
+      "21": 0.282313,
+      "22": 1.28332,
+      "23": 1.577677,
+      "24": 1.715911,
+      "25": 1.356874,
+      "26": 1.88248,
+      "27": 2.162168,
+      "28": 1.195743,
+      "29": 1.626689,
+      "30": 1.800913,
+      "31": 1.395596,
+      "32": 1.885914,
+      "33": 2.117092,
+      "34": 1.40869,
+      "35": 1.782424,
+      "36": 2.358466,
+      "37": 1.788034,
+      "38": 2.469547,
+      "39": 2.734962,
+      "40": 2.289241,
+      "41": 2.524533,
+      "42": 1.547268,
+      "43": 1.755407,
+      "44": 1.63277,
+      "45": 1.867454,
+      "46": 1.601646,
+      "47": 1.811645,
+      "48": 1.502549,
+      "49": 1.849853,
+      "50": 1.684286,
+      "51": 1.822378,
+      "52": 1.614167,
+      "53": 1.791897,
+      "54": 1.661033,
+      "55": 2.487649,
+      "56": 1.522018,
+      "57": 1.953658,
+      "58": 2.006905,
+      "59": 3.005957,
+      "60": 2.323049,
+      "61": 3.026814,
+      "63": 0.2949,
+      "64": 0.271546,
+      "65": 0.332564,
+      "69": 0.945606,
+      "70": 0.975718,
+      "71": 1.663677,
+      "72": 1.146461,
+      "73": 1.025759,
+      "74": 0.921071,
+      "75": 0.981935,
+      "76": 0.965776,
+      "77": 0.781326,
+      "78": 1.280666,
+      "79": 1.091369,
+      "81": 0.881925,
+      "82": 0.419998,
+      "83": 0.645238,
+      "84": 0.304288,
+      "87": 1.273904
+    },
+    "revenue_contribution_by_time_period_pct": {
+      "Afternoon": 29.295538,
+      "Evening": 15.140378,
+      "Morning": 55.564084,
+      "Other": 0.0
+    },
+    "peak_hour": {
+      "hours": [
+        10
+      ],
+      "transaction_count": 18545
+    },
+    "active_products": 80,
+    "active_stores": 3,
+    "active_categories": 9,
+    "active_product_types": 29
+  },
+  "monthly_aggregates": [
+    {
+      "year_month": "2023-01",
+      "transactions": 17314,
+      "units": 24870,
+      "revenue_usd": "81677.74",
+      "calendar_days": 31,
+      "average_daily_transactions": 558.5161,
+      "average_daily_revenue_usd": "2634.77",
+      "revenue_change_usd": null,
+      "revenue_growth_pct": null,
+      "comparison_valid": false,
+      "comparison_month": null
+    },
+    {
+      "year_month": "2023-02",
+      "transactions": 16359,
+      "units": 23550,
+      "revenue_usd": "76145.19",
+      "calendar_days": 28,
+      "average_daily_transactions": 584.25,
+      "average_daily_revenue_usd": "2719.47",
+      "revenue_change_usd": "-5532.55",
+      "revenue_growth_pct": -6.773633,
+      "comparison_valid": true,
+      "comparison_month": "2023-01"
+    },
+    {
+      "year_month": "2023-03",
+      "transactions": 21229,
+      "units": 30406,
+      "revenue_usd": "98834.68",
+      "calendar_days": 31,
+      "average_daily_transactions": 684.8065,
+      "average_daily_revenue_usd": "3188.22",
+      "revenue_change_usd": "22689.49",
+      "revenue_growth_pct": 29.797667,
+      "comparison_valid": true,
+      "comparison_month": "2023-02"
+    },
+    {
+      "year_month": "2023-04",
+      "transactions": 25335,
+      "units": 36469,
+      "revenue_usd": "118941.08",
+      "calendar_days": 30,
+      "average_daily_transactions": 844.5,
+      "average_daily_revenue_usd": "3964.70",
+      "revenue_change_usd": "20106.40",
+      "revenue_growth_pct": 20.343466,
+      "comparison_valid": true,
+      "comparison_month": "2023-03"
+    },
+    {
+      "year_month": "2023-05",
+      "transactions": 33527,
+      "units": 48233,
+      "revenue_usd": "156727.76",
+      "calendar_days": 31,
+      "average_daily_transactions": 1081.5161,
+      "average_daily_revenue_usd": "5055.73",
+      "revenue_change_usd": "37786.68",
+      "revenue_growth_pct": 31.769242,
+      "comparison_valid": true,
+      "comparison_month": "2023-04"
+    },
+    {
+      "year_month": "2023-06",
+      "transactions": 35352,
+      "units": 50942,
+      "revenue_usd": "166485.88",
+      "calendar_days": 30,
+      "average_daily_transactions": 1178.4,
+      "average_daily_revenue_usd": "5549.53",
+      "revenue_change_usd": "9758.12",
+      "revenue_growth_pct": 6.226159,
+      "comparison_valid": true,
+      "comparison_month": "2023-05"
+    }
+  ],
+  "store_aggregates": [
+    {
+      "store_id": 3,
+      "store_location": "Astoria",
+      "transactions": 50599,
+      "units": 70991,
+      "revenue_usd": "232243.91",
+      "revenue_contribution_pct": 33.234089,
+      "active_products": 79,
+      "average_transaction_value_usd": "4.59",
+      "average_daily_transactions": 279.5525,
+      "average_daily_revenue_usd": "1283.12"
+    },
+    {
+      "store_id": 5,
+      "store_location": "Lower Manhattan",
+      "transactions": 47782,
+      "units": 71742,
+      "revenue_usd": "230057.25",
+      "revenue_contribution_pct": 32.921178,
+      "active_products": 80,
+      "average_transaction_value_usd": "4.81",
+      "average_daily_transactions": 263.989,
+      "average_daily_revenue_usd": "1271.03"
+    },
+    {
+      "store_id": 8,
+      "store_location": "Hell's Kitchen",
+      "transactions": 50735,
+      "units": 71737,
+      "revenue_usd": "236511.17",
+      "revenue_contribution_pct": 33.844733,
+      "active_products": 80,
+      "average_transaction_value_usd": "4.66",
+      "average_daily_transactions": 280.3039,
+      "average_daily_revenue_usd": "1306.69"
+    }
+  ],
+  "category_performance": [
+    {
+      "product_category": "Coffee",
+      "transactions": 58416,
+      "units": 89250,
+      "revenue_usd": "269952.45",
+      "revenue_contribution_pct": 38.630178
+    },
+    {
+      "product_category": "Tea",
+      "transactions": 45449,
+      "units": 69737,
+      "revenue_usd": "196405.95",
+      "revenue_contribution_pct": 28.105679
+    },
+    {
+      "product_category": "Bakery",
+      "transactions": 22796,
+      "units": 23214,
+      "revenue_usd": "82315.64",
+      "revenue_contribution_pct": 11.779363
+    },
+    {
+      "product_category": "Drinking Chocolate",
+      "transactions": 11468,
+      "units": 17457,
+      "revenue_usd": "72416.00",
+      "revenue_contribution_pct": 10.362725
+    },
+    {
+      "product_category": "Coffee beans",
+      "transactions": 1753,
+      "units": 1828,
+      "revenue_usd": "40085.25",
+      "revenue_contribution_pct": 5.736197
+    },
+    {
+      "product_category": "Branded",
+      "transactions": 747,
+      "units": 776,
+      "revenue_usd": "13607.00",
+      "revenue_contribution_pct": 1.947161
+    },
+    {
+      "product_category": "Loose Tea",
+      "transactions": 1210,
+      "units": 1210,
+      "revenue_usd": "11213.60",
+      "revenue_contribution_pct": 1.604665
+    },
+    {
+      "product_category": "Flavours",
+      "transactions": 6790,
+      "units": 10511,
+      "revenue_usd": "8408.80",
+      "revenue_contribution_pct": 1.203299
+    },
+    {
+      "product_category": "Packaged Chocolate",
+      "transactions": 487,
+      "units": 487,
+      "revenue_usd": "4407.64",
+      "revenue_contribution_pct": 0.630733
+    }
+  ],
+  "product_rankings": {
+    "highest_revenue_product": {
+      "product_id": 61,
+      "product_detail": "Sustainably Grown Organic Lg",
+      "product_category": "Drinking Chocolate",
+      "product_type": "Hot chocolate",
+      "transactions": 2961,
+      "units": 4453,
+      "revenue_usd": "21151.75",
+      "revenue_rank": 1,
+      "quantity_rank": 11
+    },
+    "best_selling_product": {
+      "product_id": 50,
+      "product_detail": "Earl Grey Rg",
+      "product_category": "Tea",
+      "product_type": "Brewed Black tea",
+      "transactions": 3053,
+      "units": 4708,
+      "revenue_usd": "11770.00",
+      "revenue_rank": 26,
+      "quantity_rank": 1
+    },
+    "top_10_by_revenue": [
+      {
+        "product_id": 61,
+        "product_detail": "Sustainably Grown Organic Lg",
+        "product_category": "Drinking Chocolate",
+        "product_type": "Hot chocolate",
+        "transactions": 2961,
+        "units": 4453,
+        "revenue_usd": "21151.75",
+        "revenue_rank": 1,
+        "quantity_rank": 11
+      },
+      {
+        "product_id": 59,
+        "product_detail": "Dark chocolate Lg",
+        "product_category": "Drinking Chocolate",
+        "product_type": "Hot chocolate",
+        "transactions": 3029,
+        "units": 4668,
+        "revenue_usd": "21006.00",
+        "revenue_rank": 2,
+        "quantity_rank": 2
+      },
+      {
+        "product_id": 39,
+        "product_detail": "Latte Rg",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2896,
+        "units": 4497,
+        "revenue_usd": "19112.25",
+        "revenue_rank": 3,
+        "quantity_rank": 8
+      },
+      {
+        "product_id": 41,
+        "product_detail": "Cappuccino Lg",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2772,
+        "units": 4151,
+        "revenue_usd": "17641.75",
+        "revenue_rank": 4,
+        "quantity_rank": 35
+      },
+      {
+        "product_id": 55,
+        "product_detail": "Morning Sunrise Chai Lg",
+        "product_category": "Tea",
+        "product_type": "Brewed Chai tea",
+        "transactions": 2830,
+        "units": 4346,
+        "revenue_usd": "17384.00",
+        "revenue_rank": 5,
+        "quantity_rank": 19
+      },
+      {
+        "product_id": 38,
+        "product_detail": "Latte",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2990,
+        "units": 4602,
+        "revenue_usd": "17257.50",
+        "revenue_rank": 6,
+        "quantity_rank": 4
+      },
+      {
+        "product_id": 36,
+        "product_detail": "Jamaican Coffee River Lg",
+        "product_category": "Coffee",
+        "product_type": "Premium brewed coffee",
+        "transactions": 2911,
+        "units": 4395,
+        "revenue_usd": "16481.25",
+        "revenue_rank": 7,
+        "quantity_rank": 15
+      },
+      {
+        "product_id": 60,
+        "product_detail": "Sustainably Grown Organic Rg",
+        "product_category": "Drinking Chocolate",
+        "product_type": "Hot chocolate",
+        "transactions": 2842,
+        "units": 4329,
+        "revenue_usd": "16233.75",
+        "revenue_rank": 8,
+        "quantity_rank": 20
+      },
+      {
+        "product_id": 40,
+        "product_detail": "Cappuccino",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2793,
+        "units": 4266,
+        "revenue_usd": "15997.50",
+        "revenue_rank": 9,
+        "quantity_rank": 25
+      },
+      {
+        "product_id": 27,
+        "product_detail": "Brazilian Lg",
+        "product_category": "Coffee",
+        "product_type": "Organic brewed coffee",
+        "transactions": 2771,
+        "units": 4317,
+        "revenue_usd": "15109.50",
+        "revenue_rank": 10,
+        "quantity_rank": 22
+      }
+    ],
+    "top_10_by_quantity": [
+      {
+        "product_id": 50,
+        "product_detail": "Earl Grey Rg",
+        "product_category": "Tea",
+        "product_type": "Brewed Black tea",
+        "transactions": 3053,
+        "units": 4708,
+        "revenue_usd": "11770.00",
+        "revenue_rank": 26,
+        "quantity_rank": 1
+      },
+      {
+        "product_id": 59,
+        "product_detail": "Dark chocolate Lg",
+        "product_category": "Drinking Chocolate",
+        "product_type": "Hot chocolate",
+        "transactions": 3029,
+        "units": 4668,
+        "revenue_usd": "21006.00",
+        "revenue_rank": 2,
+        "quantity_rank": 2
+      },
+      {
+        "product_id": 54,
+        "product_detail": "Morning Sunrise Chai Rg",
+        "product_category": "Tea",
+        "product_type": "Brewed Chai tea",
+        "transactions": 3026,
+        "units": 4643,
+        "revenue_usd": "11607.50",
+        "revenue_rank": 29,
+        "quantity_rank": 3
+      },
+      {
+        "product_id": 38,
+        "product_detail": "Latte",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2990,
+        "units": 4602,
+        "revenue_usd": "17257.50",
+        "revenue_rank": 6,
+        "quantity_rank": 4
+      },
+      {
+        "product_id": 44,
+        "product_detail": "Peppermint Rg",
+        "product_category": "Tea",
+        "product_type": "Brewed herbal tea",
+        "transactions": 2949,
+        "units": 4564,
+        "revenue_usd": "11410.00",
+        "revenue_rank": 30,
+        "quantity_rank": 5
+      },
+      {
+        "product_id": 29,
+        "product_detail": "Columbian Medium Roast Rg",
+        "product_category": "Coffee",
+        "product_type": "Gourmet brewed coffee",
+        "transactions": 3013,
+        "units": 4547,
+        "revenue_usd": "11367.50",
+        "revenue_rank": 31,
+        "quantity_rank": 6
+      },
+      {
+        "product_id": 52,
+        "product_detail": "Traditional Blend Chai Rg",
+        "product_category": "Tea",
+        "product_type": "Brewed Chai tea",
+        "transactions": 2955,
+        "units": 4512,
+        "revenue_usd": "11280.00",
+        "revenue_rank": 32,
+        "quantity_rank": 7
+      },
+      {
+        "product_id": 39,
+        "product_detail": "Latte Rg",
+        "product_category": "Coffee",
+        "product_type": "Barista Espresso",
+        "transactions": 2896,
+        "units": 4497,
+        "revenue_usd": "19112.25",
+        "revenue_rank": 3,
+        "quantity_rank": 8
+      },
+      {
+        "product_id": 22,
+        "product_detail": "Our Old Time Diner Blend Sm",
+        "product_category": "Coffee",
+        "product_type": "Drip coffee",
+        "transactions": 2919,
+        "units": 4484,
+        "revenue_usd": "8968.00",
+        "revenue_rank": 41,
+        "quantity_rank": 9
+      },
+      {
+        "product_id": 46,
+        "product_detail": "Serenity Green Tea Rg",
+        "product_category": "Tea",
+        "product_type": "Brewed Green tea",
+        "transactions": 2921,
+        "units": 4477,
+        "revenue_usd": "11192.50",
+        "revenue_rank": 33,
+        "quantity_rank": 10
+      }
+    ],
+    "bottom_10_by_revenue": [
+      {
+        "product_id": 19,
+        "product_detail": "Dark chocolate",
+        "product_category": "Packaged Chocolate",
+        "product_type": "Drinking Chocolate",
+        "transactions": 118,
+        "units": 118,
+        "revenue_usd": "755.20",
+        "revenue_rank": 80,
+        "quantity_rank": 80
+      },
+      {
+        "product_id": 14,
+        "product_detail": "Earl Grey",
+        "product_category": "Loose Tea",
+        "product_type": "Black tea",
+        "transactions": 142,
+        "units": 142,
+        "revenue_usd": "1270.90",
+        "revenue_rank": 79,
+        "quantity_rank": 77
+      },
+      {
+        "product_id": 18,
+        "product_detail": "Spicy Eye Opener Chai",
+        "product_category": "Loose Tea",
+        "product_type": "Chai tea",
+        "transactions": 122,
+        "units": 122,
+        "revenue_usd": "1335.90",
+        "revenue_rank": 78,
+        "quantity_rank": 79
+      },
+      {
+        "product_id": 10,
+        "product_detail": "Guatemalan Sustainably Grown",
+        "product_category": "Coffee beans",
+        "product_type": "Green beans",
+        "transactions": 134,
+        "units": 134,
+        "revenue_usd": "1340.00",
+        "revenue_rank": 77,
+        "quantity_rank": 78
+      },
+      {
+        "product_id": 11,
+        "product_detail": "Lemon Grass",
+        "product_category": "Loose Tea",
+        "product_type": "Herbal tea",
+        "transactions": 152,
+        "units": 152,
+        "revenue_usd": "1360.40",
+        "revenue_rank": 76,
+        "quantity_rank": 72
+      },
+      {
+        "product_id": 16,
+        "product_detail": "Traditional Blend Chai",
+        "product_category": "Loose Tea",
+        "product_type": "Chai tea",
+        "transactions": 153,
+        "units": 153,
+        "revenue_usd": "1369.35",
+        "revenue_rank": 75,
+        "quantity_rank": 71
+      },
+      {
+        "product_id": 12,
+        "product_detail": "Peppermint",
+        "product_category": "Loose Tea",
+        "product_type": "Herbal tea",
+        "transactions": 153,
+        "units": 153,
+        "revenue_usd": "1369.35",
+        "revenue_rank": 74,
+        "quantity_rank": 70
+      },
+      {
+        "product_id": 13,
+        "product_detail": "English Breakfast",
+        "product_category": "Loose Tea",
+        "product_type": "Black tea",
+        "transactions": 161,
+        "units": 161,
+        "revenue_usd": "1440.95",
+        "revenue_rank": 73,
+        "quantity_rank": 68
+      },
+      {
+        "product_id": 15,
+        "product_detail": "Serenity Green Tea",
+        "product_category": "Loose Tea",
+        "product_type": "Green tea",
+        "transactions": 159,
+        "units": 159,
+        "revenue_usd": "1470.75",
+        "revenue_rank": 72,
+        "quantity_rank": 69
+      },
+      {
+        "product_id": 17,
+        "product_detail": "Morning Sunrise Chai",
+        "product_category": "Loose Tea",
+        "product_type": "Chai tea",
+        "transactions": 168,
+        "units": 168,
+        "revenue_usd": "1596.00",
+        "revenue_rank": 71,
+        "quantity_rank": 67
+      }
+    ],
+    "bottom_10_by_quantity": [
+      {
+        "product_id": 19,
+        "product_detail": "Dark chocolate",
+        "product_category": "Packaged Chocolate",
+        "product_type": "Drinking Chocolate",
+        "transactions": 118,
+        "units": 118,
+        "revenue_usd": "755.20",
+        "revenue_rank": 80,
+        "quantity_rank": 80
+      },
+      {
+        "product_id": 18,
+        "product_detail": "Spicy Eye Opener Chai",
+        "product_category": "Loose Tea",
+        "product_type": "Chai tea",
+        "transactions": 122,
+        "units": 122,
+        "revenue_usd": "1335.90",
+        "revenue_rank": 78,
+        "quantity_rank": 79
+      },
+      {
+        "product_id": 10,
+        "product_detail": "Guatemalan Sustainably Grown",
+        "product_category": "Coffee beans",
+        "product_type": "Green beans",
+        "transactions": 134,
+        "units": 134,
+        "revenue_usd": "1340.00",
+        "revenue_rank": 77,
+        "quantity_rank": 78
+      },
+      {
+        "product_id": 14,
+        "product_detail": "Earl Grey",
+        "product_category": "Loose Tea",
+        "product_type": "Black tea",
+        "transactions": 142,
+        "units": 142,
+        "revenue_usd": "1270.90",
+        "revenue_rank": 79,
+        "quantity_rank": 77
+      },
+      {
+        "product_id": 7,
+        "product_detail": "Jamacian Coffee River",
+        "product_category": "Coffee beans",
+        "product_type": "Premium Beans",
+        "transactions": 146,
+        "units": 146,
+        "revenue_usd": "2883.50",
+        "revenue_rank": 62,
+        "quantity_rank": 76
+      },
+      {
+        "product_id": 21,
+        "product_detail": "Chili Mayan",
+        "product_category": "Packaged Chocolate",
+        "product_type": "Drinking Chocolate",
+        "transactions": 148,
+        "units": 148,
+        "revenue_usd": "1972.84",
+        "revenue_rank": 68,
+        "quantity_rank": 75
+      },
+      {
+        "product_id": 5,
+        "product_detail": "Columbian Medium Roast",
+        "product_category": "Coffee beans",
+        "product_type": "Gourmet Beans",
+        "transactions": 148,
+        "units": 148,
+        "revenue_usd": "2220.00",
+        "revenue_rank": 65,
+        "quantity_rank": 74
+      },
+      {
+        "product_id": 4,
+        "product_detail": "Primo Espresso Roast",
+        "product_category": "Coffee beans",
+        "product_type": "Espresso Beans",
+        "transactions": 150,
+        "units": 150,
+        "revenue_usd": "3067.50",
+        "revenue_rank": 60,
+        "quantity_rank": 73
+      },
+      {
+        "product_id": 11,
+        "product_detail": "Lemon Grass",
+        "product_category": "Loose Tea",
+        "product_type": "Herbal tea",
+        "transactions": 152,
+        "units": 152,
+        "revenue_usd": "1360.40",
+        "revenue_rank": 76,
+        "quantity_rank": 72
+      },
+      {
+        "product_id": 16,
+        "product_detail": "Traditional Blend Chai",
+        "product_category": "Loose Tea",
+        "product_type": "Chai tea",
+        "transactions": 153,
+        "units": 153,
+        "revenue_usd": "1369.35",
+        "revenue_rank": 75,
+        "quantity_rank": 71
+      }
+    ]
+  },
+  "operational_aggregates": {
+    "peak_hour": {
+      "hours": [
+        10
+      ],
+      "transactions": 18545
+    },
+    "busiest_day": {
+      "day_name": "Friday",
+      "day_of_week": 5,
+      "average_daily_transactions": 834.6538,
+      "calendar_occurrences": 26
+    },
+    "weekday_weekend": {
+      "Weekday": {
+        "transactions": 107510,
+        "units": 154674,
+        "calendar_days": 130,
+        "average_daily_transactions": 827.0,
+        "average_daily_units": 1189.8,
+        "revenue_usd": "503587.54",
+        "average_daily_revenue_usd": "3873.75"
+      },
+      "Weekend": {
+        "transactions": 41606,
+        "units": 59796,
+        "calendar_days": 51,
+        "average_daily_transactions": 815.8039,
+        "average_daily_units": 1172.4706,
+        "revenue_usd": "195224.79",
+        "average_daily_revenue_usd": "3827.94"
+      }
+    },
+    "time_periods": [
+      {
+        "time_period": "Afternoon",
+        "transactions": 44427,
+        "units": 63840,
+        "revenue_usd": "204720.83",
+        "revenue_contribution_pct": 29.295538
+      },
+      {
+        "time_period": "Evening",
+        "transactions": 22938,
+        "units": 33001,
+        "revenue_usd": "105802.83",
+        "revenue_contribution_pct": 15.140378
+      },
+      {
+        "time_period": "Morning",
+        "transactions": 81751,
+        "units": 117629,
+        "revenue_usd": "388288.67",
+        "revenue_contribution_pct": 55.564084
+      },
+      {
+        "time_period": "Other",
+        "transactions": 0,
+        "units": 0,
+        "revenue_usd": "0.00",
+        "revenue_contribution_pct": 0.0
+      }
+    ]
+  },
+  "pareto_abc": {
+    "products_to_reach_or_cross_80_pct": 43,
+    "total_products": 80,
+    "product_pct_to_80": 53.75,
+    "classes": {
+      "A": {
+        "product_count": 43,
+        "revenue_usd": "562693.83",
+        "revenue_share_pct": 80.521451
+      },
+      "B": {
+        "product_count": 18,
+        "revenue_usd": "103152.21",
+        "revenue_share_pct": 14.761075
+      },
+      "C": {
+        "product_count": 19,
+        "revenue_usd": "32966.29",
+        "revenue_share_pct": 4.717474
+      }
+    },
+    "product_cumulative": [
+      {
+        "product_id": 61,
+        "revenue_usd": "21151.75",
+        "revenue_contribution_pct": 3.026814,
+        "cumulative_revenue_usd": "21151.75",
+        "cumulative_contribution_pct": 3.026814,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 59,
+        "revenue_usd": "21006.00",
+        "revenue_contribution_pct": 3.005957,
+        "cumulative_revenue_usd": "42157.75",
+        "cumulative_contribution_pct": 6.032771,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 39,
+        "revenue_usd": "19112.25",
+        "revenue_contribution_pct": 2.734962,
+        "cumulative_revenue_usd": "61270.00",
+        "cumulative_contribution_pct": 8.767733,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 41,
+        "revenue_usd": "17641.75",
+        "revenue_contribution_pct": 2.524533,
+        "cumulative_revenue_usd": "78911.75",
+        "cumulative_contribution_pct": 11.292266,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 55,
+        "revenue_usd": "17384.00",
+        "revenue_contribution_pct": 2.487649,
+        "cumulative_revenue_usd": "96295.75",
+        "cumulative_contribution_pct": 13.779916,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 38,
+        "revenue_usd": "17257.50",
+        "revenue_contribution_pct": 2.469547,
+        "cumulative_revenue_usd": "113553.25",
+        "cumulative_contribution_pct": 16.249463,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 36,
+        "revenue_usd": "16481.25",
+        "revenue_contribution_pct": 2.358466,
+        "cumulative_revenue_usd": "130034.50",
+        "cumulative_contribution_pct": 18.607929,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 60,
+        "revenue_usd": "16233.75",
+        "revenue_contribution_pct": 2.323049,
+        "cumulative_revenue_usd": "146268.25",
+        "cumulative_contribution_pct": 20.930977,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 40,
+        "revenue_usd": "15997.50",
+        "revenue_contribution_pct": 2.289241,
+        "cumulative_revenue_usd": "162265.75",
+        "cumulative_contribution_pct": 23.220219,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 27,
+        "revenue_usd": "15109.50",
+        "revenue_contribution_pct": 2.162168,
+        "cumulative_revenue_usd": "177375.25",
+        "cumulative_contribution_pct": 25.382387,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 33,
+        "revenue_usd": "14794.50",
+        "revenue_contribution_pct": 2.117092,
+        "cumulative_revenue_usd": "192169.75",
+        "cumulative_contribution_pct": 27.499479,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 58,
+        "revenue_usd": "14024.50",
+        "revenue_contribution_pct": 2.006905,
+        "cumulative_revenue_usd": "206194.25",
+        "cumulative_contribution_pct": 29.506384,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 57,
+        "revenue_usd": "13652.40",
+        "revenue_contribution_pct": 1.953658,
+        "cumulative_revenue_usd": "219846.65",
+        "cumulative_contribution_pct": 31.460042,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 32,
+        "revenue_usd": "13179.00",
+        "revenue_contribution_pct": 1.885914,
+        "cumulative_revenue_usd": "233025.65",
+        "cumulative_contribution_pct": 33.345956,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 26,
+        "revenue_usd": "13155.00",
+        "revenue_contribution_pct": 1.88248,
+        "cumulative_revenue_usd": "246180.65",
+        "cumulative_contribution_pct": 35.228435,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 45,
+        "revenue_usd": "13050.00",
+        "revenue_contribution_pct": 1.867454,
+        "cumulative_revenue_usd": "259230.65",
+        "cumulative_contribution_pct": 37.09589,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 49,
+        "revenue_usd": "12927.00",
+        "revenue_contribution_pct": 1.849853,
+        "cumulative_revenue_usd": "272157.65",
+        "cumulative_contribution_pct": 38.945742,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 51,
+        "revenue_usd": "12735.00",
+        "revenue_contribution_pct": 1.822378,
+        "cumulative_revenue_usd": "284892.65",
+        "cumulative_contribution_pct": 40.76812,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 47,
+        "revenue_usd": "12660.00",
+        "revenue_contribution_pct": 1.811645,
+        "cumulative_revenue_usd": "297552.65",
+        "cumulative_contribution_pct": 42.579765,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 30,
+        "revenue_usd": "12585.00",
+        "revenue_contribution_pct": 1.800913,
+        "cumulative_revenue_usd": "310137.65",
+        "cumulative_contribution_pct": 44.380678,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 53,
+        "revenue_usd": "12522.00",
+        "revenue_contribution_pct": 1.791897,
+        "cumulative_revenue_usd": "322659.65",
+        "cumulative_contribution_pct": 46.172575,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 37,
+        "revenue_usd": "12495.00",
+        "revenue_contribution_pct": 1.788034,
+        "cumulative_revenue_usd": "335154.65",
+        "cumulative_contribution_pct": 47.960609,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 35,
+        "revenue_usd": "12455.80",
+        "revenue_contribution_pct": 1.782424,
+        "cumulative_revenue_usd": "347610.45",
+        "cumulative_contribution_pct": 49.743033,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 43,
+        "revenue_usd": "12267.00",
+        "revenue_contribution_pct": 1.755407,
+        "cumulative_revenue_usd": "359877.45",
+        "cumulative_contribution_pct": 51.49844,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 24,
+        "revenue_usd": "11991.00",
+        "revenue_contribution_pct": 1.715911,
+        "cumulative_revenue_usd": "371868.45",
+        "cumulative_contribution_pct": 53.214352,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 50,
+        "revenue_usd": "11770.00",
+        "revenue_contribution_pct": 1.684286,
+        "cumulative_revenue_usd": "383638.45",
+        "cumulative_contribution_pct": 54.898638,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 8,
+        "revenue_usd": "11700.00",
+        "revenue_contribution_pct": 1.674269,
+        "cumulative_revenue_usd": "395338.45",
+        "cumulative_contribution_pct": 56.572907,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 71,
+        "revenue_usd": "11625.98",
+        "revenue_contribution_pct": 1.663677,
+        "cumulative_revenue_usd": "406964.43",
+        "cumulative_contribution_pct": 58.236584,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 54,
+        "revenue_usd": "11607.50",
+        "revenue_contribution_pct": 1.661033,
+        "cumulative_revenue_usd": "418571.93",
+        "cumulative_contribution_pct": 59.897617,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 44,
+        "revenue_usd": "11410.00",
+        "revenue_contribution_pct": 1.63277,
+        "cumulative_revenue_usd": "429981.93",
+        "cumulative_contribution_pct": 61.530387,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 29,
+        "revenue_usd": "11367.50",
+        "revenue_contribution_pct": 1.626689,
+        "cumulative_revenue_usd": "441349.43",
+        "cumulative_contribution_pct": 63.157075,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 52,
+        "revenue_usd": "11280.00",
+        "revenue_contribution_pct": 1.614167,
+        "cumulative_revenue_usd": "452629.43",
+        "cumulative_contribution_pct": 64.771243,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 46,
+        "revenue_usd": "11192.50",
+        "revenue_contribution_pct": 1.601646,
+        "cumulative_revenue_usd": "463821.93",
+        "cumulative_contribution_pct": 66.372889,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 23,
+        "revenue_usd": "11025.00",
+        "revenue_contribution_pct": 1.577677,
+        "cumulative_revenue_usd": "474846.93",
+        "cumulative_contribution_pct": 67.950565,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 42,
+        "revenue_usd": "10812.50",
+        "revenue_contribution_pct": 1.547268,
+        "cumulative_revenue_usd": "485659.43",
+        "cumulative_contribution_pct": 69.497834,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 56,
+        "revenue_usd": "10636.05",
+        "revenue_contribution_pct": 1.522018,
+        "cumulative_revenue_usd": "496295.48",
+        "cumulative_contribution_pct": 71.019852,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 48,
+        "revenue_usd": "10500.00",
+        "revenue_contribution_pct": 1.502549,
+        "cumulative_revenue_usd": "506795.48",
+        "cumulative_contribution_pct": 72.522401,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 34,
+        "revenue_usd": "9844.10",
+        "revenue_contribution_pct": 1.40869,
+        "cumulative_revenue_usd": "516639.58",
+        "cumulative_contribution_pct": 73.931091,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 31,
+        "revenue_usd": "9752.60",
+        "revenue_contribution_pct": 1.395596,
+        "cumulative_revenue_usd": "526392.18",
+        "cumulative_contribution_pct": 75.326687,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 25,
+        "revenue_usd": "9482.00",
+        "revenue_contribution_pct": 1.356874,
+        "cumulative_revenue_usd": "535874.18",
+        "cumulative_contribution_pct": 76.683561,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 22,
+        "revenue_usd": "8968.00",
+        "revenue_contribution_pct": 1.28332,
+        "cumulative_revenue_usd": "544842.18",
+        "cumulative_contribution_pct": 77.966881,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 78,
+        "revenue_usd": "8949.45",
+        "revenue_contribution_pct": 1.280666,
+        "cumulative_revenue_usd": "553791.63",
+        "cumulative_contribution_pct": 79.247547,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 87,
+        "revenue_usd": "8902.20",
+        "revenue_contribution_pct": 1.273904,
+        "cumulative_revenue_usd": "562693.83",
+        "cumulative_contribution_pct": 80.521451,
+        "abc_class": "A"
+      },
+      {
+        "product_id": 28,
+        "revenue_usd": "8356.00",
+        "revenue_contribution_pct": 1.195743,
+        "cumulative_revenue_usd": "571049.83",
+        "cumulative_contribution_pct": 81.717194,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 72,
+        "revenue_usd": "8011.61",
+        "revenue_contribution_pct": 1.146461,
+        "cumulative_revenue_usd": "579061.44",
+        "cumulative_contribution_pct": 82.863655,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 79,
+        "revenue_usd": "7626.62",
+        "revenue_contribution_pct": 1.091369,
+        "cumulative_revenue_usd": "586688.06",
+        "cumulative_contribution_pct": 83.955024,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 73,
+        "revenue_usd": "7168.13",
+        "revenue_contribution_pct": 1.025759,
+        "cumulative_revenue_usd": "593856.19",
+        "cumulative_contribution_pct": 84.980783,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 75,
+        "revenue_usd": "6861.88",
+        "revenue_contribution_pct": 0.981935,
+        "cumulative_revenue_usd": "600718.07",
+        "cumulative_contribution_pct": 85.962718,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 70,
+        "revenue_usd": "6818.44",
+        "revenue_contribution_pct": 0.975718,
+        "cumulative_revenue_usd": "607536.51",
+        "cumulative_contribution_pct": 86.938436,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 76,
+        "revenue_usd": "6748.96",
+        "revenue_contribution_pct": 0.965776,
+        "cumulative_revenue_usd": "614285.47",
+        "cumulative_contribution_pct": 87.904212,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 69,
+        "revenue_usd": "6608.01",
+        "revenue_contribution_pct": 0.945606,
+        "cumulative_revenue_usd": "620893.48",
+        "cumulative_contribution_pct": 88.849818,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 74,
+        "revenue_usd": "6436.56",
+        "revenue_contribution_pct": 0.921071,
+        "cumulative_revenue_usd": "627330.04",
+        "cumulative_contribution_pct": 89.770889,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 81,
+        "revenue_usd": "6163.00",
+        "revenue_contribution_pct": 0.881925,
+        "cumulative_revenue_usd": "633493.04",
+        "cumulative_contribution_pct": 90.652814,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 77,
+        "revenue_usd": "5460.00",
+        "revenue_contribution_pct": 0.781326,
+        "cumulative_revenue_usd": "638953.04",
+        "cumulative_contribution_pct": 91.434139,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 9,
+        "revenue_usd": "4657.50",
+        "revenue_contribution_pct": 0.666488,
+        "cumulative_revenue_usd": "643610.54",
+        "cumulative_contribution_pct": 92.100627,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 6,
+        "revenue_usd": "4578.00",
+        "revenue_contribution_pct": 0.655112,
+        "cumulative_revenue_usd": "648188.54",
+        "cumulative_contribution_pct": 92.755739,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 83,
+        "revenue_usd": "4509.00",
+        "revenue_contribution_pct": 0.645238,
+        "cumulative_revenue_usd": "652697.54",
+        "cumulative_contribution_pct": 93.400976,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 1,
+        "revenue_usd": "3852.00",
+        "revenue_contribution_pct": 0.551221,
+        "cumulative_revenue_usd": "656549.54",
+        "cumulative_contribution_pct": 93.952197,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 2,
+        "revenue_usd": "3294.00",
+        "revenue_contribution_pct": 0.471371,
+        "cumulative_revenue_usd": "659843.54",
+        "cumulative_contribution_pct": 94.423569,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 4,
+        "revenue_usd": "3067.50",
+        "revenue_contribution_pct": 0.438959,
+        "cumulative_revenue_usd": "662911.04",
+        "cumulative_contribution_pct": 94.862528,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 82,
+        "revenue_usd": "2935.00",
+        "revenue_contribution_pct": 0.419998,
+        "cumulative_revenue_usd": "665846.04",
+        "cumulative_contribution_pct": 95.282526,
+        "abc_class": "B"
+      },
+      {
+        "product_id": 7,
+        "revenue_usd": "2883.50",
+        "revenue_contribution_pct": 0.412629,
+        "cumulative_revenue_usd": "668729.54",
+        "cumulative_contribution_pct": 95.695155,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 3,
+        "revenue_usd": "2492.75",
+        "revenue_contribution_pct": 0.356712,
+        "cumulative_revenue_usd": "671222.29",
+        "cumulative_contribution_pct": 96.051867,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 65,
+        "revenue_usd": "2324.00",
+        "revenue_contribution_pct": 0.332564,
+        "cumulative_revenue_usd": "673546.29",
+        "cumulative_contribution_pct": 96.384431,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 5,
+        "revenue_usd": "2220.00",
+        "revenue_contribution_pct": 0.317682,
+        "cumulative_revenue_usd": "675766.29",
+        "cumulative_contribution_pct": 96.702113,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 84,
+        "revenue_usd": "2126.40",
+        "revenue_contribution_pct": 0.304288,
+        "cumulative_revenue_usd": "677892.69",
+        "cumulative_contribution_pct": 97.006401,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 63,
+        "revenue_usd": "2060.80",
+        "revenue_contribution_pct": 0.2949,
+        "cumulative_revenue_usd": "679953.49",
+        "cumulative_contribution_pct": 97.301301,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 21,
+        "revenue_usd": "1972.84",
+        "revenue_contribution_pct": 0.282313,
+        "cumulative_revenue_usd": "681926.33",
+        "cumulative_contribution_pct": 97.583614,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 64,
+        "revenue_usd": "1897.60",
+        "revenue_contribution_pct": 0.271546,
+        "cumulative_revenue_usd": "683823.93",
+        "cumulative_contribution_pct": 97.855161,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 20,
+        "revenue_usd": "1679.60",
+        "revenue_contribution_pct": 0.240351,
+        "cumulative_revenue_usd": "685503.53",
+        "cumulative_contribution_pct": 98.095512,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 17,
+        "revenue_usd": "1596.00",
+        "revenue_contribution_pct": 0.228387,
+        "cumulative_revenue_usd": "687099.53",
+        "cumulative_contribution_pct": 98.323899,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 15,
+        "revenue_usd": "1470.75",
+        "revenue_contribution_pct": 0.210464,
+        "cumulative_revenue_usd": "688570.28",
+        "cumulative_contribution_pct": 98.534363,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 13,
+        "revenue_usd": "1440.95",
+        "revenue_contribution_pct": 0.2062,
+        "cumulative_revenue_usd": "690011.23",
+        "cumulative_contribution_pct": 98.740563,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 12,
+        "revenue_usd": "1369.35",
+        "revenue_contribution_pct": 0.195954,
+        "cumulative_revenue_usd": "691380.58",
+        "cumulative_contribution_pct": 98.936517,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 16,
+        "revenue_usd": "1369.35",
+        "revenue_contribution_pct": 0.195954,
+        "cumulative_revenue_usd": "692749.93",
+        "cumulative_contribution_pct": 99.132471,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 11,
+        "revenue_usd": "1360.40",
+        "revenue_contribution_pct": 0.194673,
+        "cumulative_revenue_usd": "694110.33",
+        "cumulative_contribution_pct": 99.327144,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 10,
+        "revenue_usd": "1340.00",
+        "revenue_contribution_pct": 0.191754,
+        "cumulative_revenue_usd": "695450.33",
+        "cumulative_contribution_pct": 99.518898,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 18,
+        "revenue_usd": "1335.90",
+        "revenue_contribution_pct": 0.191167,
+        "cumulative_revenue_usd": "696786.23",
+        "cumulative_contribution_pct": 99.710065,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 14,
+        "revenue_usd": "1270.90",
+        "revenue_contribution_pct": 0.181866,
+        "cumulative_revenue_usd": "698057.13",
+        "cumulative_contribution_pct": 99.891931,
+        "abc_class": "C"
+      },
+      {
+        "product_id": 19,
+        "revenue_usd": "755.20",
+        "revenue_contribution_pct": 0.108069,
+        "cumulative_revenue_usd": "698812.33",
+        "cumulative_contribution_pct": 100.0,
+        "abc_class": "C"
+      }
+    ],
+    "rule": "A: cumulative-before <80%; B: >=80% and <95%; C: >=95%; revenue desc then product_id asc."
+  },
+  "representative_filtered_kpis": [
+    {
+      "example_id": "FILTER-1",
+      "filters": {
+        "date_start": "2023-01-01",
+        "date_end": "2023-01-31",
+        "store_id": "5",
+        "product_category": "Coffee",
+        "product_type": "Gourmet brewed coffee",
+        "product_id": "32",
+        "day_type": "Weekend",
+        "time_period": "Morning"
+      },
+      "transactions": 15,
+      "units": 25,
+      "revenue_usd": "75.00",
+      "top_product_id": 32
+    },
+    {
+      "example_id": "FILTER-2",
+      "filters": {
+        "date_start": "2023-04-01",
+        "date_end": "2023-04-30",
+        "store_id": "8",
+        "product_category": "Coffee",
+        "product_type": "Gourmet brewed coffee",
+        "product_id": "28",
+        "day_type": "Weekday",
+        "time_period": "Morning"
+      },
+      "transactions": 57,
+      "units": 88,
+      "revenue_usd": "176.00",
+      "top_product_id": 28
+    },
+    {
+      "example_id": "FILTER-3",
+      "filters": {
+        "date_start": "2023-06-01",
+        "date_end": "2023-06-30",
+        "store_id": "8",
+        "product_category": "Flavours",
+        "product_type": "Regular syrup",
+        "product_id": "64",
+        "day_type": "Weekday",
+        "time_period": "Evening"
+      },
+      "transactions": 19,
+      "units": 32,
+      "revenue_usd": "25.60",
+      "top_product_id": 64
+    }
+  ],
+  "metric_definitions": {
+    "total_revenue": "SUM(quantity × unit_price), Decimal/integer cents",
+    "total_transactions": "COUNT(DISTINCT transaction_id)",
+    "total_units_sold": "SUM(transaction_qty)",
+    "average_transaction_value": "Revenue / distinct transactions",
+    "average_units_per_transaction": "Units / distinct transactions",
+    "average_daily_revenue": "Revenue / inclusive calendar days, including dates with no matching rows",
+    "average_daily_transactions": "Distinct transactions / inclusive calendar days",
+    "revenue_growth": "Full calendar month vs previous calendar month; partial range vs immediately prior equal-length range; null when unavailable or prior revenue is zero",
+    "revenue_contribution": "Segment revenue / total revenue in same filter context before Top-N selection",
+    "peak_hour": "Hour(s) with max distinct transaction count",
+    "active_products": "Distinct product_id with recorded transactions",
+    "revenue_rank": "Revenue descending, product_id ascending tie-break",
+    "quantity_rank": "Quantity descending, product_id ascending tie-break"
+  },
+  "growth_rules": {
+    "full_month": "Compare full calendar month with immediately previous full calendar month.",
+    "partial_range": "Compare with immediately preceding equal-length range; same non-time filters.",
+    "unavailable": "JSON null if prior coverage unavailable or prior revenue is zero."
+  },
+  "rounding": {
+    "money": "USD strings with exactly two decimals; authoritative computation in Decimal/integer cents.",
+    "average_money": "ROUND_HALF_UP to cents.",
+    "percentages": "Full precision for calculation; display rounding does not affect ranking/classification.",
+    "final_csv": "UTF-8, no index, ISO date, HH:MM:SS, cents, boolean True/False."
+  }
+}

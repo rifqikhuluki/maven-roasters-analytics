@@ -1,0 +1,175 @@
+{
+  "task_id": "DATA-04",
+  "input": {
+    "path": "data\\processed\\coffee_shop_sales_enriched_intermediate.csv",
+    "rows": 149116,
+    "columns": 22
+  },
+  "baseline": {
+    "transactions": 149116,
+    "units": 214470,
+    "revenue_usd": "698812.33"
+  },
+  "partition_reconciliation": {
+    "daily": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "weekly": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "monthly": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "product": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "category": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "store": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "hour": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "time_period": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "day_of_week": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    },
+    "day_type": {
+      "transactions": 149116,
+      "quantity": 214470,
+      "revenue_cents": 69881233
+    }
+  },
+  "contribution_pct_sums": {
+    "product": 100.0,
+    "category": 100.0,
+    "store": 100.0,
+    "time_period": 100.0
+  },
+  "pareto": {
+    "products_to_80_pct": 43,
+    "total_products": 80,
+    "final_cumulative_pct": 100.0
+  },
+  "source_hashes_before": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "source_hashes_after": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  },
+  "checks": {
+    "all_partition_aggregations_reconcile": true,
+    "row_revenue_equals_quantity_times_unit_price": true,
+    "cumulative_revenue_ends_at_total": true,
+    "segment_contributions_sum_to_100_pct": true,
+    "product_ranking_is_deterministic": true,
+    "pareto_is_monotonic_and_ends_at_100_pct": true,
+    "each_product_has_one_abc_class": true,
+    "abc_revenue_reconciles": true,
+    "calendar_denominators_cover_all_days": true,
+    "peak_hour_and_busiest_day_match_aggregates": true,
+    "growth_unavailable_is_null": true,
+    "empty_filter_and_zero_denominator_are_safe": true,
+    "missing_comparison_returns_null": true,
+    "zero_prior_revenue_returns_null": true,
+    "baseline_rows_transactions_units_revenue_match": true,
+    "PRD_section18_full_baseline_matches": true,
+    "synthetic_ABC_rank_zero_growth_ISO_leap_cases_pass": true,
+    "source_hashes_unchanged": true,
+    "expected_output_directories_exist": true,
+    "no_infinite_or_non_finite_metrics": true
+  },
+  "prd_section18_comparison": {
+    "expected": {
+      "coverage_start": "2023-01-01",
+      "coverage_end": "2023-06-30",
+      "calendar_days": 181,
+      "transactions": 149116,
+      "units": 214470,
+      "revenue_usd": "698812.33",
+      "monthly_revenue_usd": {
+        "2023-01": "81677.74",
+        "2023-02": "76145.19",
+        "2023-03": "98834.68",
+        "2023-04": "118941.08",
+        "2023-05": "156727.76",
+        "2023-06": "166485.88"
+      },
+      "store_revenue_usd": {
+        "Astoria": "232243.91",
+        "Hell's Kitchen": "236511.17",
+        "Lower Manhattan": "230057.25"
+      }
+    },
+    "actual": {
+      "coverage_start": "2023-01-01",
+      "coverage_end": "2023-06-30",
+      "calendar_days": 181,
+      "transactions": 149116,
+      "units": 214470,
+      "revenue_usd": "698812.33",
+      "monthly_revenue_usd": {
+        "2023-01": "81677.74",
+        "2023-02": "76145.19",
+        "2023-03": "98834.68",
+        "2023-04": "118941.08",
+        "2023-05": "156727.76",
+        "2023-06": "166485.88"
+      },
+      "store_revenue_usd": {
+        "Hell's Kitchen": "236511.17",
+        "Astoria": "232243.91",
+        "Lower Manhattan": "230057.25"
+      }
+    },
+    "checks": {
+      "date_coverage_and_calendar_days": true,
+      "active_product_category_type_store_counts": true,
+      "average_transaction_metrics": true,
+      "average_daily_metrics": true,
+      "peak_hour_baseline": true,
+      "busiest_day_baseline": true,
+      "top_product_quantity_baseline": true,
+      "top_product_revenue_baseline": true,
+      "monthly_revenue_baseline": true,
+      "store_revenue_baseline": true
+    },
+    "all_checks_passed": true
+  },
+  "synthetic_edge_cases": {
+    "abc_exact_80_95_boundaries": true,
+    "ranking_tie_product_id_ascending": true,
+    "zero_denominator_returns_null": true,
+    "zero_previous_revenue_returns_null": true,
+    "iso_week_year_rollover": true,
+    "leap_day_supported": true,
+    "ranking_repeat_is_deterministic": true
+  },
+  "all_checks_passed": true
+}

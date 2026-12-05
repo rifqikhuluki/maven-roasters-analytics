@@ -1,0 +1,15 @@
+﻿cleaning_operation,target_attribute,affected_records,before_condition,after_condition,treatment_applied,validation_status
+Validate source schema,"transaction_id, transaction_date, transaction_time, transaction_qty, store_id, store_location, product_id, unit_price, product_category, product_type, product_detail",0,11 columns; required source schema present,11 canonical columns; order standardized,Require the exact 11 source fields; reorder only in the returned copy.,PASS
+Standardize integer type,transaction_id,149116,int64,int64,Strict positive-integer parsing; invalid or fractional values reject the batch.,PASS
+Standardize integer type,transaction_qty,149116,int64,int64,Strict positive-integer parsing; invalid or fractional values reject the batch.,PASS
+Standardize integer type,store_id,149116,int64,int64,Strict positive-integer parsing; invalid or fractional values reject the batch.,PASS
+Standardize integer type,product_id,149116,int64,int64,Strict positive-integer parsing; invalid or fractional values reject the batch.,PASS
+Standardize temporal type,transaction_date,149116,datetime64[ns],date,Strict parse; invalid values reject the batch; seconds are preserved.,PASS
+Standardize temporal type,transaction_time,149116,object,time HH:MM:SS,Strict parse; invalid values reject the batch; seconds are preserved.,PASS
+Trim text whitespace,store_location,0,0 row values have leading/trailing whitespace,No leading/trailing whitespace; empty values are rejected by integrity validation,Apply str.strip() to a copy; preserve capitalization and labels.,PASS
+Trim text whitespace,product_category,0,0 row values have leading/trailing whitespace,No leading/trailing whitespace; empty values are rejected by integrity validation,Apply str.strip() to a copy; preserve capitalization and labels.,PASS
+Trim text whitespace,product_type,0,0 row values have leading/trailing whitespace,No leading/trailing whitespace; empty values are rejected by integrity validation,Apply str.strip() to a copy; preserve capitalization and labels.,PASS
+Trim text whitespace,product_detail,1952,1952 row values have leading/trailing whitespace,No leading/trailing whitespace; empty values are rejected by integrity validation,Apply str.strip() to a copy; preserve capitalization and labels.,PASS
+Normalize unit price to cents,unit_price,26049,26049 binary residuals; 0 above tolerance,149116 Decimal values at two places; 0 material anomalies; 0 material value changes,"Decimal.quantize(0.01, rounding=ROUND_HALF_UP); tolerance 1E-12; preserve every per-transaction price",PASS
+Preserve identity and valid duplicate-attribute transactions,transaction_id / all source attributes,0,149116 records; 398 excess non-ID duplicate rows,149116 records; all IDs retained; no ID duplicates; 398 excess non-ID duplicate rows,Do not deduplicate or renumber; integrity checks reject duplicate transaction IDs.,PASS
+Validate transaction integrity,"keys, quantity, price, store/product mappings",0,Validated after type/text/price standardization,"Required values, keys, positivity, uniqueness, and mappings valid",Reject the batch on any integrity issue; do not drop invalid rows.,PASS

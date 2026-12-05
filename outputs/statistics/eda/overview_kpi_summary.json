@@ -1,0 +1,91 @@
+{
+  "total_revenue_usd": "698812.33",
+  "total_transactions": 149116,
+  "total_units_sold": 214470,
+  "average_transaction_value_usd": "4.69",
+  "average_units_per_transaction": 1.4383,
+  "average_daily_revenue_usd": "3860.84",
+  "average_daily_transactions": 823.8453,
+  "calendar_days_in_period": 181,
+  "active_products": 80,
+  "active_stores": 3,
+  "date_coverage": {
+    "start": "2023-01-01",
+    "end": "2023-06-30"
+  },
+  "peak_transaction_hours": [
+    10
+  ],
+  "revenue_contribution_by_category": {
+    "Bakery": 11.779363,
+    "Branded": 1.947161,
+    "Coffee": 38.630178,
+    "Coffee beans": 5.736197,
+    "Drinking Chocolate": 10.362725,
+    "Flavours": 1.203299,
+    "Loose Tea": 1.604665,
+    "Packaged Chocolate": 0.630733,
+    "Tea": 28.105679
+  },
+  "store_revenue_summary": [
+    {
+      "store_id": 8,
+      "store_location": "Hell's Kitchen",
+      "revenue_usd": "236511.17",
+      "revenue_contribution_pct": 33.844733
+    },
+    {
+      "store_id": 3,
+      "store_location": "Astoria",
+      "revenue_usd": "232243.91",
+      "revenue_contribution_pct": 33.234089
+    },
+    {
+      "store_id": 5,
+      "store_location": "Lower Manhattan",
+      "revenue_usd": "230057.25",
+      "revenue_contribution_pct": 32.921178
+    }
+  ],
+  "monthly_revenue_trend": [
+    {
+      "year_month": "2023-01",
+      "revenue_usd": "81677.74"
+    },
+    {
+      "year_month": "2023-02",
+      "revenue_usd": "76145.19"
+    },
+    {
+      "year_month": "2023-03",
+      "revenue_usd": "98834.68"
+    },
+    {
+      "year_month": "2023-04",
+      "revenue_usd": "118941.08"
+    },
+    {
+      "year_month": "2023-05",
+      "revenue_usd": "156727.76"
+    },
+    {
+      "year_month": "2023-06",
+      "revenue_usd": "166485.88"
+    }
+  ],
+  "prd_metric_definitions": {
+    "total_transactions": "COUNT(DISTINCT transaction_id)",
+    "average_daily_denominator": "Inclusive calendar days in selected period, including no-transaction days",
+    "revenue_growth": "Full calendar month vs previous month; partial range vs equal-length immediately prior range",
+    "rank_tiebreak": "Metric descending, product_id ascending"
+  },
+  "growth_indicator": {
+    "year_month": "2023-06",
+    "growth_pct": 6.2261592968597235
+  },
+  "source_hashes": {
+    "raw_workbook": "287d06d19f7a832d48f1deea7b149836fb32d591010f060bdcf8d1959653bfe1",
+    "cleaned_intermediate": "152a27a32035680a26a5327f5d1d3fad9552fd32b98a89a816bec08b8c093eb4",
+    "enriched_intermediate": "81dcd03c3f555e636b7d7b6d9f251ca134ddf449cd8eb489da5934c353429938"
+  }
+}
